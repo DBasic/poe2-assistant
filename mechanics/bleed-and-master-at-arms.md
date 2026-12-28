@@ -96,3 +96,12 @@ updated: "2026-12-29"
 - **Pile On** (30% increased effect): 25% → 32,5%, тобто удари по зламаній броні ×1,06 (так рахує PoB2, `CalcPerform.lua`).
 - **Eroding Sands:** рівень 19 ламає 687 броні за удар диска, рівень 21 — 874 (дані PoB2). Звичайний монстр 80 рівня має базово ~4800 броні (`monsterArmourTable`), а диск б'є раз на 0,15 с. Скільки броні в конкретного боса — не перевірено.
 - **Не перевірено для 1.0:** чи діє Pile On із Set 3 на удари з іншого Weapon Set; чи більше Blood Loss дають удари по зламаній броні.
+
+## 9. Cyclone: Satiated, Parried, дальність і швидкість
+- **Satiated** ([poe2db](https://poe2db.tw/us/Satiated)): до 10 зарядів по 8 с; кожен дає 2% шкоди як додаткову фізичну й 1% max Life. **Sanguine Rite** дає 1 заряд за секунду на Blood Ground, **Vampiric Embrace** — Onslaught на максимумі зарядів.
+- **Bat Idol** у чоботях ([poe2db](https://poe2db.tw/us/Bat_Idol)) лишає Blood Ground під час руху, тож живить Satiated постійно.
+- **Onslaught:** +20% Skill Speed і +10% Movement Speed (poe2brain, keyword `Onslaught`).
+- **Parried** ([poe2db](https://poe2db.tw/us/Parried)): ціль отримує на 50% більше шкоди від атак, базово 2 с. `Parried Debuff Magnitude` підсилює ці 50%. Накладає [Engage](https://poe2db.tw/us/Engage) з [Greentusk](https://poe2db.tw/us/Greentusk) у лівій руці.
+- **Дальність:** за словами Ronarray, метри до Melee Strike Range дають Cyclone більше площі, ніж increased Area of Effect ([відео, 1:02](https://youtu.be/vYW7vV-wVnc?t=62)).
+- **Швидкість під час обертання:** [Cyclone](https://poe2db.tw/us/Cyclone) має −40% швидкості бігу; 20% якості зменшують штраф на 20%, [Mobility](https://poe2db.tw/us/Mobility) — ще на 25%.
+- **[Close Combat II](https://poe2db.tw/us/Close_Combat_II):** +30% шкоди до 1 м, з 3,5 м бонусу немає.
