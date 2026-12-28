@@ -102,7 +102,7 @@ Training data is pre-1.0: every such fact needs a source.
 </important>
 
 <important if="you need backpack, gold, stash or other live game state">
-Never guess. Check `user/character/snapshot.json`, `user/character/stash.json` (mind `updated_at` — it's a cache from the last screenshot/chat), `Client.txt`, or what the user shared; otherwise ask. Update `user/character/stash.json` when the user shares new gold or stash screenshots. Never subtract purchases said in chat: the next screenshot covers them. Never copy live state into `user/character/progress.md`.
+Never guess. Check `user/character/snapshot.json`, `user/character/stash.json` (mind `updated_at` — it's a cache from the last screenshot/chat), `Client.txt`, or what the user shared; otherwise ask. Update `user/character/stash.json` when the user shares new gold or stash screenshots. Never subtract purchases said in chat: the next screenshot covers them. An item the plan needs: compare its `updated_at` with what the snapshot shows was done since (a new 5-socket skill = a Perfect Jeweller's Orb spent); in doubt, say it must be bought and give the price. Never copy live state into `user/character/progress.md`.
 </important>
 
 <important if="you recommend swapping gear, gems, or passive nodes, or matching the guide's setup">
