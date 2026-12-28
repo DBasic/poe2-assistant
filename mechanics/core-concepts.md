@@ -55,4 +55,4 @@ updated: "2026-12-28"
 ## 6. Торгівля: Currency Exchange vs Trade Site
 - **Currency Exchange (вбудована біржа в грі):** миттєвий обмін валюти, рун, есенцій, фрагментів без спілкування з гравцями (коштує трохи золота).
 - **Офіційний Trade-сайт (`pathofexile.com/trade2`):** для купівлі конкретного спорядження (мечів, амулетів, кілець, уніків).
-- **Золото (Gold):** не торгується між гравцями; витрачається на респек пасивок у Hooded One, гемблінг у торговців та комісію Currency Exchange.
+- **Золото (Gold):** не торгується між гравцями; витрачається на респек пасивок у The Hooded One (після кампанії його послуги в хайдауті надає Doryani: [games.gg, 1.0](https://games.gg/path-of-exile-2/guides/path-of-exile-2-respec-reset-passives-change-ascendancy/)), гемблінг у торговців та комісію Currency Exchange.

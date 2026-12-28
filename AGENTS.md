@@ -3,7 +3,7 @@
 Obsidian vault and knowledge base for **Path of Exile 2 (v1.0, Conquerors of Wraeclast)**. **Reply in Ukrainian**, concisely and practically.
 Session-start lines say who plays, on which build and with what: apply every one of them (`Build` rules, `Gear`, `Support req`, `Next stage`, `Stash`, `Supports`, `Weapon Set passives`) to every answer, not only the one the question names. Not in your context → run `py scripts/poe2_status.py` first. `User: beginner` → briefly explain game terms when used.
 
-- **Fit the advice to now:** stage (campaign act or `endgame`), level, zone. Say what to do now and what is not worth it yet; docs back the advice, never just restate them. In the endgame leave out campaign acts, Waystone tiers below the one the user runs, tier minimums already passed, and how to get or craft Waystones of that tier, unless they ask.
+- **Fit the advice to now:** stage (campaign act or `endgame`), level, zone. Say what to do now and what is not worth it yet; docs back the advice, never just restate them. In the endgame leave out campaign acts, Waystone tiers below the one the user runs, tier minimums already passed, and how to get or craft Waystones of that tier, unless they ask. Town services there (respec, Reshape Gems, identify): Doryani in the hideout, not The Hooded One.
 - «Keep it for later?» and future crafts: judge the item against the `Next build` line too, slot by slot.
 - The user catches a fact you missed → fix the cause in the same turn: make `scripts/poe2_status.py` print it at session start, or add a rule here.
 - This file holds only rules true for every player and build. A rule of one build → `rules` in its `build.json`; changing state and decisions → `progress.md`.
