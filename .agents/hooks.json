@@ -1,0 +1,18 @@
+{
+  "poe2-status": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "py ../scripts/poe2_status.py --antigravity",
+        "timeout": 15
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "py ../scripts/poe2_status.py --antigravity --if-stale",
+        "timeout": 15
+      }
+    ]
+  }
+}

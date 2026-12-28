@@ -1,0 +1,221 @@
+{
+ "groups": null,
+ "icon_size": 71,
+ "items": [
+  {
+   "name": "Lesser Iron Rune",
+   "count": 2,
+   "at": [
+    40,
+    47
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Desert Rune",
+   "count": 1,
+   "at": [
+    110,
+    47
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Glacial Rune",
+   "count": 2,
+   "at": [
+    40,
+    117
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Lesser Mind Rune",
+   "count": 4,
+   "at": [
+    110,
+    117
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Lesser Resolve Rune",
+   "count": 1,
+   "at": [
+    40,
+    187
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Body Rune",
+   "count": 1,
+   "at": [
+    110,
+    187
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Storm Rune",
+   "count": 3,
+   "at": [
+    40,
+    257
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Crimson Copper",
+   "count": 1,
+   "at": [
+    110,
+    257
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 5)",
+   "count": 1,
+   "at": [
+    40,
+    327
+   ],
+   "tier_text": "V"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 2)",
+   "count": 1,
+   "at": [
+    40,
+    397
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 4)",
+   "count": 1,
+   "at": [
+    40,
+    467
+   ],
+   "tier_text": "IV"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    40,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    110,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    180,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    250,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    320,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    390,
+    537
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Support Gem (Level 1)",
+   "count": 1,
+   "at": [
+    40,
+    607
+   ],
+   "tier_text": "I"
+  },
+  {
+   "name": "Uncut Support Gem (Level 1)",
+   "count": 1,
+   "at": [
+    110,
+    607
+   ],
+   "tier_text": "I"
+  },
+  {
+   "name": "Uncut Support Gem (Level 1)",
+   "count": 1,
+   "at": [
+    180,
+    607
+   ],
+   "tier_text": "I"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    250,
+    607
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Lesser Essence of Insulation",
+   "count": 1,
+   "at": [
+    40,
+    677
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Topaz Charm",
+   "count": 1,
+   "at": [
+    41,
+    748
+   ]
+  },
+  {
+   "name": "Topaz Charm",
+   "count": 1,
+   "at": [
+    111,
+    748
+   ]
+  }
+ ],
+  "unknown": 9
+}

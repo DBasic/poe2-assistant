@@ -1,0 +1,41 @@
+{
+  "mode": "merge",
+  "images": ["army_new_1.png", "army_new_2.png"],
+  "expected_army": [
+    ["Gargoyle Demon", 383],
+    ["Ezomyte Soldier", 250],
+    ["Ezomyte Soldier", 86],
+    ["Ezomyte Soldier", 87],
+    ["Gemling Sniper", 31],
+    ["Wardrum Kin", 24],
+    ["Ancestral Channeler", 45],
+    ["Cultist Witch", 47]
+  ],
+  "expected_reserve": [
+    ["Azak Throatcutter", 5],
+    ["Azak Shaman", 24],
+    ["Elephant Tortoise", 4],
+    ["Lost Men Zealot", 12],
+    ["Shaman Kin", 29],
+    ["Feral Kin", 116],
+    ["Subdued Behemoth", 6],
+    ["Gargoyle Demon", 3],
+    ["Gemling Shieldbearer", 35],
+    ["Ezomyte Sharpshooter", 246],
+    ["Hedge Knight", 4],
+    ["Ezomyte Cleaver", 76],
+    ["Iron Thaumaturgist", 3],
+    ["Skeleton Spriggan", 9],
+    ["Faridun Javelineer", 1],
+    ["Faridun Impaler", 9],
+    ["Faridun Heavy Infantry", 5],
+    ["Faridun Corpse Strider", 7],
+    ["Bewitching Serpent", 17],
+    ["Tasalio Trawler", 35],
+    ["Karui Warrior", 75],
+    ["Ancestral Hornbearer", 70],
+    ["Ancestral Warrior", 5],
+    ["Skulking Ghoul", 1],
+    ["Wyvern Bat", 11]
+  ]
+}

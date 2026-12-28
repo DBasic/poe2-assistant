@@ -1,0 +1,260 @@
+{
+ "items": [
+  {
+   "name": "Storm Rune",
+   "count": 1
+  },
+  {
+   "name": "Lesser Rebirth Rune",
+   "count": 1
+  },
+  {
+   "name": "Lesser Glacial Rune",
+   "count": 1
+  },
+  {
+   "name": "Lesser Mind Rune",
+   "count": 4
+  },
+  {
+   "name": "Robust Rune",
+   "count": 1
+  },
+  {
+   "name": "Resolve Rune",
+   "count": 1
+  },
+  {
+   "name": "Mind Rune",
+   "count": 1
+  },
+  {
+   "name": "Lesser Body Rune",
+   "count": 2
+  },
+  {
+   "name": "Lesser Resolve Rune",
+   "count": 1
+  },
+  {
+   "name": "Lesser Storm Rune",
+   "count": 2
+  },
+  {
+   "name": "Uncut Skill Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 4)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 5)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 10)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Skill Gem (Level 10)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 3)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 6)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 8)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 10)",
+   "count": 1
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 10)",
+   "count": 1
+  },
+  {
+   "name": "Sanguar Oil",
+   "count": 1
+  },
+  {
+   "name": "Sanguar Resin",
+   "count": 3
+  },
+  {
+   "name": "Sanguar Thread",
+   "count": 3
+  },
+  {
+   "name": "Crimson Iron",
+   "count": 1
+  },
+  {
+   "name": "Topaz Charm",
+   "count": 1
+  },
+  {
+   "name": "Topaz Charm",
+   "count": 1
+  },
+  {
+   "name": "Staunching Charm",
+   "count": 1
+  },
+  {
+   "name": "Staunching Charm",
+   "count": 1
+  },
+  {
+   "name": "Gnawed Rib",
+   "count": 1
+  },
+  {
+   "name": "Gnawed Jawbone",
+   "count": 1
+  },
+  {
+   "name": "Gnawed Collarbone",
+   "count": 1
+  },
+  {
+   "name": "Sapphire Charm",
+   "count": 1
+  },
+  {
+   "name": "Stone Charm",
+   "count": 1
+  },
+  {
+   "name": "Antidote Charm",
+   "count": 1
+  },
+  {
+   "name": "Lesser Essence of Insulation",
+   "count": 1
+  },
+  {
+   "name": "Essence of Insulation",
+   "count": 1
+  },
+  {
+   "name": "Lesser Essence of Ice",
+   "count": 2
+  },
+  {
+   "name": "Lesser Essence of the Mind",
+   "count": 1
+  },
+  {
+   "name": "Lesser Essence of Enhancement",
+   "count": 2
+  }
+ ]
+}

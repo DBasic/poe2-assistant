@@ -1,0 +1,141 @@
+{
+  "icon_size": 68,
+  "items": [
+    {
+      "name": "Orb of Transmutation",
+      "count": 86,
+      "at": [
+        68,
+        80
+      ]
+    },
+    {
+      "name": "Orb of Alchemy",
+      "count": 9,
+      "at": [
+        338,
+        80
+      ]
+    },
+    {
+      "name": "Vaal Orb",
+      "count": 4,
+      "at": [
+        428,
+        80
+      ]
+    },
+    {
+      "name": "Lesser Jeweller's Orb",
+      "count": 3,
+      "at": [
+        626,
+        80
+      ]
+    },
+    {
+      "name": "Orb of Augmentation",
+      "count": 120,
+      "at": [
+        68,
+        170
+      ]
+    },
+    {
+      "name": "Artificer's Orb",
+      "count": 13,
+      "at": [
+        788,
+        170
+      ]
+    },
+    {
+      "name": "Regal Orb",
+      "count": 34,
+      "at": [
+        68,
+        260
+      ]
+    },
+    {
+      "name": "Arcanist's Etcher",
+      "count": 6,
+      "at": [
+        608,
+        287
+      ]
+    },
+    {
+      "name": "Armourer's Scrap",
+      "count": 21,
+      "at": [
+        698,
+        287
+      ]
+    },
+    {
+      "name": "Blacksmith's Whetstone",
+      "count": 4,
+      "at": [
+        788,
+        287
+      ]
+    },
+    {
+      "name": "Exalted Orb",
+      "count": 25,
+      "at": [
+        68,
+        350
+      ]
+    },
+    {
+      "name": "Chaos Orb",
+      "count": 9,
+      "at": [
+        68,
+        440
+      ]
+    },
+    {
+      "name": "Transmutation Shard",
+      "count": 8,
+      "at": [
+        293,
+        611
+      ]
+    },
+    {
+      "name": "Regal Shard",
+      "count": 1,
+      "at": [
+        383,
+        611
+      ]
+    },
+    {
+      "name": "Chance Shard",
+      "count": 7,
+      "at": [
+        473,
+        611
+      ]
+    },
+    {
+      "name": "Artificer's Shard",
+      "count": 9,
+      "at": [
+        563,
+        611
+      ]
+    },
+    {
+      "name": "Vermilion Gold",
+      "count": 1,
+      "at": [
+        185,
+        710
+      ]
+    }
+  ]
+}

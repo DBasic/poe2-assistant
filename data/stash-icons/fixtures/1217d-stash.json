@@ -1,0 +1,549 @@
+{
+  "icon_size": 69,
+  "items": [
+    {
+      "name": "Storm Rune",
+      "count": 1,
+      "at": [
+        42,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Rebirth Rune",
+      "count": 1,
+      "at": [
+        112,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Glacial Rune",
+      "count": 1,
+      "at": [
+        182,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Mind Rune",
+      "count": 4,
+      "at": [
+        252,
+        41
+      ]
+    },
+    {
+      "name": "Robust Rune",
+      "count": 1,
+      "at": [
+        322,
+        41
+      ]
+    },
+    {
+      "name": "Resolve Rune",
+      "count": 1,
+      "at": [
+        392,
+        41
+      ]
+    },
+    {
+      "name": "Mind Rune",
+      "count": 1,
+      "at": [
+        462,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Body Rune",
+      "count": 2,
+      "at": [
+        532,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Resolve Rune",
+      "count": 1,
+      "at": [
+        602,
+        41
+      ]
+    },
+    {
+      "name": "Lesser Storm Rune",
+      "count": 2,
+      "at": [
+        672,
+        41
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 2)",
+      "count": 1,
+      "at": [
+        42,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        112,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        182,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        252,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        322,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        392,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        462,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 4)",
+      "count": 1,
+      "at": [
+        532,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 5)",
+      "count": 1,
+      "at": [
+        602,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        672,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        742,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        812,
+        111
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        42,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        112,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        182,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        252,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        322,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "count": 1,
+      "at": [
+        392,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "count": 1,
+      "at": [
+        462,
+        251
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        112,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        182,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        252,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        322,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        392,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        462,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        602,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        672,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        742,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        812,
+        321
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        42,
+        391
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        112,
+        391
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        182,
+        391
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        252,
+        391
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 6)",
+      "count": 1,
+      "at": [
+        42,
+        461
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 8)",
+      "count": 1,
+      "at": [
+        112,
+        461
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "count": 1,
+      "at": [
+        182,
+        461
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "count": 1,
+      "at": [
+        252,
+        461
+      ]
+    },
+    {
+      "name": "Sanguar Oil",
+      "count": 1,
+      "at": [
+        43,
+        530
+      ]
+    },
+    {
+      "name": "Sanguar Thread",
+      "count": 3,
+      "at": [
+        186,
+        530
+      ]
+    },
+    {
+      "name": "Sanguar Resin",
+      "count": 3,
+      "at": [
+        115,
+        531
+      ]
+    },
+    {
+      "name": "Crimson Iron",
+      "count": 1,
+      "at": [
+        252,
+        531
+      ]
+    },
+    {
+      "name": "Scarlet Hide",
+      "count": 1,
+      "at": [
+        322,
+        531
+      ]
+    },
+    {
+      "name": "Soul Core of Opiloti",
+      "count": 1,
+      "at": [
+        392,
+        531
+      ]
+    },
+    {
+      "name": "Topaz Charm",
+      "count": 1,
+      "at": [
+        743,
+        532
+      ]
+    },
+    {
+      "name": "Topaz Charm",
+      "count": 1,
+      "at": [
+        813,
+        532
+      ]
+    },
+    {
+      "name": "Staunching Charm",
+      "count": 1,
+      "at": [
+        743,
+        602
+      ]
+    },
+    {
+      "name": "Staunching Charm",
+      "count": 1,
+      "at": [
+        813,
+        602
+      ]
+    },
+    {
+      "name": "Gnawed Rib",
+      "count": 1,
+      "at": [
+        42,
+        671
+      ]
+    },
+    {
+      "name": "Gnawed Jawbone",
+      "count": 1,
+      "at": [
+        112,
+        671
+      ]
+    },
+    {
+      "name": "Gnawed Collarbone",
+      "count": 1,
+      "at": [
+        182,
+        671
+      ]
+    },
+    {
+      "name": "Sapphire Charm",
+      "count": 1,
+      "at": [
+        672,
+        672
+      ]
+    },
+    {
+      "name": "Stone Charm",
+      "count": 1,
+      "at": [
+        742,
+        672
+      ]
+    },
+    {
+      "name": "Antidote Charm",
+      "count": 1,
+      "at": [
+        813,
+        672
+      ]
+    },
+    {
+      "name": "Lesser Essence of Insulation",
+      "count": 1,
+      "at": [
+        42,
+        811
+      ]
+    },
+    {
+      "name": "Essence of Insulation",
+      "count": 1,
+      "at": [
+        112,
+        811
+      ]
+    },
+    {
+      "name": "Lesser Essence of Ice",
+      "count": 2,
+      "at": [
+        182,
+        811
+      ]
+    },
+    {
+      "name": "Lesser Essence of the Mind",
+      "count": 1,
+      "at": [
+        252,
+        811
+      ]
+    },
+    {
+      "name": "Lesser Essence of Enhancement",
+      "count": 2,
+      "at": [
+        322,
+        811
+      ]
+    }
+  ]
+}

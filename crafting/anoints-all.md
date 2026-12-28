@@ -1,0 +1,975 @@
+---
+title: "Анойнти амулета — усі рецепти"
+tags: [poe2, crafting, amulet, anoint, auto-generated]
+patch: 1.0
+updated: "2026-12-23"
+---
+
+# Анойнти амулета — усі рецепти
+
+Рецептів: 960. Правила, назви емоцій і де робити: [[anoints|Анойнт амулета]]. Файл створює `scripts/build_anoints.py` з бази `poe2brain`.
+
+**Порядок емоцій важливий.** ★ — пасивки немає на дереві, її дає лише анойнт. Пошук: `Ctrl+F` за ефектом (`Bleeding`, `Rage`, `Armour`) або назвою.
+
+| Пасивка | Емоції (по порядку) | Ефект |
+|---|---|---|
+| **A Debt to Darkness** | Greed → Guilt → Suffering | +5 to Maximum Darkness; 20% increased Shade duration |
+| **A Thirst for More** | Despair → Greed → Paranoia | Recover 3% of maximum Life on Kill if you have used a Life Flask in the past 8 seconds |
+| **Abasement** | Paranoia → Despair → Fear | Add 30% of maximum Energy Shield to your Stun Threshold; 20% increased Stun Recovery |
+| **Acceleration** | Fear → Envy → Disgust | 6% increased Skill Speed; 3% increased Movement Speed |
+| **Adaptable Assault** | Envy → Guilt → Envy | Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds; +0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds |
+| **Adaptive Skin** | Disgust → Isolation → Guilt | +1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently |
+| **Admonisher** | Disgust → Suffering → Disgust | 25% increased Warcry Cooldown Recovery Rate; 25% increased Warcry Speed |
+| **Adrenaline Rush** | Disgust → Ire → Fear | 4% increased Movement Speed if you've Killed Recently; 8% increased Attack Speed if you've killed Recently |
+| **Advanced Munitions** | Guilt → Fear → Greed | 25% increased chance to inflict Ailments with Projectiles |
+| **Adverse Growth** | Ire → Paranoia → Disgust | 20% of Damage taken Recouped as Mana; 20% reduced Life Regeneration rate |
+| **Afterimage** | Guilt → Greed → Disgust | 60% increased Evasion Rating if you have Hit an Enemy Recently; 5% reduced Movement Speed Penalty from using Skills while moving |
+| **Aftershocks** | Despair → Guilt → Greed | Slam Skills you use yourself have 30% increased Aftershock Area of Effect |
+| **Against the Elements** | Disgust → Ire → Envy | 30% increased Elemental Ailment Threshold; 15% reduced Slowing Potency of Debuffs on You |
+| **Aggravation** | Despair → Suffering → Envy | Attack Hits Aggravate any Bleeding on targets which is older than 4 seconds |
+| **Agile Sprinter** | Paranoia → Fear → Ire | 100% increased Evasion Rating while Sprinting |
+| **Agile Succession** | Greed → Greed → Disgust | 6% increased Attack Speed; 30% increased Evasion Rating if you have Hit an Enemy Recently |
+| **Agonising Calamity** | Disgust → Suffering → Isolation | 40% increased Chaos Damage while affected by Herald of Plague; 40% increased Physical Damage while affected by Herald of Blood |
+| **Alchemical Oil** | Ire → Isolation → Guilt | 40% increased Exposure Effect |
+| **All For One** | Paranoia → Disgust → Suffering | 12% increased Area of Effect; 20% reduced Presence Area of Effect |
+| **All Natural** | Fear → Fear → Greed | 30% increased Elemental Damage; +5% to all Elemental Resistances |
+| **Altered Brain Chemistry** | Ire → Envy → Guilt | 40% increased Mana Recovery from Flasks; 10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds |
+| **Alternating Current** | Ire → Ire → Suffering | 25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently; 20% increased Magnitude of Shock you inflict |
+| **Among the Hordes** | Suffering → Greed → Suffering | Minions have 10% increased Movement Speed; 15% increased Attack Damage; 3% increased Movement Speed |
+| **Ancestral Alacrity** | Suffering → Paranoia → Guilt | 30% increased Totem Placement speed; 8% increased Attack and Cast Speed if you've summoned a Totem Recently |
+| **Ancestral Artifice** | Suffering → Suffering → Suffering | +1 to maximum number of Summoned Totems which use Melee Attacks; 20% increased Totem Placement range |
+| **Ancestral Blockade** | Envy → Guilt → Despair | 8% of Damage from Hits is taken from your nearest Totem's Life before you; Totems Regenerate 2% of maximum Life per second |
+| **Ancestral Boon** | Envy → Greed → Ire | 30% increased Mana Cost Efficiency of Skills used by Totems; +30 to maximum Mana |
+| **Ancient Aegis** | Despair → Paranoia → Envy | 60% increased Armour from Equipped Body Armour; 60% increased Energy Shield from Equipped Body Armour |
+| **Anticipation** | Disgust → Ire → Despair | Sealed Skills have 25% increased Seal gain frequency |
+| **Apocalypse** | Suffering → Paranoia → Greed | +8% to Critical Hit Chance of Herald Skills; 30% reduced Damage |
+| **Apostle of Decay** | Paranoia → Greed → Despair | 41% increased Decay inflicted; 10% reduced maximum Life; 10% reduced maximum Energy Shield |
+| **Arcane Alchemy** | Envy → Greed → Greed | Mana Flasks gain 0.25 charges per Second; +10 to Intelligence |
+| **Arcane Blossom** | Envy → Despair → Despair | 15% increased Mana Recovery rate |
+| **Arcane Intensity** | Disgust → Fear → Despair | 3% increased Spell Damage per 100 maximum Mana |
+| **Arcane Mixtures** | Paranoia → Paranoia → Guilt | 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds; Mana Flasks gain 0.25 charges per Second |
+| **Arcane Nature** | Guilt → Isolation → Ire | 30% increased Spell Damage while you have Arcane Surge; 12% increased Area of Effect while you have Arcane Surge |
+| **Arcane Remnants** | Despair → Guilt → Envy | Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently |
+| **Archon of Undeath** | Guilt → Suffering → Isolation | 15% chance to gain Archon of Undeath when you use a Command skill |
+| **Archon of the Blizzard** | Isolation → Fear → Ire | Gain Elemental Archon when your Energy Shield Recharge begins |
+| **Archon of the Storm** | Fear → Isolation → Guilt | Gain Elemental Archon after spending 100% of your Maximum Mana |
+| **Armed Force** | Envy → Paranoia → Guilt | Minions deal 30% increased Physical Damage |
+| **Arohongui's Crescent** | Despair → Suffering → Suffering | Totems' Action Speed cannot be modified to below base value; 50% reduced Slowing Potency of Debuffs on You while you have a Totem |
+| **Arsonist** | Isolation → Greed → Despair | Ignites you inflict deal Damage 18% faster |
+| **Artillery Strike** | Suffering → Suffering → Fear | +1 to Ballista Totem Limit; 15% increased Area of Effect while you have a Totem |
+| **Asceticism** | Isolation → Ire → Guilt | Stun Threshold is based on 30% of your Energy Shield instead of Life |
+| **Aspiring Genius** | Suffering → Greed → Greed | 20% increased Mana Regeneration Rate; 10% chance to Gain Arcane Surge when you deal a Critical Hit |
+| **At your Command** | Suffering → Despair → Envy | Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence |
+| **Augmented Flesh** ★ | Contempt → Suffering → Suffering | Grants 2 additional Skill Slots |
+| **Authority** | Greed → Envy → Suffering | 15% increased Area of Effect for Attacks; 10% increased Cooldown Recovery Rate |
+| **Autumn Forest** | Greed → Guilt → Envy | 20% increased Global Physical Damage; Life Flasks gain 0.25 charges per Second; 20% increased Skill Effect Duration for Plant Skills |
+| **Avalanche** | Envy → Disgust → Ire | Fragment Skills have 30% reduced Detonation Time; Fragment Skills fire 1 additional Projectiles |
+| **Avoiding Deflection** | Disgust → Greed → Suffering | 20% increased Deflection Rating; -5% to amount of Damage Prevented by Deflection |
+| **Back in Action** | Ire → Guilt → Greed | 80% increased Stun Recovery |
+| **Backup Plan** | Greed → Greed → Ire | 20% increased Armour and Evasion Rating; 40% increased Armour if you haven't been Hit Recently; 40% increased Evasion Rating if you have been Hit Recently |
+| **Bannerman** | Suffering → Greed → Ire | Banner Buffs linger on you for 2 seconds after you leave the Area |
+| **Barbaric Strength** | Guilt → Despair → Envy | 35% increased Critical Damage Bonus; 10% increased Mana Cost of Skills; +15 to Strength |
+| **Barbed Head** | Greed → Ire → Paranoia | Bleeding you inflict deals damage 12% faster |
+| **Barrier of Venarius** | Despair → Greed → Envy | Defend with 120% of Armour while not on Low Energy Shield; 20% increased maximum Energy Shield; 25% reduced Armour Break taken |
+| **Bashing Beast** | Despair → Paranoia → Disgust | Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds |
+| **Bastion of Light** ★ | Contempt → Fear → Despair | Blind enemies 3 metres in front of you every 0.25 seconds while Blocking; Raise Shield inflicts Parried on Hit |
+| **Battle Dance** | Disgust → Envy → Envy | 5% increased Movement Speed Penalty from using Skills while moving; 35% increased Attack Damage while moving |
+| **Battle Fever** | Disgust → Guilt → Isolation | 25% increased Global Physical Damage; 4% increased Skill Speed |
+| **Battle Trance** | Isolation → Disgust → Fear | +8 to Maximum Rage |
+| **Bear's Roar** | Paranoia → Envy → Greed | 40% increased Stun buildup if you have Shapeshifted to an Animal form Recently |
+| **Beastial Skin** | Greed → Disgust → Envy | 100% increased Evasion Rating from Equipped Body Armour |
+| **Beef** | Fear → Disgust → Fear | +25 to Strength |
+| **Behemoth** | Fear → Isolation → Greed | 3% increased maximum Life; 8% increased Area of Effect for Attacks; 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock |
+| **Bestial Rage** | Ire → Disgust → Fear | Every 10 Rage also grants 12% increased Physical Damage; Gain 1 Rage on Melee Hit |
+| **Bhatair's Storm** | Guilt → Fear → Isolation | 8% faster start of Energy Shield Recharge; +12% of Armour also applies to Elemental Damage; Archon recovery period expires 10% faster; 10% increased effect of Archon Buffs on you |
+| **Biting Frost** | Guilt → Isolation → Guilt | 20% reduced Freeze Duration on Enemies; Enemies Frozen by you take 20% increased Cold Damage |
+| **Blackfire Brew** | Disgust → Ire → Ire | Remove Ignite on you when you use a Mana Flask; 13% increased Chaos Damage; 13% increased Fire Damage |
+| **Blade Capacitor** | Disgust → Ire → Greed | 35% increased Lightning Damage while at least 5 Buried Blades are in your Presence |
+| **Blade Catcher** | Fear → Envy → Guilt | Defend with 200% of Armour against Critical Hits; +15 to Strength |
+| **Blade Flurry** | Envy → Envy → Despair | 8% increased Attack Speed while Dual Wielding |
+| **Blade Transistor** | Greed → Ire → Disgust | 2% increased Magnitude of Shock you inflict per Buried Blade in your Presence |
+| **Bladekeeper** | Disgust → Paranoia → Envy | 2% increased Rage effect per Buried Blade in your Presence |
+| **Blademaster** | Envy → Greed → Disgust | +3 to Buried Blade Limit |
+| **Blazing Arms** | Suffering → Envy → Despair | 16% increased Fire Damage; 16% increased Attack Damage; 30% increased Flammability Magnitude |
+| **Bleeding Out** | Despair → Suffering → Fear | 15% increased Bleeding Duration; Bleeding you inflict deals damage 10% faster |
+| **Blessing of the Moon** | Fear → Guilt → Despair | 8% increased Skill Effect Duration per Enemy you've Frozen in the past 8 seconds, up to 40% |
+| **Blighted Barbs** | Despair → Envy → Greed | 2% increased Magnitude of Curses you inflict on targets per Impale on them up to 20% |
+| **Blighted Blade** | Suffering → Ire → Suffering | 50% chance to Wither on Hit for 4 seconds with Ambushing Dagger Skills |
+| **Blinding Strike** | Envy → Fear → Envy | 20% increased Attack Damage; 10% increased Blind Effect; 10% increased Stun Buildup |
+| **Blistering Sandstorm** | Guilt → Fear → Guilt | 5% increased Physical Damage per Blinded Enemy in your Presence |
+| **Blood Rush** | Guilt → Fear → Disgust | 6% increased Skill Speed; 6% of Skill Mana Costs Converted to Life Costs |
+| **Blood Transfusion** | Paranoia → Paranoia → Suffering | 25% of Spell Mana Cost Converted to Life Cost; 25% increased Life Regeneration rate |
+| **Blood of Rage** | Isolation → Despair → Isolation | Gain 8 Rage when you use a Life Flask |
+| **Blood of the Wolf** | Isolation → Ire → Despair | 15% increased Life Regeneration rate while Shapeshifted; 15% increased amount of Life Leeched while Shapeshifted; +1% to Maximum Cold Resistance while Shapeshifted |
+| **Bloodletting** | Fear → Suffering → Ire | 20% increased Attack Damage against Bleeding Enemies; Bleeding you inflict deals damage 10% faster |
+| **Bloodthirsty** | Disgust → Disgust → Fear | 20% increased amount of Life Leeched; 15% increased Damage while Leeching; 30% increased Armour and Evasion Rating while Leeching |
+| **Blurred Motion** | Despair → Paranoia → Ire | 5% increased Attack Speed; 10% increased Accuracy Rating; 30% increased Evasion Rating while moving |
+| **Bolstering Yell** | Suffering → Disgust → Paranoia | Empowered Attacks deal 30% increased Damage; Warcry Skills have 30% increased Area of Effect |
+| **Bond of the Ape** | Despair → Paranoia → Isolation | Companions have 30% increased Area of Effect; 12% increased Area of Effect |
+| **Bond of the Cat** | Envy → Ire → Ire | Companions have 20% increased Movement Speed; 5% reduced Movement Speed Penalty from using Skills while moving |
+| **Bond of the Mamba** | Ire → Greed → Disgust | Companions gain 12% Damage as Extra Chaos Damage; Gain 4% of Physical Damage as extra Chaos Damage |
+| **Bond of the Owl** | Guilt → Ire → Despair | Companions gain 12% Damage as Extra Cold Damage; Gain 6% of Damage as Extra Cold Damage; +10 to Intelligence |
+| **Bond of the Viper** | Ire → Ire → Disgust | Companions have a 10% chance to Poison on Hit; 16% increased Skill Effect Duration; 16% increased Magnitude of Poison you inflict |
+| **Bond of the Wolf** | Paranoia → Paranoia → Envy | Companions have 50% chance to gain Onslaught on Kill; 6% increased Attack Speed |
+| **Bone Armour** | Ire → Isolation → Paranoia | Lose 1 Defiler when you take Physical Damage from a Hit; Take -150 Physical Damage from Hits while you have Defiler |
+| **Bone Spike** | Fear → Despair → Fear | Bone Spells remove 1 Defiler if able to gain 30% increased Critical Hit Chance |
+| **Boon of the Beast** | Fear → Suffering → Paranoia | When you Shapeshift to Human form, gain 10% increased Spell Damage per second you were Shapeshifted, up to a maximum of 80%, for 8 seconds |
+| **Boundless Growth** | Fear → Paranoia → Greed | Plants have a 20% chance to immediately Overgrow |
+| **Bounty Hunter** | Despair → Suffering → Guilt | 25% increased Culling Strike Threshold; Recover 1% of maximum Mana on Kill; Recover 1% of maximum Life on Kill |
+| **Brain Freeze** | Greed → Ire → Suffering | 20% increased Cold Damage; Enemies Frozen by you have -8% to Cold Resistance |
+| **Brain Storm** | Suffering → Guilt → Guilt | 20% increased Lightning Damage; 15% increased Mana Cost Efficiency |
+| **Branching Bolts** | Suffering → Disgust → Ire | 60% chance for Lightning Skills to Chain an additional time |
+| **Bravado** | Suffering → Guilt → Despair | 100% increased Stun Threshold during Empowered Attacks; Empowered Attacks have 50% increased Stun Buildup |
+| **Breakage** | Fear → Envy → Greed | Break 60% increased Armour; 10% chance to Defend with 200% of Armour |
+| **Breaking Blows** | Disgust → Disgust → Disgust | 30% increased Stun Buildup; 12% increased Area of Effect if you have Stunned an Enemy Recently |
+| **Breaking Point** | Fear → Paranoia → Fear | 30% increased Magnitude of Non-Damaging Ailments you inflict; 10% increased Duration of Elemental Ailments on Enemies |
+| **Breath of Fire** | Fear → Ire → Isolation | Damage Penetrates 15% Fire Resistance; +10 to Strength |
+| **Breath of Ice** | Suffering → Disgust → Suffering | Damage Penetrates 15% Cold Resistance; +10 to Intelligence |
+| **Breath of Lightning** | Disgust → Paranoia → Isolation | Damage Penetrates 15% Lightning Resistance; +10 to Dexterity |
+| **Brinerot Ferocity** | Suffering → Ire → Fear | +30% of Armour also applies to Lightning Damage; +8% to Lightning Resistance; 4% increased Attack Speed |
+| **Bringer of Order** | Envy → Fear → Disgust | Minions deal 20% increased Damage; 20% increased Damage |
+| **Briny Carapace** | Guilt → Ire → Paranoia | 100% increased Stun Threshold for each time you've been Stunned Recently |
+| **Brother in Arms** | Ire → Greed → Suffering | Leeching Life from your Hits causes your Companion to also Leech the same amount of Life |
+| **Brush Off** | Ire → Suffering → Ire | Prevent +15% of Damage from Deflected Critical Hits; 15% increased Armour |
+| **Brute Strength** | Ire → Suffering → Isolation | 1% increased Damage per 15 Strength; 10% reduced maximum Mana |
+| **Building Toxins** | Greed → Isolation → Isolation | Targets can be affected by +1 of your Poisons at the same time; 20% reduced Poison Duration |
+| **Burn Away** | Fear → Disgust → Disgust | 15% increased Fire Damage; Damage Penetrates 10% Fire Resistance; 10% increased Ignite Magnitude |
+| **Burning Nature** | Greed → Isolation → Greed | 25% increased Fire Damage; 15% increased Ignite Duration on Enemies |
+| **Burning Strikes** | Envy → Disgust → Isolation | Gain 12% of Physical Damage as Extra Fire Damage |
+| **Burnout** | Isolation → Greed → Paranoia | Ignites you inflict deal Damage 15% faster |
+| **Cacophony** | Isolation → Guilt → Fear | 40% increased Damage with Warcries; Warcry Skills have 25% increased Area of Effect |
+| **Captivating Companionship** | Isolation → Guilt → Greed | 20% increased Armour, Evasion and Energy Shield while your Companion is in your Presence; 5% of Damage from Hits is taken from your Damageable Companion's Life before you |
+| **Careful Aim** | Guilt → Guilt → Paranoia | 20% increased Projectile Damage; 15% increased Accuracy Rating |
+| **Careful Consideration** | Paranoia → Paranoia → Greed | 30% reduced Evasion Rating if you have been Hit Recently; 100% increased Evasion Rating if you haven't been Hit Recently |
+| **Careful Planning** | Ire → Ire → Fear | Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered: •First Trap: 50% increased Damage •Second Trap: 50% increased Immobilisation Buildup •Third Trap: 50% increased Magnitude of Non-Damaging Ailments |
+| **Casting Cascade** | Fear → Greed → Isolation | 6% increased Cast Speed for each different Spell you've Cast in the last eight seconds; 15% reduced Spell Damage |
+| **Cataclysm** | Envy → Suffering → Isolation | Your Molten Fissures Aftershock every 4 seconds |
+| **Catalysis** | Isolation → Isolation → Paranoia | 20% increased Elemental Damage with Attacks; 5% of Physical Damage from Hits taken as Damage of a Random Element |
+| **Catalytic Trigger** | Suffering → Disgust → Fear | 10% chance per Ailment on Enemies you kill to gain a Cooldown use of your Traps |
+| **Catapult** | Envy → Disgust → Guilt | 12% increased Area of Effect for Attacks; 15% increased Projectile Speed |
+| **Celestial Concoction** | Fear → Disgust → Paranoia | Increases and Reductions to Mana Regeneration Rate also apply to amount of Mana Recovered by Flasks |
+| **Chakra of Breathing** | Fear → Suffering → Guilt | 20% faster start of Energy Shield Recharge when not on Full Life; 20% increased Evasion Rating while you have Energy Shield |
+| **Chakra of Elements** | Greed → Suffering → Greed | Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies; Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies |
+| **Chakra of Impact** | Greed → Greed → Despair | Skills deal 8% increased Damage per Combo consumed, up to 40%; 20% increased Attack Damage |
+| **Chakra of Life** | Fear → Isolation → Fear | 3% increased maximum Life; 10% increased Life Recovery rate |
+| **Chakra of Rhythm** | Guilt → Greed → Despair | 6% increased Attack Speed; 20% chance to build an additional Combo on Hit |
+| **Chakra of Sight** | Despair → Despair → Disgust | Cannot be Blinded; 30% increased Light Radius |
+| **Chakra of Stability** | Greed → Fear → Paranoia | 30% increased Stun Recovery; +1 to Stun Threshold per Dexterity; Regenerate 3% of maximum Life over 1 second when Stunned |
+| **Chakra of Thought** | Fear → Disgust → Guilt | 15% increased Attack Speed while not on Low Mana; 8% of Damage is taken from Mana before Life |
+| **Champion of Sarn** | Isolation → Despair → Greed | Gain Champion of Sarn for 8 seconds when you enter a Sand Stance |
+| **Champion of Theopolis** | Envy → Despair → Isolation | Gain Champion of Theopolis for 8 seconds when you enter a Blood Stance |
+| **Channelled Heritage** | Envy → Envy → Fear | 30% increased Area of Effect of Ancestrally Boosted Attacks |
+| **Chilled to the Bone** | Suffering → Despair → Despair | 30% increased Magnitude of Chill you inflict; 20% increased Chill Duration on Enemies |
+| **Chillproof** | Paranoia → Disgust → Disgust | +30% of Armour also applies to Cold Damage; 30% reduced Effect of Chill on you; 30% increased Freeze Threshold; 10% increased Armour |
+| **Chronomancy** | Despair → Fear → Despair | Debuffs you inflict have 10% increased Slow Magnitude; 20% increased Skill Effect Duration |
+| **Cirel of Tarth's Light** | Isolation → Ire → Paranoia | 10% faster start of Energy Shield Recharge; +10% of Armour also applies to Elemental Damage; 10% increased Area of Effect; 10% increased Accuracy Rating; 10% increased Light Radius |
+| **Clawed Hammer** | Envy → Greed → Despair | 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock; 15% Surpassing Chance to create an additional Fissure |
+| **Clever Construction** | Disgust → Isolation → Isolation | +1 to Level of all Trap Skills; +1 to Trap Limit |
+| **Climate Change** | Greed → Isolation → Despair | Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets; 20% increased Freeze Buildup |
+| **Close Confines** | Ire → Paranoia → Ire | 50% chance for Projectiles to Pierce Enemies within 3m distance of you |
+| **Cluster Bombs** | Suffering → Isolation → Disgust | Grenade Skills Fire an additional Projectile; 50% increased Grenade Detonation Time |
+| **Coagulation** | Suffering → Guilt → Fear | Increases and reductions to Magnitude of Bleeding also apply to Blood Ground damage over time; 20% more Area of Effect of Ground Surfaces you create |
+| **Coated Arms** | Fear → Greed → Paranoia | 25% increased Damage with One Handed Weapons; Attacks with One-Handed Weapons have 20% increased Chance to inflict Ailments |
+| **Cold Coat** | Envy → Despair → Envy | 25% reduced Freeze Duration on you; 25% increased Freeze Threshold; 25% increased Freeze Buildup |
+| **Cold Nature** | Envy → Fear → Guilt | 25% increased Cold Damage; 15% increased Chill Duration on Enemies |
+| **Colossal Shield** | Disgust → Disgust → Suffering | 50% increased Damage with Shield Skills; 50% increased Armour, Evasion and Energy Shield from Equipped Shield; 3% reduced Movement Speed |
+| **Colossal Weapon** | Fear → Greed → Ire | 12% increased Area of Effect for Attacks; +10 to Strength |
+| **Combat Prowess** | Ire → Greed → Envy | 12% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds |
+| **Coming Calamity** | Disgust → Isolation → Suffering | 40% increased Lightning Damage while affected by Herald of Thunder; 40% increased Cold Damage while affected by Herald of Ice; 40% increased Fire Damage while affected by Herald of Ash |
+| **Commanding Rage** | Disgust → Guilt → Suffering | Every Rage also grants you 1% increased Minion Damage; Every five Rage also grants you 2% increased Minion Attack Speed |
+| **Conall the Hunted** | Despair → Envy → Paranoia | 5% faster start of Energy Shield Recharge; +15% of Armour also applies to Elemental Damage; Immune to Bleeding while Shapeshifted; Immune to Maim while Shapeshifted |
+| **Concussive Attack** | Disgust → Greed → Greed | 25% increased Attack Damage; 15% increased Stun Buildup |
+| **Conductive Embrace** | Paranoia → Isolation → Guilt | +10% to Lightning Resistance; +2% to Maximum Lightning Resistance if you have at least 5 Green Support Gems Socketed |
+| **Congelation** | Guilt → Paranoia → Despair | Fragment Skills have 30% increased Detonation Time; Fragment Skills deal 50% increased Damage |
+| **Conjurer's Catalyst** | Ire → Disgust → Guilt | 30% increased Spell Damage while wielding a Martial Weapon; +10 to Intelligence |
+| **Conjurer's Cocktail** | Fear → Paranoia → Despair | 30% chance to gain a random Elemental Infusion when you use a Mana Flask |
+| **Conservative Casting** | Disgust → Disgust → Ire | 20% increased Mana Regeneration Rate; 15% increased Mana Cost Efficiency |
+| **Consistent Intake** | Guilt → Greed → Ire | Cannot be Critically Hit while Parrying; 15% increased Parried Debuff Magnitude |
+| **Constricting** | Fear → Greed → Greed | 25% increased Global Physical Damage; Debuffs you inflict have 5% increased Slow Magnitude |
+| **Convalescence** | Disgust → Suffering → Greed | 20% faster start of Energy Shield Recharge; 10% reduced Energy Shield Recharge Rate |
+| **Cooked** | Suffering → Ire → Envy | 50% increased Critical Damage Bonus; 25% reduced Global Armour, Evasion and Energy Shield |
+| **Core of the Guardian** | Paranoia → Greed → Fear | 30% increased Block chance; 20% reduced maximum Energy Shield |
+| **Counterstancing** | Guilt → Guilt → Fear | Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack; Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack |
+| **Coursing Energy** | Envy → Disgust → Paranoia | Lightning Damage from Hits against enemies on Shocked Ground Contributes to Electrocution Buildup |
+| **Cranial Impact** | Greed → Paranoia → Disgust | 30% increased Stun Buildup; Gain an Endurance Charge when you Heavy Stun a Rare or Unique Enemy |
+| **Craving Slaughter** | Ire → Despair → Fear | +15 maximum Rage if you've used a Skill that Requires Glory in the past 20 seconds |
+| **Cremating Cries** | Despair → Suffering → Paranoia | Empowered Attacks Gain 15% of Physical Damage as Extra Fire damage |
+| **Cremation** | Isolation → Disgust → Isolation | Damage Penetrates 18% Fire Resistance; Gain 6% of Elemental Damage as Extra Fire Damage |
+| **Crippling Toxins** | Envy → Isolation → Envy | 25% increased Magnitude of Poison you inflict; 25% chance for Attacks to Maim on Hit against Poisoned Enemies |
+| **Cross Strike** | Guilt → Greed → Envy | 20% increased Accuracy Rating while Dual Wielding; 3% increased Movement Speed while Dual Wielding |
+| **Cruel Methods** | Suffering → Envy → Paranoia | Break 40% increased Armour; 15% increased Global Physical Damage |
+| **Crushing Fear** | Guilt → Despair → Paranoia | 10% increased effect of Intimidate; Empowered Attacks deal 35% increased Damage |
+| **Crushing Judgement** | Greed → Isolation → Ire | 25% increased Attack Area Damage; 25% increased Armour Break Duration |
+| **Crushing Verdict** | Envy → Suffering → Ire | 50% increased Attack Damage; 30% increased Stun Buildup; 5% reduced Attack Speed |
+| **Crypt Acolyte** | Guilt → Paranoia → Envy | 25% increased Damage if you have Consumed a Corpse Recently; +12% to Chaos Resistance |
+| **Crypt Keeper** | Isolation → Disgust → Greed | Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler |
+| **Crystal Elixir** | Fear → Suffering → Greed | 50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds |
+| **Crystalline Flesh** | Despair → Paranoia → Suffering | Minions have +20% to all Elemental Resistances; Minions have +5% to all Maximum Elemental Resistances |
+| **Crystalline Resistance** | Isolation → Fear → Despair | +1% to all Maximum Elemental Resistances if you have at least 5 Red, Green and Blue Support Gems Socketed |
+| **Crystallised Immunities** | Isolation → Isolation → Suffering | Gain immunity to an Elemental Ailment if you have more socketed Support Gems of one colour than any other: • Red: Ignite • Green: Shock • Blue: Chill |
+| **Cull the Hordes** | Despair → Guilt → Suffering | 40% increased Culling Strike Threshold against Rare or Unique Enemies |
+| **Curved Weapon** | Greed → Fear → Greed | 15% increased Accuracy Rating; +10 to Dexterity |
+| **Cut to the Bone** | Despair → Envy → Isolation | 40% increased Magnitude of Impales inflicted with Spells; 25% increased Critical Spell Damage Bonus |
+| **Danger Close** | Guilt → Despair → Guilt | Skills consuming Heat Gain 15% of Damage as Extra Fire damage; 5% increased Area of Effect for Attacks |
+| **Dangerous Blossom** | Paranoia → Envy → Isolation | Gain 10% of Damage as Extra Physical Damage |
+| **Dark Entries** | Despair → Isolation → Isolation | +1 to Level of all Chaos Skills |
+| **Dark Entropy** ★ | Ferocity → Isolation → Disgust | Withered also causes enemies to deal 1% reduced Damage |
+| **Dead can Dance** | Despair → Fear → Ire | Minions have 25% increased Evasion Rating; Minions have 25% increased maximum Life |
+| **Deadly Flourish** | Envy → Ire → Guilt | Skills used while Readied have 50% increased Critical Damage Bonus |
+| **Deadly Invocations** | Isolation → Ire → Envy | Invocation Spells have 50% increased Critical Damage Bonus |
+| **Deafening Cries** | Disgust → Guilt → Paranoia | 25% increased Warcry Cooldown Recovery Rate; 8% increased Damage for each time you've Warcried Recently |
+| **Death from Afar** | Isolation → Fear → Guilt | Projectiles have 25% increased Critical Damage Bonus against Enemies further than 6m; Projectiles deal 25% increased Damage with Hits against Enemies further than 6m |
+| **Deceptive Coin** | Fear → Isolation → Despair | +1 to Shade Limit; 25% chance for Damage of Enemies Hitting you to be Unlucky |
+| **Decisive Retreat** | Envy → Envy → Ire | 35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently |
+| **Decrepifying Curse** | Isolation → Envy → Despair | 20% increased duration of Ailments you inflict against Cursed enemies |
+| **Deep Chalice** | Ire → Ire → Guilt | Remove Chill on you when you use a Mana Flask; 15% increased Mana Flask Charges gained; +8% to Cold Resistance |
+| **Deep Freeze** | Disgust → Isolation → Ire | 20% increased Freeze Buildup; Enemies Frozen by you have -8% to Cold Resistance |
+| **Deep Trance** | Fear → Ire → Despair | 8% increased Attack Speed; 15% increased Cost Efficiency |
+| **Defensive Reflexes** | Greed → Ire → Ire | 12% increased Block chance; 5 Mana gained when you Block |
+| **Defensive Stance** | Disgust → Fear → Isolation | +4% to maximum Block chance |
+| **Defiance** | Envy → Guilt → Ire | 20% increased Armour and Evasion Rating; 80% increased Armour and Evasion Rating when on Low Life |
+| **Dekhara Swiftness** | Paranoia → Greed → Envy | 20% increased Sand Disk Travel Distance; Sand Disks have 20% reduced Area of Effect; 3% increased Attack Speed |
+| **Delayed Danger** | Despair → Ire → Disgust | 30% increased Hazard Duration |
+| **Demolitionist** | Ire → Suffering → Envy | Gain 4% of Damage as Extra Fire Damage for every different Grenade fired in the past 8 seconds |
+| **Dependable Ward** | Ire → Fear → Envy | 12% faster start of Energy Shield Recharge; +8% to Chaos Resistance |
+| **Desensitisation** | Envy → Suffering → Greed | 25% increased Critical Damage Bonus; Hits against you have 25% reduced Critical Damage Bonus |
+| **Desert's Scorn** ★ | Contempt → Fear → Suffering | Enemies standing on Ignited Ground take 25% increased Cold Damage; Enemies standing on Chilled Ground take 25% increased Fire Damage |
+| **Desperate Times** | Despair → Disgust → Ire | Regenerate 1.5% of maximum Life per second while on Low Life; 40% increased Life Recovery from Flasks used when on Low Life |
+| **Despoliation** | Greed → Paranoia → Despair | Fissures created by Empowered Attacks create Jagged Ground with a radius of 2 metres at the end of the Fissures |
+| **Deterioration** | Paranoia → Paranoia → Isolation | 20% increased Magnitude of Damaging Ailments you inflict; Damaging Ailments Cannot Be inflicted on you while you already have one |
+| **Devastating Devices** | Isolation → Guilt → Despair | Traps Triggered by breaking Stealth gain bonuses based on order Triggered: •First Trap: +10% Surpassing chance to Rearm •Second Trap: +20% Surpassing chance to Rearm •Third Trap: +40% Surpassing chance to Rearm |
+| **Devastation** | Paranoia → Envy → Despair | 30% Surpassing Chance to create an additional Fissure |
+| **Devastation** | Ire → Ire → Despair | 12% increased Area of Effect for Attacks; 15% increased Attack Area Damage |
+| **Dimensional Weakspot** | Greed → Suffering → Isolation | Hits have 15% chance to treat Enemy Monster Elemental Resistance values as inverted |
+| **Direct Approach** | Disgust → Paranoia → Paranoia | 40% increased Critical Damage Bonus against Unique Enemies |
+| **Disciplined Training** | Paranoia → Disgust → Guilt | Skills lose Combo 20% slower; 10% increased Area of Effect for Attacks; 10% increased Skill Effect Duration |
+| **Disorientation** | Disgust → Paranoia → Disgust | 25% increased Damage with Hits against Blinded Enemies; 25% increased Blind Effect |
+| **Dispatch Foes** | Envy → Envy → Paranoia | 50% increased Critical Damage Bonus against Enemies that are on Low Life |
+| **Dissimulation** | Isolation → Paranoia → Suffering | +1 to Shade Limit; Shades have 25% increased maximum Life; 15% increased Light Radius |
+| **Distant Dreamer** | Paranoia → Suffering → Envy | +10% to Chaos Resistance; Gain 5% of Damage as Extra Chaos Damage; 50% reduced effect of Withered on you |
+| **Distilled Power** | Greed → Guilt → Despair | 25% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds; +10 to Intelligence |
+| **Distracted Target** | Despair → Disgust → Despair | 20% increased Damage with Hits against Blinded Enemies; 20% increased Damage with Ambushing Skills |
+| **Dizzying Hits** | Ire → Despair → Envy | 35% increased Magnitude of Daze; 35% increased Daze Duration |
+| **Dizzying Sweep** | Despair → Envy → Despair | 20% increased Attack Area Damage; 10% increased Area of Effect for Attacks |
+| **Dominion** ★ | Contempt → Suffering → Isolation | Archon Buffs have no recovery period after you lose one; 66% less effect of Archon Buffs on you |
+| **Dominus' Providence** | Guilt → Suffering → Envy | 10% faster start of Energy Shield Recharge; +8% of Armour also applies to Elemental Damage; Immune to Exposure; 30% reduced effect of Curses on you |
+| **Doomsayer** | Paranoia → Guilt → Disgust | Herald Skills have 25% increased Area of Effect; Herald Skills deal 30% increased Damage |
+| **Draiocht Cleansing** | Despair → Ire → Suffering | Remove a Curse after Channelling for 2 seconds; Channelling Skills deal 20% increased Damage |
+| **Dread Engineer's Concoction** | Suffering → Greed → Guilt | 35% increased Magnitude of Ignite against Poisoned enemies |
+| **Dreamcatcher** | Disgust → Suffering → Fear | 75% increased Energy Shield from Equipped Focus; 25% increased Spell Damage while on Full Energy Shield |
+| **Drenched** | Isolation → Suffering → Ire | 40% increased chance to Shock; Gain 5% of Lightning damage as Extra Cold damage |
+| **Dynamism** | Isolation → Greed → Ire | 40% increased Damage if you've Triggered a Skill Recently; Meta Skills gain 15% increased Energy |
+| **Easy Going** | Suffering → Paranoia → Isolation | 25% increased Reservation Efficiency of Companion Skills |
+| **Easy Target** | Guilt → Greed → Fear | Your Hits cannot be Evaded by Heavy Stunned Enemies |
+| **Echoing Flames** | Guilt → Suffering → Disgust | 30% increased Elemental Damage if you've Ignited an Enemy Recently |
+| **Echoing Frost** | Suffering → Guilt → Greed | 30% increased Elemental Damage if you've Chilled an Enemy Recently |
+| **Echoing Pulse** | Fear → Envy → Ire | Echoed Spells have 25% increased Area of Effect |
+| **Echoing Thunder** | Despair → Suffering → Ire | 30% increased Elemental Damage if you've Shocked an Enemy Recently |
+| **Effervescent** | Suffering → Isolation → Envy | 4% increased Cast Speed for each different Spell you've Cast in the last eight seconds |
+| **Efficient Alchemy** | Fear → Ire → Guilt | 60% increased Life and Mana Recovery from Flasks while you have an active Charm; 20% increased Flask and Charm Charges gained |
+| **Efficient Casting** | Greed → Paranoia → Envy | 20% increased Mana Cost Efficiency; 15% increased Mana Regeneration Rate |
+| **Efficient Contraptions** | Fear → Paranoia → Guilt | Hazards have 15% Surpassing Chance to Rearm |
+| **Efficient Inscriptions** | Paranoia → Isolation → Greed | Meta Skills have 20% increased Reservation Efficiency |
+| **Efficient Killing** | Envy → Guilt → Paranoia | Recover 2% of maximum Mana on Kill; 15% increased Mana Regeneration Rate |
+| **Efficient Loading** | Paranoia → Despair → Isolation | 30% chance when you Reload a Crossbow to be immediate |
+| **Eldritch Will** | Isolation → Guilt → Isolation | Add 15% of maximum Energy Shield to your Stun Threshold; Add 15% of maximum Energy Shield to your Ailment Threshold; 3% increased maximum Life, Mana and Energy Shield |
+| **Electric Amplification** | Isolation → Fear → Disgust | Damage Penetrates 18% Lightning Resistance; Gain 6% of Elemental Damage as Extra Lightning Damage |
+| **Electric Blood** | Isolation → Isolation → Guilt | 50% reduced effect of Shock on you; +1% to Maximum Lightning Resistance |
+| **Electrified Claw** | Guilt → Fear → Suffering | Gain 8% of Damage as Extra Lightning Damage while Shapeshifted |
+| **Electrifying Daze** | Isolation → Disgust → Envy | Gain 15% of Physical Damage as Extra Lightning Damage against Dazed Enemies |
+| **Electrifying Nature** | Envy → Greed → Paranoia | 25% increased Lightning Damage; 15% increased Shock Duration |
+| **Electrocuting Exposure** | Fear → Fear → Ire | Gain 25% of Physical Damage as Extra Lightning Damage against Electrocuted Enemies |
+| **Electrocution** | Paranoia → Suffering → Greed | Enemies you Electrocute have 20% increased Damage taken |
+| **Electrotherapy** | Suffering → Ire → Guilt | 30% increased Electrocute Buildup; 20% increased Electrocution Duration |
+| **Embodiment of Death** | Despair → Greed → Fear | Immune to Bleeding while affected by an Archon Buff |
+| **Embodiment of Frost** | Paranoia → Isolation → Ire | Immune to Freeze and Chill while affected by an Archon Buff |
+| **Embodiment of Lightning** | Isolation → Paranoia → Ire | Immune to Shock while affected by an Archon Buff |
+| **Emboldened Avatar** | Suffering → Disgust → Greed | 25% increased chance to Shock; 50% increased Flammability Magnitude; 25% increased Freeze Buildup; 25% increased Electrocute Buildup |
+| **Emboldening Casts** | Greed → Disgust → Disgust | 12% increased Attack Damage for each different Non-Instant Spell you've used in the past 8 seconds |
+| **Emboldening Lead** | Ire → Envy → Fear | Minions deal 30% increased Damage if you've Hit Recently |
+| **Embracing Frost** | Fear → Fear → Guilt | +1% to Maximum Cold Resistance; +10% to Cold Resistance |
+| **Emergency Cork** | Despair → Greed → Ire | 40% of Life Flask Recovery applied Instantly when on Low Life; Remove Corrupted Blood from you when you use a Life Flask; Remove Bleeding on you when you use a Life Flask |
+| **Empowering Infusions** | Suffering → Envy → Guilt | 35% increased Spell Damage if you have consumed an Elemental Infusion Recently |
+| **Empowering Remains** | Envy → Ire → Fear | 40% increased Spell Damage if a Minion has been killed Recently |
+| **Empowering Remnants** | Guilt → Fear → Paranoia | 15% chance for Remnants you pick up to count as picking up an additional Remnant |
+| **Encompassing Domain** | Fear → Disgust → Envy | 10% increased Area Damage; 12% increased Area of Effect if you have Stunned an Enemy Recently |
+| **Endless Blizzard** | Isolation → Suffering → Fear | +1 to Level of all Cold Skills |
+| **Endless Circuit** | Isolation → Despair → Despair | 25% chance on Consuming a Shock on an Enemy to reapply it |
+| **Endless Dance** | Greed → Despair → Fear | +1 maximum stacks of Puppet Master; 15% increased Mana Cost Efficiency of Command Skills |
+| **Endurance** | Guilt → Isolation → Envy | +1 to Maximum Endurance Charges |
+| **Endured Suffering** | Greed → Guilt → Fear | 20% increased Global Physical Damage; 12% of Physical Damage taken Recouped as Life |
+| **Enduring Archon** | Disgust → Isolation → Paranoia | 30% increased Archon Buff duration |
+| **Enduring Deflection** | Suffering → Greed → Despair | Prevent +3% of Damage from Deflected Hits; 20% increased Evasion Rating |
+| **Energise** | Isolation → Guilt → Paranoia | 25% chance for Trigger skills to refund half of Energy Spent |
+| **Energising Archon** | Isolation → Paranoia → Envy | 20% faster start of Energy Shield Recharge while affected by an Archon Buff; 30% increased Archon Buff duration |
+| **Energising Deflection** | Paranoia → Greed → Suffering | 6% increased Deflection Rating; 12% faster start of Energy Shield Recharge |
+| **Engineered Blaze** | Ire → Despair → Isolation | 4% increased Area of Effect for Attacks per Enemy you've Ignited in the past 8 seconds, up to 40% |
+| **Engineering Enigma** | Despair → Ire → Fear | Skills which Throw Traps have +1 Cooldown Use |
+| **Enhanced Barrier** | Isolation → Paranoia → Isolation | 5% of Maximum Life Converted to Energy Shield; 25% increased maximum Energy Shield |
+| **Enhanced Reflexes** | Fear → Ire → Envy | 20% increased Evasion Rating; 8% increased Dexterity; Gain Deflection Rating equal to 5% of Evasion Rating |
+| **Enhancing Attacks** | Envy → Guilt → Disgust | 12% increased Spell Damage for each different Non-Instant Attack you've used in the past 8 seconds |
+| **Entropic Incarnation** | Suffering → Suffering → Envy | Minions Gain 10% of Physical Damage as Chaos Damage; Minions have +13% to Chaos Resistance |
+| **Enveloping Presence** | Fear → Greed → Fear | 30% increased Presence Area of Effect; Aura Skills have 6% increased Magnitudes |
+| **Equilibrium** | Fear → Suffering → Despair | 30% increased Attack Damage if you've Cast a Spell Recently; 10% increased Cast Speed if you've Attacked Recently |
+| **Erraticism** | Despair → Greed → Guilt | 16% increased Cast Speed if you've dealt a Critical Hit Recently; 10% reduced Critical Hit Chance |
+| **Escalating Mayhem** | Isolation → Guilt → Ire | 10% increased Damage for each Hazard triggered in the last 8 seconds, up to 50% |
+| **Escalating Toxins** | Despair → Isolation → Disgust | 10% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of 100% |
+| **Escalation** | Isolation → Greed → Guilt | 20% increased Damage for each different Warcry you've used Recently; 25% increased Warcry Speed |
+| **Escape Strategy** | Despair → Paranoia → Despair | 100% increased Evasion Rating if you have been Hit Recently; 30% reduced Evasion Rating if you haven't been Hit Recently |
+| **Escape Velocity** | Greed → Disgust → Suffering | 30% increased Evasion Rating; 3% increased Movement Speed |
+| **Essence Infusion** | Envy → Envy → Greed | 12% faster start of Energy Shield Recharge; +12 to Intelligence |
+| **Eternal Agony** | Suffering → Greed → Disgust | Curses on Enemies Pinned by you do not expire; Enemies Pinned by you deal 25% reduced Damage |
+| **Ether Flow** | Envy → Greed → Envy | 25% reduced Mana Regeneration Rate while stationary; 50% increased Mana Regeneration Rate while moving; 5% reduced Movement Speed Penalty from using Skills while moving |
+| **Event Horizon** | Despair → Isolation → Guilt | 53% increased Chaos Damage; Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill |
+| **Everlasting Glory** | Disgust → Ire → Suffering | Skills have a 15% chance to not consume Glory |
+| **Everlasting Infusions** | Guilt → Suffering → Despair | Skills have 10% chance to not remove Elemental Infusions but still count as consuming them |
+| **Evocational Practitioner** | Paranoia → Envy → Suffering | Meta Skills gain 25% increased Energy if you've dealt a Critical Hit Recently; 5% increased Spirit Reservation Efficiency |
+| **Excruciation** | Ire → Disgust → Disgust | Impales inflicted on targets Pinned by you have 50% increased Magnitude; 30% increased Damage with Hits against Pinned Enemies |
+| **Expendable Army** | Ire → Greed → Isolation | Temporary Minion Skills have +2 to Limit of Minions summoned; 20% increased Minion Duration |
+| **Exploit** | Disgust → Envy → Isolation | 25% increased Damage with Hits against Enemies affected by Elemental Ailments; 15% increased Duration of Ignite, Shock and Chill on Enemies |
+| **Exploit the Elements** | Greed → Fear → Isolation | 24% increased Damage with Hits against Enemies affected by Elemental Ailments; 30% increased chance to inflict Ailments against Rare or Unique Enemies |
+| **Explosive Empowerment** | Paranoia → Suffering → Despair | Enemies you kill with Empowered Attacks have a 10% chance to Explode, dealing a tenth of their maximum Life as Fire Damage; Empowered Attacks deal 20% increased Damage |
+| **Explosive Impact** | Greed → Disgust → Fear | Burning Enemies you kill have a 5% chance to Explode, dealing a tenth of their maximum Life as Fire Damage; 15% increased Area of Effect |
+| **Exposed to the Cosmos** | Isolation → Fear → Paranoia | Damage Penetrates 18% Cold Resistance; 20% increased chance to inflict Ailments against Enemies with Exposure |
+| **Exposed to the Inferno** | Isolation → Envy → Disgust | Damage Penetrates 18% Fire Resistance; 15% increased duration of Ailments against enemies with Exposure |
+| **Exposed to the Storm** | Envy → Isolation → Despair | Damage Penetrates 18% Lightning Resistance; 20% increased duration of Ailments against enemies with Exposure |
+| **Extinguishing Exhalation** | Suffering → Despair → Paranoia | Remove Ignite when you Warcry |
+| **Eye for Trouble** | Envy → Ire → Envy | 30% increased Damage against High Alert Enemies; 30% increased Flask Charges gained on kill from High Alert Enemies |
+| **Falcon Technique** | Suffering → Suffering → Despair | 1% increased Attack Speed per 20 Dexterity, up to a maximum of 12% |
+| **Fan the Flames** | Suffering → Paranoia → Despair | 40% increased Elemental Ailment Threshold; 25% reduced Ignite Duration on you |
+| **Far Sighted** | Guilt → Ire → Fear | 30% reduced penalty to Accuracy Rating at range |
+| **Fast Acting Toxins** | Paranoia → Greed → Isolation | Damaging Ailments deal damage 12% faster |
+| **Fate Finding** | Fear → Despair → Greed | 20% increased Reservation Efficiency of Herald Skills |
+| **Fated End** | Disgust → Isolation → Despair | 30% increased Curse Duration; Enemies you Curse cannot Recharge Energy Shield; Targets Cursed by you have 50% reduced Life Regeneration Rate |
+| **Favourable Odds** | Despair → Greed → Disgust | 30% increased Block chance while Surrounded; 10% increased Deflection Rating while Surrounded; 40% increased Ailment and Stun Threshold while Surrounded |
+| **Fearful Paralysis** | Disgust → Fear → Ire | Enemies are Intimidated for 4 seconds when you Immobilise them |
+| **Feathered Fletching** | Isolation → Suffering → Suffering | Increases and Reductions to Projectile Speed also apply to Damage with Bows |
+| **Feel the Earth** | Paranoia → Suffering → Disgust | 40% increased Elemental Ailment Threshold; 25% reduced Shock duration on you |
+| **Fervour** | Fear → Guilt → Isolation | +1 to Maximum Frenzy Charges |
+| **Festering Wounds** | Suffering → Fear → Fear | 1% increased Magnitude of Poison you inflict per Impale on target; 20% increased Poison Duration |
+| **Final Barrage** | Isolation → Despair → Disgust | 10% reduced Cast Speed when on Full Life; 20% increased Cast Speed when on Low Life |
+| **Finality** | Isolation → Guilt → Envy | 60% increased Damage with Hits against Enemies that are on Low Life |
+| **Finesse** | Fear → Suffering → Disgust | Gain Accuracy Rating equal to your Intelligence; 10% increased Accuracy Rating |
+| **Finish Them** | Suffering → Despair → Guilt | 40% increased Culling Strike Threshold against Immobilised Enemies |
+| **Finish the Job** | Ire → Guilt → Disgust | 25% increased Critical Damage Bonus against High Alert Enemies; 25% increased Critical Damage Bonus against Enemies that are on Low Life |
+| **Firestarter** | Greed → Isolation → Guilt | 80% increased Flammability Magnitude; Enemies Ignited by you have -5% to Fire Resistance |
+| **First Approach** | Paranoia → Ire → Fear | Opening Blows deal 60% increased Damage; Cannot be Blinded while on Full Life |
+| **First Principle of the Hollow** | Paranoia → Despair → Disgust | 20% increased Evasion Rating; 20% increased maximum Energy Shield; +5% to Cold Resistance; +5% to Lightning Resistance |
+| **First Teachings of the Keeper** | Disgust → Greed → Despair | Gain Deflection Rating equal to 8% of Evasion Rating; 10% faster start of Energy Shield Recharge; +5% to Fire Resistance; +5% to Chaos Resistance |
+| **Flamekeeper** | Guilt → Ire → Ire | 20% increased Fire Damage; 30% reduced Magnitude of Ignite on you; 15% increased Ignite Magnitude |
+| **Flamewalker** | Suffering → Fear → Greed | Gain 15% of Damage as Extra Fire Damage while on Ignited Ground; 40% reduced Magnitude of Ignite on you |
+| **Flare** | Disgust → Disgust → Despair | Gain 15% of Damage as Extra Fire Damage if you've consumed an Endurance Charge in the past 8 seconds |
+| **Flash Storm** | Paranoia → Ire → Isolation | Damage Penetrates 15% Lightning Resistance; 30% increased chance to Shock |
+| **Flashy Parrying** | Greed → Guilt → Greed | 12% increased Block chance; 20% increased Parried Debuff Duration |
+| **Fleshcrafting** | Isolation → Greed → Fear | Minions gain 15% of their maximum Life as Extra maximum Energy Shield; 4% of Maximum Life Converted to Energy Shield |
+| **Flip the Script** | Ire → Disgust → Ire | Recover 50% of maximum Life when you Heavy Stun a Rare or Unique Enemy |
+| **Flow of Life** | Suffering → Envy → Fear | 10% of Damage taken Recouped as Life; Debuffs on you expire 10% faster |
+| **Flow of Time** | Disgust → Fear → Suffering | 20% increased speed of Recoup Effects; Buffs on you expire 10% slower |
+| **Flurry** | Ire → Greed → Ire | 20% increased Cold Damage; 10% increased Cast Speed while Chilled; 5% reduced Movement Speed Penalty from using Cold Skills while moving |
+| **Focused Channel** | Despair → Despair → Fear | Channelling Skills deal 25% increased Damage; 50% increased Stun Threshold while Channelling |
+| **Focused Thrust** | Fear → Ire → Greed | 75% increased Melee Damage with Spears while Surrounded; 40% increased Projectile Damage with Spears while there are no Enemies within 3m |
+| **For Battle** | Isolation → Paranoia → Fear | Gain Onslaught for 8 seconds on Killing Blow with Boosted Skills |
+| **For Honour** | Envy → Ire → Isolation | Skills gain 1 Glory when you use a Boosted Skill |
+| **For Justice** | Suffering → Suffering → Paranoia | Boosted Skills have a 50% chance to Intimidate on hit; 30% increased effect of Intimidate inflicted by Boosted Skills |
+| **Forager** | Ire → Paranoia → Guilt | Life Flasks gain 0.25 charges per Second; Mana Flasks gain 0.25 charges per Second; 50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds |
+| **Forces of Nature** | Suffering → Isolation → Ire | Attack Damage Penetrates 15% of Enemy Elemental Resistances |
+| **Forcewave** | Greed → Paranoia → Paranoia | 20% increased Knockback Distance; 20% increased Stun Buildup; 20% increased Global Physical Damage |
+| **Forthcoming** | Despair → Greed → Suffering | 16% reduced Skill Effect Duration; 10% increased Cooldown Recovery Rate |
+| **Fortified Aegis** | Isolation → Envy → Ire | 100% increased Armour, Evasion and Energy Shield from Equipped Shield |
+| **Fortified Flask** | Guilt → Ire → Envy | 20% of Damage is taken from Mana before Life if you've used a Mana Flask in the past 8 seconds |
+| **Fortified Location** | Suffering → Despair → Disgust | 10% increased Armour and Evasion Rating per Summoned Totem in your Presence; 10% increased Attack Damage per Summoned Totem in your Presence |
+| **Fortifying Blood** | Greed → Paranoia → Fear | 40% increased Armour and Evasion Rating while Leeching; 15% increased amount of Life Leeched |
+| **Frantic Fighter** | Ire → Guilt → Suffering | 30% reduced Accuracy Rating while Surrounded; 100% increased Attack Damage while Surrounded |
+| **Frantic Reach** | Disgust → Despair → Fear | 15% increased Area of Effect for Attacks; 20% reduced Accuracy Rating |
+| **Frantic Swings** | Disgust → Despair → Despair | Enemies Blinded by you have 30% reduced Critical Hit Chance; 20% increased Blind Effect |
+| **Frazzled** | Despair → Disgust → Paranoia | 30% increased Magnitude of Shock you inflict; 15% increased Mana Regeneration Rate |
+| **Freedom of Movement** | Greed → Greed → Envy | 20% increased Evasion Rating; 5% reduced Movement Speed Penalty from using Skills while moving; 10% reduced Slowing Potency of Debuffs on You |
+| **Frenetic** | Ire → Suffering → Guilt | 35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds |
+| **Frostwalker** | Paranoia → Fear → Suffering | Gain 15% of Damage as Extra Cold Damage while on Chilled Ground; 40% reduced Effect of Chill on you |
+| **Frozen Claw** | Suffering → Envy → Ire | Gain 8% of Damage as Extra Cold Damage while Shapeshifted |
+| **Frozen Limit** | Greed → Envy → Fear | +1 to maximum Cold Infusions |
+| **Fuel the Fight** | Fear → Despair → Guilt | 30% increased amount of Mana Leeched; Leech Mana 10% faster |
+| **Full Counter** | Guilt → Guilt → Greed | 30% increased Parried Debuff Duration; 20% increased Parry Hit Area of Effect |
+| **Full Recovery** | Despair → Envy → Guilt | 15% increased Mana Regeneration Rate; 15% increased Life Regeneration rate; 12% increased Cast Speed while on Full Mana |
+| **Full Salvo** | Ire → Isolation → Greed | 25% increased Damage with Crossbows for each type of Ammunition fired in the past 10 seconds |
+| **Fulmination** | Suffering → Suffering → Greed | 40% increased Damage with Hits against Ignited Enemies; 80% increased Flammability Magnitude |
+| **Gelid Fangs** | Disgust → Envy → Suffering | Fragment Skills have 35% increased Freeze Buildup; Damage Penetrates 10% of Enemy Elemental Resistances while Shapeshifted |
+| **Gem Enthusiast** | Isolation → Greed → Suffering | 5% increased Maximum Life if you have at least 10 Red Support Gems Socketed; 5% increased Movement Speed if you have at least 10 Green Support Gems Socketed; 5% increased Maximum Mana if you have at least 10 Blue Support Gems Socketed |
+| **General Electric** | Isolation → Suffering → Greed | 40% increased chance to Shock; 5% increased Attack and Cast Speed with Lightning Skills |
+| **General's Bindings** | Paranoia → Fear → Envy | Gain 8% of Evasion Rating as extra Armour |
+| **Giants Bellow** | Envy → Despair → Greed | 10% Surpassing chance for Slam Skills you use yourself to cause an Aftershock; 15% increased Warcry Duration |
+| **Giantslayer** | Despair → Isolation → Despair | 30% increased Damage with Hits against Rare and Unique Enemies; 30% increased chance to inflict Ailments against Rare or Unique Enemies |
+| **Gigantic Following** | Envy → Guilt → Isolation | Your Minions are Gigantic; 25% reduced Reservation Efficiency of Minion Skills |
+| **Glaciated** | Greed → Despair → Greed | Fragment Skills have 10% increased Area of Effect per second of Detonation Time |
+| **Glaciation** | Paranoia → Guilt → Isolation | Damage Penetrates 18% Cold Resistance; Gain 6% of Elemental Damage as Extra Cold Damage |
+| **Glancing Deflection** | Suffering → Envy → Envy | 10% increased Deflection Rating |
+| **Glazed Flesh** | Isolation → Fear → Fear | 4% of Damage Taken Recouped as Life, Mana and Energy Shield |
+| **Glorious Anticipation** | Paranoia → Despair → Despair | Skills gain 1 Glory every 2 seconds for each Rare or Unique monster in your Presence |
+| **Goring** | Ire → Isolation → Isolation | 20% increased amount of Life Leeched; 3% increased maximum Life |
+| **Grace of the Ancestors** ★ | Melancholy → Envy → Fear | 10% increased Attack Speed; Every Rage also grants 1% increased Evasion Rating |
+| **Grandstanding** | Paranoia → Ire → Envy | Warcry Skills have 20% increased Area of Effect; 20% increased effect of Intimidate |
+| **Gravedigger** | Ire → Fear → Disgust | Minions Revive 15% faster; Recover 2% of maximum Life when one of your Minions is Revived |
+| **Greatest Defence** | Suffering → Fear → Disgust | 4% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield |
+| **Greatsword** | Guilt → Disgust → Envy | +30% to Critical Damage Bonus with Two Handed Melee Weapons; +0.3 metres to Melee Strike Range with Two Handed Weapons |
+| **Grenadier** | Paranoia → Fear → Isolation | Grenade Skills have +1 Cooldown Use |
+| **Grip of Evil** | Isolation → Despair → Ire | Minions have 40% increased Critical Damage Bonus |
+| **Grit** | Suffering → Disgust → Envy | 20% chance when you gain an Endurance Charge to gain an additional Endurance Charge |
+| **Groundbreaking** | Fear → Despair → Despair | 15% Surpassing chance for Slam Skills you use yourself to cause an Aftershock; 25% increased Magnitude of Jagged Ground you create |
+| **Grounded Chalice** | Guilt → Ire → Greed | Remove Shock on you when you use a Mana Flask; 15% increased Mana Flask Charges gained; +8% to Lightning Resistance |
+| **Growing Peril** ★ | Melancholy → Suffering → Despair | 1% increased Chaos Damage over Time per 1% Capped Chaos Resistance |
+| **Growing Swarm** | Guilt → Paranoia → Fear | Minions have 20% increased Area of Effect; Minions have 20% increased Cooldown Recovery Rate |
+| **Guided Hand** | Fear → Envy → Envy | The next Attack you use within 4 seconds after Heavy Stunning a Rare or Unique Enemy is Ancestrally Boosted; Ancestrally Boosted Attacks deal 30% increased Damage |
+| **Guts** | Suffering → Ire → Ire | 30% increased Endurance Charge Duration; Recover 3% of maximum Life for each Endurance Charge consumed |
+| **Guttural Roar** | Paranoia → Ire → Disgust | Warcry Skills have 25% increased Area of Effect; 25% increased Warcry Speed; Warcries Debilitate Enemies |
+| **Hail** | Disgust → Fear → Greed | Empowered Attacks Gain 16% of Damage as Extra Cold Damage |
+| **Hale Heart** | Despair → Paranoia → Greed | 15% increased Life Recovery rate |
+| **Hale Traveller** | Envy → Disgust → Disgust | 25% increased Life Flask Charges gained; Life Flasks gain 0.25 charges per Second; 20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds |
+| **Hallowed** | Despair → Disgust → Disgust | Add 20% of maximum Energy Shield to your Stun Threshold; Add 20% of maximum Energy Shield to your Ailment Threshold |
+| **Harmonic Generator** | Paranoia → Fear → Despair | 40% increased Magnitude of Shock you inflict with Critical Hits; 40% increased Power Charge Duration |
+| **Harness the Elements** | Disgust → Disgust → Isolation | 20% increased Damage for each type of Elemental Ailment on Enemy |
+| **Harsh Winter** | Fear → Despair → Ire | 8% increased Cast Speed with Cold Skills; 16% increased Skill Effect Duration |
+| **Hastening Barrier** | Paranoia → Greed → Paranoia | 10% increased Cast Speed when on Full Life; 5% increased Cast Speed |
+| **Headshot** | Fear → Ire → Suffering | Projectiles have 50% increased Critical Damage Bonus against Enemies further than 6m; 30% increased Accuracy Rating |
+| **Heart Tissue** | Paranoia → Despair → Ire | 10% of Damage taken Recouped as Life; Regenerate 0.5% of maximum Life per second if you have been Hit Recently |
+| **Heart of the Brave** | Guilt → Fear → Fear | 15% increased speed of Recoup Effects; 30% increased Armour if you have been Hit Recently |
+| **Heartstopping Presence** | Isolation → Ire → Suffering | Enemies in your Presence have 75% reduced Life Regeneration rate |
+| **Heatproof** | Disgust → Disgust → Greed | +30% of Armour also applies to Fire Damage; 30% reduced Magnitude of Ignite on you; 10% increased Armour |
+| **Heavy Ammunition** | Guilt → Greed → Greed | 40% increased Projectile Stun Buildup; 5% reduced Attack Speed; 40% increased Projectile Damage |
+| **Heavy Armour** | Despair → Fear → Greed | Gain Armour equal to 150% of total Strength Requirements of Equipped Boots, Gloves and Helmet |
+| **Heavy Blade** | Greed → Isolation → Disgust | Sword Skills have 3% increased Area of Effect per Enemy killed Recently, up to a maximum of 30% |
+| **Heavy Buffer** | Greed → Paranoia → Isolation | 40% increased maximum Energy Shield; 5% of Damage taken bypasses Energy Shield |
+| **Heavy Contact** | Ire → Envy → Despair | Hits that Heavy Stun Enemies have Culling Strike |
+| **Heavy Drinker** | Envy → Envy → Envy | 30% increased Life Recovery from Flasks; Life Flasks applied to you grant Guard for 4 seconds equal to 8% of the Life Recovery they apply |
+| **Heavy Frost** | Despair → Fear → Paranoia | Hits ignore non-negative Elemental Resistances of Frozen Enemies; 20% increased Freeze Buildup |
+| **Heavy Weaponry** | Paranoia → Disgust → Envy | 15% increased Melee Damage; +15 to Strength; 15% increased Stun Buildup with Melee Damage |
+| **Hefty Unit** | Ire → Disgust → Suffering | +3 to Stun Threshold per Strength |
+| **Hidden Hand** | Paranoia → Ire → Suffering | 35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill |
+| **Hide of the Bear** | Suffering → Envy → Disgust | 40% increased Armour while Shapeshifted; 25% increased Stun Threshold while Shapeshifted; +1% to Maximum Fire Resistance while Shapeshifted |
+| **High Alert** | Ire → Ire → Greed | 50% increased Evasion Rating when on Full Life; 25% increased Stun Threshold while on Full Life |
+| **Hindered Capabilities** | Suffering → Greed → Envy | 30% increased Damage with Hits against Hindered Enemies; Debuffs you inflict have 10% increased Slow Magnitude |
+| **Hindering Obstacles** | Disgust → Guilt → Despair | Debuffs inflicted by Hazards have 30% increased Slow Magnitude; 30% increased Hazard Immobilisation buildup |
+| **Hinekora's Fury** | Envy → Isolation → Fear | Enemies killed by your Melee Totems have a 10% chance to Explode, dealing 25% of their maximum Life as Fire Damage |
+| **Hinekora's Protection** | Envy → Paranoia → Fear | Your Totems cannot die if they have been Summoned Recently; +10% to Chaos Resistance while you have a Totem |
+| **Hoarfrost** | Guilt → Despair → Ire | Fragment Skills fire 3 additional Projectiles if no Fragments have been triggered Recently; Fragment Skills have 25% increased Freeze Buildup |
+| **Holy Protector** | Disgust → Despair → Suffering | Minions have 25% increased maximum Life; 10% increased Block chance |
+| **Honed Blade** | Guilt → Disgust → Ire | 50% increased Damage with Hits against Rare and Unique Enemies; 15% increased Accuracy Rating |
+| **Honourless** | Ire → Guilt → Fear | 50% increased Melee Damage against Immobilised Enemies; 25% increased Armour if you've Hit an Enemy with a Melee Attack Recently |
+| **Hulking Smash** | Disgust → Guilt → Guilt | 30% increased Stun Buildup; +15 to Strength |
+| **Hunker Down** | Despair → Despair → Paranoia | Recover 20 Life when you Block; 80% less Knockback Distance for Blocked Hits; +2% to maximum Block chance |
+| **Hunter** | Fear → Guilt → Disgust | 50% increased damage against Demons; 50% increased Immobilisation buildup against Constructs; 50% increased duration of Ailments on Beasts; 50% increased damage against Undead enemies |
+| **Hunter's Talisman** | Paranoia → Paranoia → Paranoia | +1 Charm Slot |
+| **Hunting Companion** | Guilt → Envy → Ire | Culling Strike against Beasts while your Companion is in your Presence; 20% increased Culling Strike Threshold |
+| **Ice Storm** | Paranoia → Isolation → Disgust | Gain 6% of Cold damage as Extra Lightning damage; 15% reduced Effect of Chill on you; 15% increased Magnitude of Chill you inflict |
+| **Ice Walls** | Fear → Paranoia → Disgust | 200% increased Ice Crystal Life |
+| **Icebreaker** | Ire → Paranoia → Fear | Add 50% of maximum Energy Shield to your Freeze Threshold |
+| **Ichlotl's Inferno** | Envy → Suffering → Paranoia | Every Rage also grants 1% increased Fire Damage |
+| **Ignore Pain** | Despair → Fear → Suffering | Gain 3 Rage when Hit by an Enemy; Every Rage also grants 2% increased Stun Threshold |
+| **Ikiaho's Teachings** | Greed → Ire → Fear | Meta Skills have 10% increased Reservation Efficiency; 10% increased Mana Cost Efficiency of Skills used by Totems |
+| **Illuminated Crown** | Suffering → Paranoia → Suffering | 70% increased Energy Shield from Equipped Helmet; 20% increased Light Radius |
+| **Imbibed Power** | Ire → Disgust → Paranoia | 6% increased Attack Speed if you've used a Flask in the past 8 seconds; 25% increased Damage if you've used a Life Flask in the past 8 seconds |
+| **Immaterial** | Ire → Disgust → Envy | 30% increased Evasion Rating while you have Energy Shield; 50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds |
+| **Immolation** | Ire → Despair → Disgust | 25% increased Ignite Magnitude; +10 to Strength |
+| **Immortal Infamy** | Envy → Suffering → Fear | Recover 2% of maximum Life on Kill; +10 to Intelligence; 6% increased Life Recovery rate |
+| **Immortal Thirst** | Guilt → Suffering → Guilt | 25% increased amount of Mana Leeched; 15% increased maximum Energy Shield |
+| **Impact Area** | Paranoia → Envy → Disgust | 12% increased Area of Effect for Attacks; 12% increased Area of Effect if you have Stunned an Enemy Recently |
+| **Impact Force** | Fear → Ire → Fear | 25% increased Attack Area Damage; 20% increased Stun Buildup; 5% Surpassing chance for Slam Skills you use yourself to cause an Aftershock |
+| **Impair** | Envy → Suffering → Disgust | 25% increased Damage with One Handed Weapons; Attacks have 10% chance to Maim on Hit |
+| **Impending Doom** | Envy → Isolation → Ire | Your Curses have 20% increased Effect if 50% of Curse Duration expired; 40% faster Curse Activation |
+| **Impenetrable Shell** | Paranoia → Paranoia → Ire | Defend with 150% of Armour against Hits from Enemies that are further than 6m away |
+| **In Your Face** | Fear → Greed → Envy | 40% increased Melee Damage with Hits on targets within 2 metres |
+| **In the Thick of It** | Disgust → Despair → Greed | Regenerate 2.5% of maximum Life per second while Surrounded |
+| **Incendiary** | Isolation → Disgust → Guilt | 30% increased Damage with Hits against Burning Enemies; 60% increased Flammability Magnitude |
+| **Inescapable Cold** | Ire → Paranoia → Isolation | 40% increased Freeze Buildup; 20% increased Freeze Duration on Enemies |
+| **Infernal Limit** | Envy → Greed → Fear | +1 to maximum Fire Infusions |
+| **Infused Edge** | Paranoia → Disgust → Greed | Recover 2% of maximum Mana on kill against enemies affected by Necrotic Poison; 15% increased Poison Duration |
+| **Infused Flesh** | Greed → Envy → Envy | 10% of Damage taken Recouped as Life; +20 to maximum Life |
+| **Infused Limits** | Greed → Isolation → Paranoia | +1 to maximum number of Elemental Infusions |
+| **Infusing Power** | Fear → Paranoia → Suffering | 10% chance when collecting an Elemental Infusion to gain an additional Elemental Infusion of the same type |
+| **Infusion of Power** | Despair → Guilt → Fear | Gain a Power Charge when you consume an Elemental Infusion |
+| **Ingenuity** | Ire → Isolation → Suffering | +25 to Intelligence |
+| **Inherited Strength** | Envy → Suffering → Despair | Warcries have 15% chance to Empower 3 additional Attacks |
+| **Initiative** | Greed → Ire → Envy | Skills used while Readied Gain 5% of Damage as Extra Physical Damage; Skills used while Readied have 10% increased Area of Effect |
+| **Inner Faith** | Envy → Greed → Isolation | 20% increased Evasion Rating; 20% increased maximum Energy Shield; 25% reduced effect of Curses on you |
+| **Insightfulness** | Guilt → Disgust → Fear | 6% increased Intelligence; 12% increased Mana Regeneration Rate; 18% increased maximum Energy Shield |
+| **Inspiring Ally** | Ire → Suffering → Despair | Increases and Reductions to Companion Damage also apply to you |
+| **Inspiring Leader** | Paranoia → Greed → Greed | Banners also grant +25% to all Elemental Resistances for affected targets |
+| **Instilled Venom** | Fear → Despair → Suffering | 10% chance to Wither on Hit for 4 seconds per Necrotic Poison on targets; 15% increased Poison Duration |
+| **Insulated Treads** | Ire → Ire → Ire | 25% increased Armour and Evasion Rating; Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots |
+| **Insulating Hide** | Guilt → Greed → Suffering | +20% of Armour also applies to Elemental Damage while Shapeshifted; 20% faster start of Energy Shield Recharge while Shapeshifted |
+| **Intense Dose** | Fear → Fear → Disgust | 20% increased chance to inflict Ailments; 15% increased Duration of Damaging Ailments on Enemies |
+| **Intense Flames** | Guilt → Suffering → Fear | 35% increased Damage with Hits against Burning Enemies |
+| **Investing Energies** | Ire → Ire → Envy | 35% increased Mana Regeneration Rate while stationary |
+| **Invigorating Archon** | Envy → Isolation → Paranoia | Archon Buffs also grant 10% increased Movement Speed; Archon Buffs also grant +20% to all Elemental Resistances |
+| **Invigorating Hate** | Envy → Disgust → Despair | Consume all Rage when Shapeshifting to Human form to recover 1% of maximum life per Rage Consumed |
+| **Invocated Echoes** | Guilt → Greed → Isolation | Invocated Spells have 40% chance to consume half as much Energy |
+| **Invocated Efficiency** | Isolation → Envy → Paranoia | Triggered Spells deal 40% increased Spell Damage; 10% increased Mana Cost Efficiency |
+| **Invocated Limit** | Isolation → Ire → Greed | Invocated skills have 30% increased Maximum Energy |
+| **Iron Slippers** | Isolation → Envy → Guilt | +2 to Armour per 1 Item Energy Shield on Equipped Boots; 12% reduced Slowing Potency of Debuffs on You |
+| **Irreparable** | Guilt → Despair → Disgust | 100% increased Armour Break Duration |
+| **Jack of all Trades** | Greed → Fear → Envy | 2% increased Damage per 5 of your lowest Attribute |
+| **Javelin** | Greed → Despair → Disgust | 40% increased Critical Damage Bonus with Spears |
+| **Kaom's Blessing** ★ | Ferocity → Fear → Isolation | The next Fire Spell you cast yourself after using a Warcry is Ancestrally Boosted |
+| **Kaom's Roar** | Envy → Despair → Ire | Your Warcries cause your Molten Fissures to Aftershock |
+| **Kept at Bay** | Guilt → Paranoia → Suffering | 50% increased Ballista Immobilisation buildup; Attacks used by Ballistas have 10% increased Attack Speed |
+| **Killer Instinct** | Greed → Paranoia → Greed | 40% increased Attack Damage while on Full Life; 60% increased Attack Damage while on Low Life |
+| **Kitava's Voracity** | Disgust → Suffering → Suffering | Your Totems apply Ravenous on Hit for 8 seconds; Enemies Cannot Leech Life From you while you have a Totem |
+| **Kite Runner** | Ire → Isolation → Despair | 15% increased Projectile Speed; 15% increased Projectile Damage; 3% increased Movement Speed |
+| **Knight of Chitus** | Isolation → Fear → Envy | Gain Deflection Rating equal to 12% of Evasion Rating; 15% increased Block chance; 15% increased Parried Debuff Magnitude |
+| **Knight of Izaro** | Fear → Isolation → Disgust | +12% of Armour also applies to Elemental Damage; Gain Deflection Rating equal to 10% of Evasion Rating; Banner Skills have 15% increased Aura Magnitudes; 25% reduced Armour Break taken |
+| **Knight of Tarcus** | Disgust → Isolation → Fear | +20% of Armour also applies to Elemental Damage; 15% increased Glory generation; 30% increased Presence Area of Effect |
+| **Last Stand** | Paranoia → Fear → Fear | 25% increased Attack Damage while on Low Life; 25% increased Attack Damage while Surrounded; 25% increased Attack Damage if you have been Heavy Stunned Recently; 25% increased Attack Damage while you have no Life Flask uses left |
+| **Lasting Anguish** | Fear → Disgust → Greed | 25% Surpassing chance to extract an additional Impale; 20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds |
+| **Lasting Boons** | Isolation → Fear → Greed | Buffs on you expire 10% slower; 20% reduced Slowing Potency of Debuffs on You |
+| **Lasting Incantations** | Isolation → Greed → Disgust | 20% increased Spell Damage; 15% increased Skill Effect Duration |
+| **Lasting Toxins** | Despair → Isolation → Envy | 40% increased Poison Duration; 10% increased Skill Effect Duration |
+| **Lasting Trauma** | Suffering → Paranoia → Envy | 30% increased Magnitude of Ailments you inflict; 20% increased Duration of Damaging Ailments on Enemies; 5% reduced Attack Speed |
+| **Lavianga's Brew** | Fear → Isolation → Ire | 30% increased Mana Cost Efficiency of Attacks if you've used a Mana Flask in the past 8 seconds |
+| **Lay Siege** | Fear → Envy → Fear | 1% increased Damage per 1% Chance to Block |
+| **Lead by Example** | Disgust → Envy → Despair | Allies in your Presence have 30% increased Glory generation; 30% increased Presence Area of Effect |
+| **Leather Bound Gauntlets** | Greed → Suffering → Ire | +1 to Evasion Rating per 1 Item Armour on Equipped Gloves |
+| **Leeching Toxins** | Greed → Suffering → Suffering | 30% increased Magnitude of Poison you inflict; Recover 3% of maximum Life on Killing a Poisoned Enemy |
+| **Left Hand of Darkness** | Isolation → Suffering → Envy | Minions have 20% additional Physical Damage Reduction; Minions have +23% to Chaos Resistance; Attacks Gain 5% of Damage as extra Chaos Damage |
+| **Left Ventricle** | Fear → Envy → Suffering | 20% increased speed of Recoup Effects |
+| **Licking Wounds** | Fear → Disgust → Ire | 5% increased Life and Mana Regeneration Rate for each Minion in your Presence, up to a maximum of 40%; Minions have 15% increased maximum Life |
+| **Lifelong Friend** | Despair → Despair → Ire | Minions Revive 35% faster if all your Minions are Companions |
+| **Light on your Feet** | Disgust → Isolation → Greed | Immune to Maim; Immune to Hinder; 3% increased Movement Speed |
+| **Lightning Quick** | Fear → Fear → Isolation | 14% increased Lightning Damage; 6% increased Attack and Cast Speed with Lightning Skills |
+| **Lightning Rod** | Suffering → Isolation → Isolation | 30% chance for Lightning Damage with Hits to be Lucky |
+| **Lightning Storm** | Guilt → Despair → Isolation | Gain 6% of Lightning damage as Extra Cold damage; 15% reduced effect of Shock on you; 15% increased Magnitude of Shock you inflict |
+| **Lingering Horror** | Isolation → Disgust → Disgust | 29% increased Chaos Damage; 15% increased Skill Effect Duration |
+| **Lingering Whispers** | Isolation → Despair → Envy | 40% increased Curse Duration; 10% increased Curse Magnitudes |
+| **Living Death** | Greed → Suffering → Disgust | Minions have +22% to all Elemental Resistances; Minions have +3% to all Maximum Elemental Resistances |
+| **Lockdown** | Guilt → Despair → Despair | 60% increased Damage against Immobilised Enemies |
+| **Locked On** | Despair → Disgust → Envy | 15% increased Accuracy Rating; 25% increased Damage with Hits against Rare and Unique Enemies |
+| **Lone Warrior** | Suffering → Paranoia → Disgust | Aura Skills have 14% increased Magnitudes; Your Aura Buffs do not affect Allies |
+| **Long Distance Relationship** | Guilt → Envy → Paranoia | 30% increased Presence Area of Effect; Minions have 15% increased Area of Effect |
+| **Loose Flesh** | Ire → Fear → Greed | 20% of Elemental Damage taken Recouped as Life |
+| **Lord of Horrors** | Isolation → Isolation → Ire | 12% increased Reservation Efficiency of Minion Skills |
+| **Lord of the Squall** ★ | Contempt → Isolation → Despair | Grant Elemental Archon to your Minions for 5 seconds when they Revive |
+| **Low Tolerance** | Suffering → Greed → Isolation | 60% increased Magnitude of Poison you inflict on targets that are not Poisoned |
+| **Lucidity** | Envy → Disgust → Suffering | 8% of Damage is taken from Mana before Life; +15 to Intelligence |
+| **Lucky Rabbit Foot** | Isolation → Disgust → Ire | 30% increased Damage while you have an active Charm; 6% increased Movement Speed while you have an active Charm |
+| **Lunaris' Despair** | Despair → Ire → Paranoia | Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage |
+| **Lust for Power** | Isolation → Guilt → Guilt | 20% chance when you gain a Power Charge to gain an additional Power Charge |
+| **Lust for Sacrifice** | Disgust → Suffering → Paranoia | 50% increased Minion Damage while you have at least two different active Offerings |
+| **Made to Last** | Suffering → Fear → Guilt | 5% of Physical Damage prevented Recouped as Life; 30% increased Armour |
+| **Madness in the Bones** | Ire → Paranoia → Suffering | Gain 8% of Physical Damage as extra Chaos Damage |
+| **Magnum Opus** ★ | Ferocity → Despair → Isolation | Charms applied to you have 100% increased Effect per empty Charm slot |
+| **Maiming Strike** | Despair → Isolation → Ire | 25% increased Attack Damage; Attacks have 25% chance to Maim on Hit |
+| **Marathon Runner** | Paranoia → Fear → Guilt | 12% increased Movement Speed while Sprinting |
+| **Marked Agility** | Despair → Disgust → Suffering | 60% increased Mana Cost Efficiency of Marks; 4% increased Movement Speed if you've used a Mark Recently |
+| **Marked for Death** | Isolation → Suffering → Guilt | Culling Strike against Enemies you Mark |
+| **Marked for Sickness** | Guilt → Disgust → Isolation | Enemies you Mark take 10% increased Damage; Enemies you Mark have 10% reduced Accuracy Rating |
+| **Martial Artistry** | Isolation → Ire → Fear | 30% increased Critical Damage Bonus with Quarterstaves; 25% increased Accuracy Rating with Quarterstaves; +25 to Dexterity |
+| **Mass Hysteria** | Disgust → Disgust → Envy | 6% increased Attack Speed; Allies in your Presence have 6% increased Attack Speed |
+| **Mass Rejuvenation** | Ire → Paranoia → Greed | Regenerate 0.5% of maximum Life per second; Allies in your Presence Regenerate 1% of your Maximum Life per second |
+| **Master Fletching** | Fear → Despair → Disgust | 20% increased bonuses gained from Equipped Quiver |
+| **Master of Hexes** | Suffering → Fear → Suffering | 18% increased Curse Magnitudes; 25% reduced Curse Duration |
+| **Material Solidification** | Envy → Envy → Isolation | Gain 8% of Damage as Extra Physical Damage; 15% increased effect of Fully Broken Armour |
+| **Mauling Stuns** | Paranoia → Guilt → Suffering | 40% increased Stun Buildup against enemies within 2 metres; 20% increased Damage against Heavy Stunned enemies |
+| **Meat Recycling** | Paranoia → Despair → Guilt | 15% chance to not destroy Corpses when Consuming them |
+| **Mechanical Genius** | Despair → Despair → Envy | 10% increased Life Regeneration rate per Hazard Triggered in the past 8 seconds, up to 30%; 10% increased Mana Regeneration rate per Hazard Triggered in the past 8 seconds, up to 30% |
+| **Melding** | Guilt → Envy → Suffering | 40% increased maximum Energy Shield; 10% reduced maximum Mana |
+| **Melting Flames** | Fear → Paranoia → Paranoia | Enemies Ignited by you permanently take 1% increased Fire Damage for each second they have ever been Ignited by you, up to a maximum of 10% |
+| **Mending Deflection** | Despair → Envy → Fear | 20% of Damage taken from Deflected Hits Recouped as Life; 20% faster start of Energy Shield Recharge when not on Full Life |
+| **Mental Alacrity** | Fear → Envy → Paranoia | 5% increased Cast Speed; 15% increased Mana Regeneration Rate; +10 to Intelligence |
+| **Mental Perseverance** | Ire → Disgust → Greed | 10% of Damage is taken from Mana before Life; +15 to Intelligence |
+| **Mental Toughness** | Envy → Fear → Greed | 18% increased Mana Regeneration Rate; 25% increased Mana Cost Efficiency while on Low Mana |
+| **Might of the Ossuary** | Fear → Disgust → Suffering | Hits ignore Physical Damage Reduction of Pinned Enemy Monsters |
+| **Mighty Tower** | Paranoia → Paranoia → Despair | 3% increased Damage with Shield Skills per 2% Chance to Block Attack Damage |
+| **Mind Eraser** | Fear → Ire → Paranoia | 20% increased Mana Regeneration Rate; 15% increased Mana Cost Efficiency |
+| **Molten Being** | Guilt → Isolation → Disgust | 5% of Physical Damage taken as Fire Damage; Gain 5% of Damage as Extra Fire Damage |
+| **Molten Carapace** | Guilt → Disgust → Suffering | +2% to Maximum Fire Resistance while Ignited; 50% increased Fire Damage while Ignited; 50% increased Armour while Ignited |
+| **Molten Claw** | Suffering → Greed → Paranoia | Gain 8% of Damage as Extra Fire Damage while Shapeshifted |
+| **Moment of Truth** | Ire → Suffering → Disgust | 40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently |
+| **Momentum** | Envy → Guilt → Suffering | Ignore all Movement Penalties from Armour; 5% reduced Slowing Potency of Debuffs on You |
+| **Morgana, the Storm Seer** | Envy → Despair → Paranoia | 10% faster start of Energy Shield Recharge; +8% of Armour also applies to Elemental Damage; 50% reduced effect of Shock on you; You cannot be Electrocuted |
+| **Multi Shot** | Ire → Isolation → Disgust | +24% Surpassing chance to fire an additional Projectile |
+| **Multitasking** | Paranoia → Disgust → Fear | 12% increased Cooldown Recovery Rate; 15% increased Skill Effect Duration |
+| **Mutewind Agility** | Suffering → Envy → Suffering | +30% of Armour also applies to Cold Damage; +8% to Cold Resistance; 3% increased Movement Speed |
+| **Mystic Avalanche** ★ | Ferocity → Isolation → Suffering | Final Echo of Cascadable Spells also Cascades to either side of the targeted Area along a random axis |
+| **Mystical Rage** | Isolation → Greed → Envy | Every Rage also grants 2% increased Spell Damage |
+| **Natural Immunity** | Greed → Suffering → Paranoia | +2 to Ailment Threshold per Dexterity; +2 to Stun Threshold per Strength |
+| **Nature's Bite** | Ire → Despair → Suffering | 15% increased chance to inflict Ailments; 20% increased Elemental Damage |
+| **Near Sighted** | Ire → Envy → Paranoia | 30% increased penalty to Accuracy Rating at range; Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m |
+| **Near at Hand** | Paranoia → Isolation → Paranoia | 16% reduced Skill Effect Duration; 10% reduced Slowing Potency of Debuffs on You |
+| **Necrolyte** | Fear → Fear → Fear | Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres |
+| **Necromantic Ward** | Guilt → Envy → Fear | 30% reduced effect of Curses on you; 20% increased Life Regeneration rate; 30% increased damage against Undead enemies |
+| **Necrosectomy** | Fear → Suffering → Suffering | 15% increased Impale Magnitude per Necrotic Poison on target, up to a maximum of 45% |
+| **Necrotic Touch** | Despair → Despair → Suffering | Enemies your Undead Minions Critically Hit have 75% reduced Life Regeneration Rate for 4 seconds |
+| **Necrotised Flesh** | Fear → Guilt → Fear | Minions have 40% increased maximum Life; Minions have 10% reduced Life Recovery rate |
+| **Ngamahu's Scorching** | Despair → Greed → Despair | Gain 10% of Damage as Extra Fire Damage while you have a Totem; 50% reduced duration of Ignites inflicted on you while you have a Totem; Totems have 20% additional Physical Damage Reduction |
+| **Nimble Strength** | Greed → Despair → Isolation | Gain Accuracy Rating equal to your Strength; 10% increased Attack Damage |
+| **Non Lethal** | Greed → Greed → Greed | 20% increased Bleeding Duration; 10% chance for Attacks to Maim on Hit against Bleeding Enemies |
+| **Nourishing Ally** | Ire → Fear → Guilt | 20% increased Life Recovery Rate while your Companion is in your Presence; Companions have 20% increased maximum Life |
+| **Nurturing Guardian** | Paranoia → Despair → Suffering | Life Recovery from your Flasks also applies to your Companions |
+| **Oath of the Brotherhood** | Paranoia → Suffering → Guilt | Collect all Remnants in your Presence when Stealth breaks; Remnants you create have 20% increased effect |
+| **Off-Balancing Retort** | Greed → Fear → Suffering | 30% increased Parried Debuff Duration |
+| **One For All** | Disgust → Paranoia → Suffering | 8% reduced Area of Effect; 40% increased Presence Area of Effect |
+| **One With Flame** | Greed → Greed → Isolation | 50% reduced Magnitude of Ignite on you |
+| **One with the River** | Guilt → Paranoia → Isolation | 30% increased Armour, Evasion and Energy Shield while wielding a Quarterstaff; 30% increased Stun Buildup with Quarterstaves; 30% increased Freeze Buildup with Quarterstaves; 30% increased Magnitude of Daze |
+| **One with the Storm** | Isolation → Suffering → Disgust | Quarterstaff Skills that consume Power Charges count as consuming an additional Power Charge |
+| **Ossification** | Despair → Isolation → Greed | 25% increased Global Physical Damage; Gain 15% of Damage as Extra Physical Damage against Pinned Enemies |
+| **Overexposure** | Suffering → Isolation → Greed | 40% increased Exposure Effect |
+| **Overflowing Power** | Isolation → Envy → Greed | +1 to Maximum Power Charges |
+| **Overheating Blow** | Disgust → Suffering → Guilt | Gain 25% of Physical Damage as Extra Fire Damage against Heavy Stunned Enemies |
+| **Overload** | Paranoia → Isolation → Envy | Damage Penetrates 15% Lightning Resistance; Damage Penetrates 10% Lightning Resistance if on Low Mana |
+| **Overwhelm** | Despair → Fear → Envy | 25% increased Damage with Two Handed Weapons; 15% increased Stun Buildup |
+| **Overwhelming Strike** | Despair → Envy → Disgust | 25% increased Critical Damage Bonus for Attack Damage; 30% more Stun Buildup with Critical Hits |
+| **Overzealous** | Fear → Despair → Isolation | 16% increased Cast Speed; 15% increased Mana Cost of Skills |
+| **Pack Encouragement** | Isolation → Disgust → Despair | 5% increased Attack Damage for each Minion in your Presence, up to a maximum of 80% |
+| **Paragon** ★ | Ferocity → Isolation → Despair | +5% to Quality of all Skills; +5 to all Attributes |
+| **Paranoia** | Guilt → Ire → Suffering | 50% increased Surrounded Area of Effect |
+| **Passthrough Rounds** | Greed → Guilt → Isolation | Projectiles Pierce enemies with Fully Broken Armour; 20% increased Global Physical Damage |
+| **Patient Barrier** | Suffering → Isolation → Fear | 50% increased maximum Energy Shield; 20% slower start of Energy Shield Recharge |
+| **Pefected Priming** | Guilt → Disgust → Despair | Hazards gain 25% Critical Damage Bonus per second while armed, up to 100% |
+| **Perandus Heirloom** | Despair → Disgust → Fear | 20% increased Projectile Speed while wielding a Dagger; +0.4 metres to Melee Strike Range with Daggers |
+| **Perfect Opportunity** | Ire → Suffering → Suffering | 30% increased Stun Buildup; Damage with Hits is Lucky against Heavy Stunned Enemies |
+| **Perfectly Placed Knife** | Fear → Paranoia → Isolation | 30% increased Attack Damage against Bleeding Enemies; 30% increased Magnitude of Bleeding you inflict with Critical Hits |
+| **Perforation** | Greed → Greed → Suffering | 20% chance for Bleeding to be Aggravated when Inflicted against Enemies on Jagged Ground; 40% increased Jagged Ground Duration |
+| **Perpetual Freeze** | Guilt → Ire → Isolation | 15% increased Chill and Freeze Duration on Enemies; 20% increased Freeze Buildup; 15% increased Magnitude of Chill you inflict |
+| **Perpetual Motion** | Greed → Disgust → Paranoia | 25% increased Mana Cost Efficiency of Channelling Skills; 50% chance to Avoid being Stunned while Channelling |
+| **Personal Touch** | Disgust → Despair → Ire | 20% increased Attack Damage; 12% increased Immobilisation Buildup |
+| **Pierce the Heart** | Despair → Isolation → Paranoia | Arrows Pierce an additional Target |
+| **Piercing Claw** | Greed → Ire → Despair | Damage Penetrates 15% of Enemy Elemental Resistances while Shapeshifted |
+| **Piercing Ice** | Isolation → Guilt → Disgust | Damage Penetrates 15% Cold Resistance; +10 to Intelligence |
+| **Piercing Shot** | Disgust → Guilt → Disgust | +50% Surpassing chance to Pierce a target |
+| **Pile On** | Isolation → Ire → Ire | 30% increased effect of Fully Broken Armour |
+| **Pin and Run** | Disgust → Despair → Disgust | 30% increased Pin Buildup; 5% increased Movement Speed if you've Pinned an Enemy Recently |
+| **Pin their Motivation** | Greed → Despair → Despair | Enemies Pinned by you cannot deal Critical Hits; 20% increased Pin Duration |
+| **Planned Departure** | Despair → Guilt → Guilt | 35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently |
+| **Pliable Flesh** | Greed → Disgust → Isolation | 8% of Damage taken Recouped as Life; 25% increased speed of Recoup Effects |
+| **Pocket Sand** | Paranoia → Guilt → Paranoia | 50% increased Blind Effect |
+| **Polished Iron** | Paranoia → Guilt → Despair | Gain additional Stun Threshold equal to 30% of Item Armour on Equipped Armour Items; 25% increased Armour |
+| **Polymathy** | Isolation → Suffering → Paranoia | 7% increased Attributes |
+| **Potent Incantation** | Paranoia → Paranoia → Disgust | 30% increased Spell Damage; 5% reduced Cast Speed |
+| **Potent Port** | Paranoia → Envy → Ire | 30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds; 40% increased Mana Recovery from Flasks |
+| **Power Conduction** | Guilt → Suffering → Suffering | 25% increased Magnitude of Shock you inflict; 25% increased Shock Duration |
+| **Power Shots** | Paranoia → Isolation → Suffering | 50% increased Critical Damage Bonus with Crossbows; 15% reduced Attack Speed with Crossbows |
+| **Practised Hunter** | Envy → Fear → Despair | 30% increased Damage if you've killed a Bleeding Enemy Recently |
+| **Precise Point** | Guilt → Envy → Despair | 25% increased Damage with Spears; 25% increased Accuracy Rating with Spears |
+| **Precision Salvo** | Despair → Envy → Envy | 12% increased Accuracy Rating; 6% increased Attack Speed; 8% increased Projectile Speed |
+| **Preemptive Strike** | Guilt → Disgust → Greed | Opening Blows have 45% increased Critical Damage Bonus |
+| **Presence Present** | Ire → Fear → Isolation | 35% increased Attack Damage while you have an Ally in your Presence; Allies in your Presence have +100 to Accuracy Rating |
+| **Preservation** | Disgust → Suffering → Ire | 25% increased Skill Effect Duration |
+| **Press the Advantage** | Despair → Guilt → Ire | 20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently |
+| **Price of Freedom** | Envy → Fear → Ire | 18% of Skill Mana Costs Converted to Life Costs; 15% increased Cost Efficiency of Attacks |
+| **Primal Growth** | Envy → Fear → Fear | 8% increased Area of Effect for Attacks; 15% increased Area of Effect if you've Killed Recently |
+| **Primal Protection** | Guilt → Greed → Paranoia | 40% increased Charm Charges gained; 40% increased Charm Effect Duration |
+| **Primal Rage** | Suffering → Guilt → Paranoia | +12 to maximum Rage while Shapeshifted |
+| **Primal Sundering** | Guilt → Fear → Ire | Damage Penetrates 12% Elemental Resistances; 8% increased Area of Effect for Attacks |
+| **Primed to Explode** | Suffering → Disgust → Disgust | Detonator skills have 40% increased Area of Effect; Detonator skills have 80% reduced damage |
+| **Prism Guard** | Suffering → Despair → Ire | +30% of Armour also applies to Elemental Damage |
+| **Profane Commander** | Guilt → Isolation → Isolation | 4% increased Spirit; 30% increased Presence Area of Effect |
+| **Proficiency** | Fear → Guilt → Paranoia | +25 to Dexterity |
+| **Projectile Bulwark** | Ire → Fear → Despair | 30% increased Armour; Defend with 120% of Armour against Projectile Attacks |
+| **Proliferating Weeds** | Suffering → Ire → Paranoia | Fissure Skills have +1 to Limit |
+| **Prolonged Assault** | Guilt → Despair → Suffering | 16% increased Attack Damage; 16% increased Skill Effect Duration; Buffs on you expire 10% slower |
+| **Prolonged Fury** | Ire → Greed → Despair | Inherent loss of Rage is 25% slower |
+| **Prospero's Due** ★ | Contempt → Isolation → Isolation | 20% chance to gain a Power Charge when your Shades die; When you create a Shade consume all your Power Charges to create an additional Shade per Power Charge consumed |
+| **Prospero's Pact** | Isolation → Envy → Envy | Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered: •First Trap: 11% chance for Damage with Hits to be Lucky •Second Trap: 33% chance for Damage with Hits to be Lucky •Third Trap: 66% chance for Damage with Hits to be Lucky |
+| **Protraction** | Despair → Disgust → Guilt | 20% increased Skill Effect Duration; 15% increased Duration of Damaging Ailments on Enemies |
+| **Psychic Fragmentation** | Paranoia → Disgust → Isolation | 12% chance for Spell Skills to fire 2 additional Projectiles |
+| **Punctured Lung** | Fear → Guilt → Greed | Enemies you Fully Armour Break are Maimed; Enemies you Fully Armour Break cannot Regenerate Life |
+| **Pure Chaos** | Envy → Isolation → Guilt | Gain 11% of Damage as Extra Chaos Damage |
+| **Pure Power** | Suffering → Guilt → Suffering | 10% more Maximum Lightning Damage |
+| **Pyromancer** | Guilt → Guilt → Guilt | 20% increased Fire Damage; 10% increased Cast Speed while Ignited; 5% reduced Movement Speed Penalty from using Fire Skills while moving |
+| **Quick Fingers** | Envy → Suffering → Envy | Bow Attacks have +24% Surpassing chance to fire an additional Projectile |
+| **Quick Recovery** | Despair → Suffering → Greed | 40% increased Stun Recovery; Regenerate 5% of maximum Life over 1 second when Stunned |
+| **Quick Sand** | Ire → Guilt → Ire | 15% increased Sand Disk Travel Distance; 20% increased Global Physical Damage |
+| **Rallying Form** | Greed → Isolation → Fear | Companions in your Presence have Onslaught while you are Shapeshifted |
+| **Rallying Icon** | Greed → Despair → Guilt | When a Banner expires, recover 15% of the Glory required for that Banner |
+| **Ramako's Solstice** | Suffering → Fear → Envy | 8% increased Attack Speed while you have a Totem; Your Totems grant Onslaught to allies in their Presence if they have been Summoned for 4 seconds |
+| **Rapid Reload** | Fear → Guilt → Suffering | 40% increased Crossbow Reload speed |
+| **Rapid Strike** | Ire → Fear → Fear | 8% increased Melee Attack Speed; +30 to Accuracy Rating |
+| **Rapier** | Fear → Ire → Disgust | 30% increased Critical Damage Bonus with One Handed Melee Weapons; +0.2 metres to Melee Strike Range with One Handed Weapons |
+| **Rattled** | Greed → Fear → Ire | 50% increased Shock Duration; +20 to maximum Mana |
+| **Raw Mana** | Suffering → Ire → Isolation | 8% increased maximum Mana; 10% increased Mana Cost of Skills |
+| **Reaching Strike** | Isolation → Paranoia → Guilt | 25% increased Melee Damage; +0.2 metres to Melee Strike Range |
+| **Readied Recovery** | Suffering → Isolation → Suffering | Skills used while Readied have 30% increased amount Leeched; 20% increased Damage while Leeching Life |
+| **Ready to Strike** | Guilt → Greed → Guilt | 25% reduced Movement Speed Penalty while Readied |
+| **Reaving** | Despair → Ire → Envy | 8% increased Attack Speed with One Handed Weapons; +15 to Dexterity |
+| **Redblade Discipline** | Despair → Despair → Greed | +30% of Armour also applies to Fire Damage; +8% to Fire Resistance; 20% increased Stun Threshold |
+| **Refills** | Greed → Ire → Isolation | Life Flasks gain 0.33 charges per Second |
+| **Refocus** | Paranoia → Suffering → Ire | 20% increased Mana Regeneration Rate; 20% increased Mana Regeneration Rate while stationary |
+| **Regenerative Flesh** | Greed → Disgust → Greed | Minions Recoup 15% of Damage taken as Life; 8% of Damage taken Recouped as Life |
+| **Reinforced Rallying** | Ire → Envy → Isolation | Remove all Damaging Ailments on you when you place a Banner; Banner Skills have 15% increased Aura Magnitudes |
+| **Reinvigoration** | Disgust → Envy → Ire | Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds; 20% increased Flask Effect Duration; 5% increased Skill Speed |
+| **Relentless Fallen** | Despair → Fear → Isolation | Minions have 8% increased Attack and Cast Speed; Minions have 20% increased Movement Speed; 3% increased Movement Speed |
+| **Remnant Attraction** | Despair → Disgust → Isolation | Remnants can be collected from 50% further away; 10% chance to create an additional Remnant |
+| **Repeating Explosives** | Suffering → Despair → Isolation | Grenades have 15% chance to activate a second time |
+| **Replenishing Horde** ★ | Melancholy → Isolation → Disgust | 25% Chance to revive a random Permanent Minion whenever you use a Command Skill; 25% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill |
+| **Reprisal** | Ire → Despair → Despair | 25% increased Parried Debuff Magnitude |
+| **Repulsion** | Disgust → Paranoia → Despair | 20% increased Spell Area Damage; Area Skills have 20% chance to Knock Enemies Back on Hit |
+| **Resolute Reach** | Ire → Disgust → Despair | 15% increased Area of Effect for Attacks; 3% reduced Movement Speed |
+| **Resolute Reprisal** | Despair → Ire → Despair | Your Heavy Stun buildup empties 50% faster if you've successfully Parried Recently; 30% increased Parry Range |
+| **Resolution** | Envy → Disgust → Envy | 25% increased Stun Threshold; 10% increased Global Armour, Evasion and Energy Shield |
+| **Restless Dead** | Despair → Fear → Disgust | Minions Revive 25% faster |
+| **Resurging Archon** | Envy → Isolation → Disgust | Archon recovery period expires 25% faster |
+| **Retaliation** | Ire → Fear → Suffering | 75% increased Thorns damage if you've Blocked Recently |
+| **Return to Nature** | Fear → Guilt → Ire | 20% increased Skill Effect Duration for Plant Skills; 25% increased Damage if you've Killed Recently |
+| **Reusable Ammunition** | Paranoia → Isolation → Despair | Bolts fired by Crossbow Attacks have 30% chance to not expend Ammunition if you've Reloaded Recently |
+| **Revenge** | Ire → Disgust → Isolation | Gain Physical Thorns damage equal to 10% of Item Armour on Equipped Body Armour |
+| **Reverberating Parry** | Guilt → Paranoia → Paranoia | 20% increased Parry Hit Area of Effect; 15% increased Parried Debuff Magnitude |
+| **Reverberation** | Paranoia → Guilt → Fear | Spell Skills have 15% increased Area of Effect |
+| **Rhythm of Fire** | Guilt → Guilt → Ire | 20% increased Fire Damage; 5% Surpassing chance for Slam Skills to cause an Aftershock |
+| **Rhythm of Ice** | Guilt → Ire → Guilt | 20% increased Cold Damage; 5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed |
+| **Right Hand of Darkness** | Envy → Isolation → Suffering | Minions have 20% increased Area of Effect; Minions have 10% chance to inflict Withered on Hit; Spells Gain 5% of Damage as extra Chaos Damage |
+| **Ripping Blade** | Despair → Guilt → Isolation | 2% increased Attack Speed with Swords per Enemy killed Recently, up to a maximum of 20% |
+| **Rivers of Blood** | Despair → Suffering → Despair | Enemies you kill on Blood Ground have a 10% chance to explode, dealing a tenth of their maximum Life as Physical Damage |
+| **Roaring Cries** | Suffering → Despair → Greed | Warcries have a minimum of 10 Power |
+| **Roil** | Disgust → Greed → Ire | Spell Skills have 25% increased Area of Effect; 10% reduced Spell Area Damage |
+| **Roll and Strike** | Guilt → Paranoia → Disgust | 25% increased Damage with Spears; 10% increased Attack Speed with Spears |
+| **Rongokurai's Grace** | Fear → Disgust → Despair | 50% more Armour from Equipped Boots while you have a Totem; 25% of Armour also applies to Elemental Damage while you have a Totem; Hits against you have 50% reduced Critical Damage Bonus while you have a Totem |
+| **Ruin** | Greed → Despair → Suffering | Spell Skills have 10% reduced Area of Effect; 35% increased Spell Area Damage |
+| **Ruination** | Suffering → Envy → Greed | 30% Surpassing Chance for Fissures to Branch an additional time |
+| **Ruinic Helm** | Paranoia → Isolation → Fear | +1 to Maximum Energy Shield per 8 Item Armour on Equipped Helmet |
+| **Run and Gun** | Suffering → Paranoia → Fear | Projectile Attacks have a 12% chance to fire two additional Projectiles while moving; 5% reduced Movement Speed Penalty from using Skills while moving |
+| **Sacrificial Blood** | Envy → Greed → Suffering | 40% increased Spell Damage with Spells that cost Life; 15% increased Life Cost of Skills |
+| **Sand in the Eyes** | Despair → Despair → Despair | 9% increased Attack Speed; Blind you inflict with Hits against Enemies is also applied to You |
+| **Sanguimantic Rituals** | Paranoia → Suffering → Isolation | Arcane Surge grants more Life Regeneration Rate instead of Mana Regeneration Rate; Regenerate 1% of maximum Life per second |
+| **Sanguine Rite** | Disgust → Disgust → Paranoia | Gain 1 Satiated each second while standing on Blood Ground |
+| **Sanguinic Corruption** | Despair → Isolation → Fear | Your Blood Ground applies Blood Fever on enemies, causing them to gain 2% of their maximum Life as Corrupted Blood per second |
+| **Saqawal's Guidance** | Guilt → Envy → Isolation | 20% increased Elemental Damage with Attacks; 15% increased Accuracy Rating; +10 to Dexterity |
+| **Saqawal's Hide** | Disgust → Fear → Disgust | 25% increased Armour and Evasion Rating; +5% to Lightning Resistance |
+| **Saqawal's Talon** | Disgust → Fear → Envy | 25% increased Armour and Evasion Rating; +5% to Cold Resistance |
+| **Savagery** | Suffering → Fear → Paranoia | 20% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge |
+| **Savoured Blood** | Despair → Ire → Ire | Leech Life 20% slower; 35% increased amount of Life Leeched |
+| **Savouring** | Disgust → Ire → Isolation | 20% chance for Flasks you use to not consume Charges; 20% increased Flask Effect Duration |
+| **Scales of the Wyvern** | Fear → Fear → Suffering | 20% increased Energy Shield Recharge Rate while Shapeshifted; 20% faster start of Energy Shield Recharge while Shapeshifted; +1% to Maximum Lightning Resistance while Shapeshifted |
+| **Searing Heat** | Despair → Suffering → Disgust | 100% increased Flammability Magnitude; Ignites you inflict deal Damage 10% faster |
+| **Secrets of the Orb** | Disgust → Suffering → Despair | Orb Skills have +1 to Limit |
+| **Seeing Stars** | Ire → Guilt → Paranoia | 20% increased Magnitude of Daze; 20% increased Daze Duration; 20% increased Stun Buildup |
+| **Self Immolation** | Suffering → Despair → Fear | Ignites you cause are reflected back to you; 40% reduced Magnitude of Ignite on you |
+| **Self Mortification** | Ire → Envy → Envy | Add 20% of maximum Energy Shield to your Stun Threshold; 20% increased Stun Threshold while on Full Life |
+| **Shadow Dancing** | Despair → Guilt → Despair | 40% faster start of Energy Shield Recharge if you've been Stunned Recently; 40% increased Evasion Rating if you have been Hit Recently |
+| **Shapeshifted Damage** | Greed → Guilt → Disgust | 12% increased Damage while Shapeshifted |
+| **Sharpened Claw** | Ire → Greed → Greed | 30% increased Physical Damage while Shapeshifted |
+| **Sharpened Storm** | Despair → Suffering → Isolation | Dagger Skills have 20% chance to double number of Projectiles fired |
+| **Shatter Palm** | Greed → Despair → Paranoia | 30% increased Stun Buildup; 30% increased Critical Damage Bonus |
+| **Shattered Crystal** | Suffering → Fear → Ire | 60% reduced Ice Crystal Life |
+| **Shattering** | Greed → Fear → Despair | 20% increased Magnitude of Chill you inflict; 20% increased Chill Duration on Enemies; 30% increased Freeze Buildup |
+| **Shattering Blow** | Fear → Guilt → Guilt | 50% increased Damage against Heavy Stunned enemies |
+| **Shattering Claws** | Fear → Paranoia → Envy | Fragments have a 20% chance to Detonate a second time |
+| **Shattering Daze** | Disgust → Isolation → Envy | Gain 15% of Physical Damage as Extra Cold Damage against Dazed Enemies |
+| **Shedding Skin** | Envy → Ire → Paranoia | 40% increased Elemental Ailment Threshold; 10% reduced duration of Ailments on you |
+| **Shield Expertise** | Disgust → Greed → Fear | 12% increased Block chance; 40% increased Block Recovery |
+| **Shimmering** | Envy → Envy → Suffering | 10% faster start of Energy Shield Recharge; 20% increased Evasion Rating if you haven't been Hit Recently; 3% increased Movement Speed while you have Energy Shield |
+| **Shimmering Mirage** | Envy → Despair → Fear | Add 30% of maximum Energy Shield to your Ailment Threshold; 10% reduced duration of Ailments on you |
+| **Shocking Limit** | Paranoia → Envy → Fear | +1 to maximum Lightning Infusions |
+| **Shockproof** | Disgust → Greed → Disgust | +30% of Armour also applies to Lightning Damage; 30% reduced effect of Shock on you; 10% increased Armour |
+| **Shockwaves** | Greed → Paranoia → Ire | 25% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently |
+| **Short Shot** | Suffering → Guilt → Envy | 10% reduced Projectile Speed; 20% increased Projectile Damage |
+| **Short Temper** | Disgust → Guilt → Ire | Gain 5 Rage on Melee Hit if you've spent a Frenzy Charge Recently |
+| **Shrapnel** | Guilt → Guilt → Disgust | +30% Surpassing chance to Pierce a target; Projectiles have 10% chance to Chain an additional time from terrain |
+| **Shredding Force** | Guilt → Isolation → Greed | 10% increased Critical Damage Bonus for each Enemy you've Pinned in the past 8 seconds, up to 50% |
+| **Shuriken** | Paranoia → Paranoia → Fear | You can apply +2 Maximum Impales on targets; 25% Surpassing chance to extract an additional Impale |
+| **Sic 'Em** | Paranoia → Greed → Disgust | Companions deal 60% increased damage against Immobilised enemies |
+| **Sigil of Fire** | Suffering → Guilt → Ire | 30% increased Damage with Hits against Ignited Enemies |
+| **Sigil of Ice** | Suffering → Disgust → Guilt | 30% increased Damage with Hits against Chilled Enemies |
+| **Sigil of Lightning** | Paranoia → Suffering → Paranoia | 30% increased Damage with Hits against Shocked Enemies |
+| **Silent Guardian** | Fear → Greed → Disgust | Minions have +20% to all Elemental Resistances; 20% increased Elemental Ailment Threshold |
+| **Silent Steps** | Disgust → Suffering → Envy | 40% increased Critical Damage Bonus with Ambushing Skills; 8% increased Movement Speed while in Stealth |
+| **Singular Purpose** | Disgust → Envy → Fear | 40% increased Damage with Two Handed Weapons; 5% reduced Attack Speed; 20% increased Stun Buildup |
+| **Siphon** | Paranoia → Envy → Guilt | 25% increased amount of Mana Leeched; Recover 2% of maximum Mana on Kill |
+| **Sitting Duck** | Despair → Despair → Guilt | Enemies are Maimed for 4 seconds after becoming Unpinned; 40% increased Attack Damage against Maimed Enemies |
+| **Skullcrusher** | Ire → Isolation → Ire | 20% more Damage against Heavy Stunned Enemies with Maces |
+| **Slicing Stance** | Disgust → Despair → Paranoia | Skills used while Readied have 40% increased Bleeding Magnitude |
+| **Sling Shots** | Envy → Ire → Suffering | 20% increased Projectile Damage; 20% increased chance to inflict Ailments with Projectiles |
+| **Slippery Ice** | Despair → Disgust → Greed | 25% reduced Effect of Chill on you; You are Unaffected by Chill while Dodge Rolling |
+| **Slow Burn** | Guilt → Suffering → Paranoia | 20% increased Ignite Magnitude; 20% increased Ignite Duration on Enemies |
+| **Smoke Inhalation** | Isolation → Envy → Fear | Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies |
+| **Sniper** | Isolation → Suffering → Despair | Arrows gain Critical Damage Bonus as they travel farther, up to 50% increased Critical Damage Bonus after 7 metres |
+| **Solaris' Wrath** | Ire → Despair → Paranoia | Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage |
+| **Soul Bloom** | Despair → Ire → Isolation | 15% faster start of Energy Shield Recharge |
+| **Spaghettification** | Isolation → Despair → Fear | +13 to all Attributes; 29% increased Chaos Damage; -7% to Chaos Resistance; 3% increased Movement Speed |
+| **Specialised Shots** | Guilt → Guilt → Suffering | 15% increased Bolt Speed; 20% increased Damage with Crossbows |
+| **Specialty Sapper** | Paranoia → Despair → Envy | Hazards have 10% Surpassing Chance to Rearm; Electrocute you inflict with Hazards can be Consumed an additional time; Freeze you inflict with Hazards can be Consumed an additional time |
+| **Spectral Ward** | Envy → Fear → Suffering | +1 to Maximum Energy Shield per 12 Item Evasion on Equipped Body Armour |
+| **Spell Haste** | Ire → Guilt → Isolation | 8% increased Cast Speed; 15% increased Evasion Rating |
+| **Spellblade** | Despair → Fear → Fear | 40% increased Spell Damage while wielding a Martial Weapon; +10 to Dexterity |
+| **Spike Pit** | Isolation → Isolation → Greed | Enemies in Jagged Ground you create take 10% increased Damage |
+| **Spiked Armour** | Despair → Guilt → Disgust | Thorns Damage has 50% chance to ignore Enemy Armour |
+| **Spiked Shield** | Fear → Suffering → Fear | 50% increased Armour, Evasion and Energy Shield from Equipped Shield; 2% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield |
+| **Spiral into Depression** | Envy → Despair → Suffering | 25% increased Armour; 25% increased maximum Energy Shield; 3% increased Movement Speed |
+| **Spiral into Insanity** | Greed → Isolation → Envy | 29% increased Chaos Damage; 20% increased Global Armour, Evasion and Energy Shield |
+| **Spiral into Mania** | Ire → Envy → Suffering | 10% increased Cast Speed; +13% to Chaos Resistance |
+| **Spirit of Daresso** | Suffering → Envy → Isolation | Sword Skills used from Ready Stance have 20% chance to be Echoed |
+| **Spirit of the Bear** | Greed → Envy → Despair | 25% increased Stun buildup while Shapeshifted; 50% increased Damage against Immobilised Enemies while Shapeshifted |
+| **Spirit of the Wolf** | Paranoia → Suffering → Suffering | Damage Penetrates 12% of Enemy Elemental Resistances while Shapeshifted; 6% increased Skill Speed while Shapeshifted |
+| **Spirit of the Wyvern** | Ire → Suffering → Greed | 25% increased Elemental Damage while Shapeshifted; 20% increased Accuracy Rating while Shapeshifted |
+| **Splinters** | Envy → Paranoia → Despair | Hits Break 50% increased Armour on targets with Ailments; 30% increased Stun Buildup |
+| **Split Shot** | Ire → Fear → Paranoia | Projectiles have 75% chance for an additional Projectile when Forking |
+| **Split the Earth** | Isolation → Paranoia → Disgust | 20% Surpassing chance for Mace Slam Skills you use yourself to cause an Aftershock |
+| **Splitting Ground** | Suffering → Suffering → Isolation | 20% Surpassing Chance to create an additional Fissure; +10 to Strength |
+| **Spray and Pray** | Fear → Greed → Suffering | 50% increased Attack Damage while moving; 20% reduced Accuracy Rating while moving; 5% reduced Movement Speed Penalty from using Skills while moving |
+| **Spreading Shocks** | Guilt → Disgust → Disgust | Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius |
+| **Spring Forest** | Ire → Paranoia → Envy | Overgrow allied Plants in your Presence when you use a Flask; Mana Flasks gain 0.25 charges per Second |
+| **Spring Well** | Guilt → Guilt → Despair | 30% increased Life Recovery from Flasks; 10% of Life Recovery from Flasks also applies to Mana |
+| **Stacking Toxins** | Isolation → Disgust → Paranoia | Targets can be affected by +1 of your Poisons at the same time; 20% reduced Magnitude of Poison you inflict |
+| **Staggering Palm** | Guilt → Isolation → Despair | 25% increased Knockback Distance; 25% increased Global Physical Damage; 25% increased Magnitude of Daze |
+| **Staggering Wounds** | Paranoia → Greed → Guilt | 50% chance to Knock Back Bleeding Enemies with Hits; 15% increased Magnitude of Bleeding you inflict |
+| **Stand Ground** | Greed → Paranoia → Guilt | Regenerate 1% of maximum Life per second while stationary; Regenerate 1% of maximum Life per second while affected by any Damaging Ailment |
+| **Stand and Deliver** | Disgust → Greed → Isolation | Projectiles deal 25% increased Damage with Hits against Enemies within 2m; Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m |
+| **Staunch Deflection** | Guilt → Despair → Fear | Deflected Hits cannot inflict Bleeding on you; Deflected Hits cannot inflict Maim on you; Gain Deflection Rating equal to 8% of Evasion Rating |
+| **Staunching** | Envy → Despair → Disgust | Life Flasks gain 0.25 charges per Second; +10 to Strength |
+| **Steadfast Resolve** | Guilt → Isolation → Paranoia | You cannot be Light Stunned if you've been Stunned Recently |
+| **Stigmata** | Disgust → Guilt → Fear | Recover 3% of maximum Life when you create an Offering; Offerings have 30% increased Maximum Life |
+| **Stimulants** | Despair → Greed → Greed | 10% increased Attack Speed if you've used a Flask in the past 8 seconds |
+| **Stomped** | Greed → Suffering → Despair | 50% increased Critical Damage Bonus against Stunned Enemies |
+| **Stopping Power** | Disgust → Ire → Guilt | Ignites you inflict deal Damage 12% faster; 15% increased Bolt Speed |
+| **Storm Driven** | Ire → Ire → Isolation | 15% of Elemental Damage taken Recouped as Energy Shield |
+| **Storm Surge** | Envy → Isolation → Greed | Damage Penetrates 8% Cold Resistance; Damage Penetrates 15% Lightning Resistance |
+| **Storm Swell** | Envy → Suffering → Suffering | Damage Penetrates 15% Cold Resistance; Damage Penetrates 8% Lightning Resistance |
+| **Storm's Rebuke** ★ | Melancholy → Suffering → Suffering | Fully Broken Armour you inflict also increases Cold and Lightning Damage Taken from Hits |
+| **Stormbreaker** | Isolation → Despair → Guilt | 20% increased Damage for each type of Elemental Ailment on Enemy |
+| **Stormcharged** | Fear → Fear → Envy | Damage Penetrates 8% of Enemy Elemental Resistances; 5% increased Attack and Cast Speed with Elemental Skills |
+| **Stormkeeper** | Ire → Guilt → Guilt | 20% increased Lightning Damage; 30% reduced effect of Shock on you; 15% increased Magnitude of Shock you inflict |
+| **Stormwalker** | Suffering → Greed → Fear | Gain 15% of Damage as Extra Lightning Damage while on Shocked Ground; 40% reduced effect of Shock on you |
+| **Straight Shot** | Envy → Paranoia → Isolation | Projectiles deal 15% increased Damage with Hits for each time they have Pierced |
+| **Strike Fast** | Envy → Envy → Disgust | 5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%; 3% increased Attack Speed |
+| **Strike True** | Disgust → Envy → Paranoia | 25% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently; 10% increased Area of Effect for Attacks |
+| **Strike True** | Paranoia → Envy → Envy | 20% increased Accuracy Rating; +10 to Dexterity |
+| **Stripped Defences** | Disgust → Isolation → Disgust | Exposure you inflict lowers Resistances by an additional 5% |
+| **Strong Brew** | Ire → Envy → Greed | 30% increased Life Recovery from Flasks; 20% increased Damage if you've used a Life Flask in the past 8 seconds |
+| **Strong Chin** | Paranoia → Ire → Guilt | 25% increased Armour and Evasion Rating; Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet |
+| **Stupefy** | Paranoia → Despair → Paranoia | 40% increased Damage against Dazed Enemies |
+| **Sturdy Ally** | Fear → Greed → Despair | Companions gain your Strength; +15 to Strength |
+| **Stylebender** | Greed → Paranoia → Suffering | Hits Break 30% increased Armour on targets with Ailments; 25% increased Global Physical Damage; +10 to Strength |
+| **Substitution** | Guilt → Paranoia → Greed | You Recoup 10% of damage taken by your Shades as Life; Shades have 25% increased maximum Life |
+| **Subterfuge Mask** | Ire → Suffering → Paranoia | +1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet |
+| **Succour** | Disgust → Despair → Guilt | 40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds |
+| **Sudden Escalation** | Disgust → Paranoia → Fear | 25% increased Spell Damage if you've dealt a Critical Hit Recently; 8% increased Cast Speed if you've dealt a Critical Hit Recently |
+| **Sudden Infuriation** | Fear → Suffering → Isolation | 4% chance that if you would gain Rage on Hit, you instead gain up to your maximum Rage |
+| **Sundering** | Disgust → Paranoia → Ire | Critical Hits Break 25% increased Armour; 40% increased Critical Damage Bonus against Enemies with Fully Broken Armour |
+| **Surging Beast** | Disgust → Ire → Disgust | Gain Arcane Surge when you Shapeshift to Human form after being Shapeshifted for at least 8 seconds |
+| **Surging Currents** | Fear → Envy → Isolation | Damage Penetrates 15% Lightning Resistance; +10 to Dexterity |
+| **Sweeping Flame** | Guilt → Disgust → Guilt | Damage Penetrates 15% Fire Resistance; +10 to Strength |
+| **Swift Blocking** | Ire → Fear → Ire | 12% increased Block chance; 1% increased Movement Speed for each time you've Blocked in the past 10 seconds |
+| **Swift Claw** | Suffering → Fear → Despair | 8% increased Skill Speed while Shapeshifted |
+| **Swift Flight** | Suffering → Suffering → Guilt | 15% increased Projectile Speed; 20% increased Global Physical Damage |
+| **Swift Interruption** | Guilt → Envy → Greed | 6% increased Movement Speed if you've successfully Parried Recently; 12% increased Attack Speed if you've successfully Parried Recently |
+| **Symbol of Defiance** | Despair → Ire → Greed | Recover 8% of maximum Life when you place a Banner; Recover 8% of maximum Mana when you place a Banner |
+| **Tactical Retreat** | Paranoia → Disgust → Despair | 10% increased Movement Speed while Surrounded; +0.5 metres to Dodge Roll distance while Surrounded |
+| **Tainted Strike** | Ire → Despair → Greed | 30% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits; 30% increased Critical Damage Bonus against Bleeding Enemies |
+| **Tasalio's Torrent** | Suffering → Paranoia → Ire | Gain 10% of Damage as Extra Cold Damage while you have a Totem; 50% reduced duration of Chill inflicted on you while you have a Totem |
+| **Taste for Blood** | Envy → Ire → Greed | Gain 20 Life per enemy killed; 2% chance to Recover all Life when you Kill an Enemy |
+| **Taut Flesh** | Disgust → Ire → Paranoia | 20% of Physical Damage taken Recouped as Life |
+| **Tawhoa's Cultivation** | Envy → Fear → Paranoia | Regenerate 1% of maximum Life per second while you have a Totem; +10% to Fire Resistance while you have a Totem; +10% to Cold Resistance while you have a Totem; +10% to Lightning Resistance while you have a Totem; +1% to Maximum Elemental Resistances while you have a Totem |
+| **Tawhoa's Overgrowth** | Isolation → Guilt → Suffering | Your Melee Totems can be Overgrown  Skills used by Overgrown Totems have: •Fissures Branch an additional time •Strikes deal Splash Damage •Slams have 25% chance to cause an additional Aftershock |
+| **Tempered Chalice** | Ire → Greed → Guilt | Remove Ignite on you when you use a Mana Flask; 15% increased Mana Flask Charges gained; +8% to Fire Resistance |
+| **Tempered Defences** | Fear → Guilt → Envy | 25% increased Armour; +15% of Armour also applies to Elemental Damage |
+| **Tempered Mind** | Isolation → Despair → Paranoia | 15% increased effect of Fully Broken Armour; 20% increased Global Physical Damage; +10 to Strength |
+| **Temporal Mastery** | Paranoia → Fear → Disgust | 16% increased Cooldown Recovery Rate |
+| **Tenfold Attacks** | Greed → Fear → Guilt | 4% increased Attack Speed; 6% increased Attack Speed if you've been Hit Recently; +10 to Strength |
+| **Thaumaturgic Generator** ★ | Melancholy → Disgust → Isolation | Grants Thaumaturgical Dynamism |
+| **The Fabled Stag** | Despair → Paranoia → Fear | Skills have 10% chance to not remove Charges but still count as consuming them; 40% increased Endurance, Frenzy and Power Charge Duration; +10 to Dexterity |
+| **The Frenzied Bear** | Envy → Guilt → Fear | 25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds; 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds; +10 to Strength |
+| **The Great Boar** | Envy → Suffering → Guilt | +1 Life per 4 Dexterity; +1 to Stun Threshold per Dexterity; +5 to Strength |
+| **The Howling Primate** | Guilt → Despair → Greed | 15% increased Presence Area of Effect; Aura Skills have 10% increased Magnitudes; +10 to Intelligence |
+| **The Molten One's Gift** | Guilt → Suffering → Greed | Fully Broken Armour you inflict also increases Fire Damage Taken from Hits; 15% increased effect of Fully Broken Armour; +10% to Fire Resistance |
+| **The Noble Wolf** | Fear → Greed → Guilt | 25% increased Magnitude of Ailments you inflict against Marked Enemies; 5% increased Spirit Reservation Efficiency; +10 to Dexterity |
+| **The Power Within** | Envy → Paranoia → Suffering | 40% increased Critical Damage Bonus if you've gained a Power Charge Recently |
+| **The Quick Fox** | Isolation → Despair → Suffering | 20% increased Deflection Rating while moving; 3% increased Movement Speed |
+| **The Raging Ox** | Suffering → Ire → Disgust | 25% reduced duration of Ailments on you; Hits against you have 30% reduced Critical Damage Bonus; +10 to Strength |
+| **The Soul Meridian** | Envy → Disgust → Fear | 8% faster start of Energy Shield Recharge; Gain Deflection Rating equal to 8% of Evasion Rating; 10% increased Mana Cost Efficiency; 10% increased Reservation Efficiency of non-Minion Skills |
+| **The Spring Hare** | Disgust → Despair → Isolation | Supported Skills have 20% chance for Damage with Hits to be Lucky; 20% chance for Damage of Enemies Hitting you to be Unlucky |
+| **The Wild Cat** | Disgust → Fear → Guilt | Gain Deflection Rating equal to 12% of Evasion Rating; 40% increased Evasion Rating while moving; +10 to Dexterity |
+| **The Winter Owl** | Greed → Greed → Fear | Gain Accuracy Rating equal to your Intelligence; 3% increased Evasion Rating per 10 Intelligence; +10 to Intelligence |
+| **Thickened Arteries** | Envy → Guilt → Greed | Regenerate 0.5% of maximum Life per second; 40% increased Life Regeneration Rate while stationary |
+| **Thicket Warding** | Paranoia → Fear → Paranoia | Recover 5% of maximum Mana when a Charm is used; 20% chance for Charms you use to not consume Charges |
+| **Thin Ice** | Suffering → Ire → Greed | 50% increased Damage with Hits against Frozen Enemies; 20% increased Freeze Buildup |
+| **Thirst for Endurance** | Despair → Envy → Ire | 25% chance when you gain an Endurance Charge to gain an additional Endurance Charge |
+| **Thirst for Power** | Envy → Ire → Despair | 25% chance when you gain a Power Charge to gain an additional Power Charge |
+| **Thornhide** | Ire → Greed → Fear | +6% to Thorns Critical Hit Chance |
+| **Thrill of Battle** | Guilt → Suffering → Ire | 20% increased Attack Speed while Surrounded |
+| **Thrill of the Fight** | Despair → Envy → Suffering | Consuming Glory grants you 3% increased Attack damage per Glory consumed for 6 seconds, up to 60% |
+| **Thrill of the Hunt** | Isolation → Paranoia → Paranoia | Gain 3 Rage when you kill a Bleeding Enemy; Recover 3% of maximum Life on Killing a Bleeding Enemy |
+| **Throatseeker** | Greed → Envy → Isolation | 50% increased Critical Damage Bonus; 20% reduced Critical Hit Chance |
+| **Throne of Blades** | Disgust → Greed → Envy | 35% increased Damage while at least 5 Buried Blades are in your Presence |
+| **Thunderstruck** | Despair → Paranoia → Paranoia | 50% increased Electrocute Buildup against Shocked Enemies; 50% increased Shock Chance against Electrocuted Enemies |
+| **Tides of Change** | Paranoia → Suffering → Fear | 25% increased Skill Effect Duration |
+| **Time Manipulation** | Fear → Despair → Envy | Debuffs you inflict have 10% increased Slow Magnitude; Debuffs on you expire 20% faster |
+| **Titanic** | Despair → Paranoia → Guilt | 30% increased Stun Buildup; 30% increased Stun Threshold; 5% increased Strength |
+| **Tolerant Equipment** | Guilt → Isolation → Fear | 15% increased Armour and Evasion Rating; Immune to Bleeding if Equipped Helmet has higher Armour than Evasion Rating; Immune to Poison if Equipped Helmet has higher Evasion Rating than Armour |
+| **Torturer's Thrill** | Envy → Fear → Isolation | 4% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40% |
+| **Total Incineration** | Guilt → Isolation → Suffering | 10% increased Ignite Duration on Enemies; 25% increased Damage with Hits against Ignited Enemies |
+| **Touch of the Grave** | Greed → Suffering → Guilt | Physical Spell Critical Hits build Pin |
+| **Touch the Arcane** | Despair → Isolation → Suffering | 40% increased effect of Arcane Surge on you |
+| **Towering Shield** | Ire → Despair → Guilt | 25% increased Chance to Block if you've Blocked a Hit with a Blocking Skill Recently; 50% increased Armour, Evasion and Energy Shield from Equipped Shield |
+| **Toxic Sludge** | Suffering → Guilt → Disgust | 40% increased Duration of Poisons you inflict against Slowed Enemies |
+| **Toxic Tolerance** | Suffering → Fear → Isolation | Immune to Poison |
+| **Trained Deflection** | Suffering → Despair → Suffering | Prevent +6% of Damage from Deflected Hits |
+| **Trained Turrets** | Greed → Despair → Ire | 30% increased Ballista Critical Damage Bonus; 20% increased Totem Duration |
+| **Tribal Fury** | Isolation → Ire → Isolation | Strikes deal Splash Damage |
+| **Trick Shot** | Suffering → Isolation → Guilt | Projectiles have 15% chance to Chain an additional time from terrain |
+| **Tukohama's Brew** | Isolation → Paranoia → Greed | 50% of Skill Mana costs Converted to Life Costs if you've used a Life Flask in the past 8 seconds |
+| **Tukohama's Fury** | Suffering → Suffering → Ire | Gain 3 Rage when you summon a Totem; Every Rage also grants 1% increased Totem Damage; Every Rage also grants 1% increased Totem Stun Buildup |
+| **Turn the Clock Back** | Fear → Fear → Despair | 15% increased Spell Damage; 10% reduced Projectile Speed for Spell Skills |
+| **Turn the Clock Forward** | Despair → Fear → Guilt | 20% increased Spell Damage; 15% increased Projectile Speed for Spell Skills |
+| **Unbending** | Fear → Despair → Paranoia | 10% increased Stun Threshold for each time you've been Hit by an Enemy Recently, up to 100%; 3% increased maximum Life |
+| **Unbothering Cold** | Fear → Isolation → Paranoia | +2% to Maximum Cold Resistance if you have at least 5 Blue Support Gems Socketed; +10% to Cold Resistance |
+| **Unbound Forces** | Disgust → Envy → Guilt | 25% increased Magnitude of Shock you inflict; 25% increased Magnitude of Chill you inflict; 40% increased Shock Duration; 40% increased Chill Duration on Enemies |
+| **Unbreakable** | Ire → Isolation → Fear | 10% reduced Slowing Potency of Debuffs on You; 15% increased Armour; 50% reduced Armour Break taken |
+| **Unerring Impact** | Greed → Disgust → Ire | 20% increased Accuracy Rating with Melee Weapons; +0.3 metres to Melee Strike Range |
+| **Unexpected Finesse** | Despair → Greed → Isolation | 20% increased Attack Damage; 30% increased Accuracy Rating while moving |
+| **Unfettered** ★ | Contempt → Envy → Despair | Unaffected by Bleeding; 10% increased Movement Speed while Sprinting; 50% increased Armour while Bleeding |
+| **Unforgiving** | Isolation → Greed → Greed | +4 to Maximum Rage; Inherent loss of Rage is 20% slower |
+| **Unhindered** | Suffering → Paranoia → Paranoia | 20% reduced Slowing Potency of Debuffs on You; 6% reduced Movement Speed Penalty from using Skills while moving |
+| **Unimpeded** | Isolation → Envy → Isolation | 24% reduced Slowing Potency of Debuffs on You |
+| **Unleash Fire** | Disgust → Guilt → Greed | Projectiles deal 75% increased Damage against Heavy Stunned Enemies |
+| **Unnatural Resilience** | Isolation → Isolation → Isolation | +3% to all Elemental Resistances; +2% to Maximum Fire Resistance if you have at least 5 Red Support Gems Socketed |
+| **Unsight** | Suffering → Disgust → Despair | Enemies you Mark cannot deal Critical Hits; Enemies near Enemies you Mark are Blinded |
+| **Unspoken Bond** | Greed → Despair → Envy | Companions have +30% to all Elemental Resistances; Companions have +30% to Chaos Resistance |
+| **Unstoppable Barrier** | Fear → Paranoia → Ire | 10% increased Block chance; 15% reduced Slowing Potency of Debuffs on You |
+| **Unyielding** | Disgust → Envy → Disgust | 15% increased Attack Speed if you've been Hit Recently; 8% reduced Slowing Potency of Debuffs on You |
+| **Urgent Call** | Fear → Isolation → Suffering | 18% increased Warcry Cooldown Recovery Rate; 24% increased Warcry Speed; Recover 2% of maximum Life and Mana when you use a Warcry |
+| **Utility Ordnance** | Disgust → Despair → Envy | 40% increased Cooldown Recovery Rate for Grenade Skills; 80% reduced Grenade Damage |
+| **Utmost Offering** | Paranoia → Fear → Greed | Offerings cannot be damaged if they have been created Recently |
+| **Valako's Tempest** | Fear → Disgust → Isolation | Gain 10% of Damage as Extra Lightning Damage while you have a Totem; 50% reduced duration of Shock inflicted on you while you have a Totem |
+| **Vale Shelter** | Greed → Disgust → Despair | Charms gain 0.2 charges per Second |
+| **Vampiric Embrace** | Ire → Despair → Ire | You have Onslaught while at maximum Satiated |
+| **Vampiric Transfusion** | Fear → Isolation → Envy | Remove Corrupted Blood equal to 2% of your maximum Life per second; Regenerate 1% of maximum Life per second |
+| **Vastiri Storm** | Paranoia → Guilt → Envy | Sand Disks have 20% increased Area of Effect; 30% reduced Sand Disk Travel Distance; 10% increased Global Physical Damage |
+| **Veil Beyond Death** | Suffering → Disgust → Isolation | Your Shades are Spectral |
+| **Vengeance** | Guilt → Fear → Envy | 10% of Thorns Damage Leeched as Life |
+| **Vengeful Fury** | Suffering → Ire → Despair | Gain 5 Rage when Hit by an Enemy; Every Rage also grants 1% increased Armour |
+| **Versatile Arms** | Ire → Isolation → Envy | 6% increased Attack Speed with One Handed Melee Weapons; 15% increased Accuracy Rating with One Handed Melee Weapons; +10 to Strength and Dexterity |
+| **Vial of Blood** | Paranoia → Despair → Greed | 30% increased amount of Life Leeched if you've used a Life Flask in the past 8 seconds |
+| **Viciousness** | Disgust → Greed → Paranoia | 3% increased Attack Speed per Enemy within 2 metres; +10 to Dexterity |
+| **Vigilance** | Guilt → Envy → Guilt | 12% increased Block chance; 10 Life gained when you Block; +2% to maximum Block chance |
+| **Vigorous Remnants** | Envy → Despair → Guilt | Regenerate 2% of maximum Life per second if you have collected a Remnant Recently |
+| **Vile Mending** | Greed → Fear → Fear | Minions have 20% increased maximum Life; Minions Regenerate 3% of maximum Life per second; Minions have +13% to Chaos Resistance |
+| **Viridi's Will** | Ire → Paranoia → Despair | Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Lightning Damage |
+| **Vivisection** | Disgust → Fear → Paranoia | You can apply +5 Maximum Impales on targets |
+| **Vocal Empowerment** | Isolation → Isolation → Despair | Warcries Empower an additional Attack |
+| **Void** | Isolation → Ire → Disgust | 29% increased Chaos Damage; Enemies you Curse have -3% to Chaos Resistance |
+| **Volatile Grenades** | Paranoia → Ire → Despair | 25% reduced Grenade Detonation Time |
+| **Volcanic Skin** | Suffering → Isolation → Paranoia | Gain 8% of Damage as Extra Fire Damage; +20% to Fire Resistance |
+| **Voll's Protection** | Isolation → Paranoia → Despair | 10% faster start of Energy Shield Recharge; +15% of Armour also applies to Elemental Damage; 10% increased Block chance; Gain 10 Energy Shield when you Block; Recover 10 Life when you Block |
+| **Voracious** | Greed → Isolation → Suffering | 15% increased Attack Speed while Leeching |
+| **Vulgar Methods** | Ire → Guilt → Despair | 35% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits; 10% reduced maximum Mana; +15 to Strength |
+| **Waning Hindrances** | Greed → Suffering → Fear | Debuffs on you expire 25% faster |
+| **Warding Fetish** | Fear → Suffering → Envy | 60% increased Energy Shield from Equipped Focus; 30% reduced effect of Curses on you; 30% increased Damage per Curse on you |
+| **Warding Potions** | Greed → Envy → Paranoia | 10% reduced Flask Charges used from Mana Flasks; Remove a Curse on you when you use a Mana Flask |
+| **Warlord Berserker** | Disgust → Fear → Fear | 40% reduced Presence Area of Effect; Allies in your Presence Regenerate 5 Rage per second if you have gained Rage Recently |
+| **Warlord Leader** | Fear → Fear → Paranoia | 40% increased Presence Area of Effect; Allies in your Presence deal 40% increased Damage |
+| **Warm the Heart** | Ire → Suffering → Fear | 60% increased Freeze Threshold; 25% reduced Freeze Duration on you |
+| **Wary Dodging** | Suffering → Suffering → Disgust | Cannot be Light Stunned if you haven't been Hit Recently |
+| **Wasting** | Guilt → Fear → Despair | 15% increased Duration of Damaging Ailments on Enemies; 30% increased Damage with Hits against Enemies affected by Ailments |
+| **Wasting Casts** | Fear → Envy → Despair | 15% chance to Hinder Enemies on Hit with Spells; 25% increased Damage with Hits against Hindered Enemies |
+| **Waters of Life** | Greed → Fear → Disgust | Recover 3% of maximum Life when you use a Mana Flask; Mana Flasks gain 0.25 charges per Second |
+| **Weary Traveller** | Paranoia → Guilt → Guilt | 25% increased Life Recovery from Flasks; Life Flasks gain 0.25 charges per Second; 20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds |
+| **Well of Power** | Fear → Ire → Ire | Recover 3% of maximum Mana when you consume a Power Charge; 20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds |
+| **Wellspring** | Disgust → Greed → Guilt | 40% increased Mana Recovery from Flasks; 30% of Mana Recovery from Flasks also applies to Life |
+| **Whirling Assault** | Envy → Disgust → Greed | 8% increased Attack Speed with Quarterstaves; Knocks Back Enemies if you get a Critical Hit with a Quarterstaff |
+| **Whispers from the Dark** | Despair → Despair → Isolation | Enemies within 2 metres of your Shades are Haunted |
+| **Wide Barrier** | Envy → Isolation → Isolation | 30% increased Block chance; 20% reduced Armour |
+| **Wild Storm** | Isolation → Fear → Isolation | Gain 4% of Damage as Extra Lightning Damage; Gain 4% of Damage as Extra Cold Damage; +10 to Dexterity |
+| **Wither Away** | Guilt → Guilt → Isolation | 20% increased Withered Magnitude; Unwithered enemies are Withered for 8 seconds when they enter your Presence |
+| **Wolf's Claw** | Disgust → Paranoia → Greed | 40% increased Attack Damage if you have Shapeshifted to an Animal form Recently |
+| **Woodland Aspect** | Suffering → Guilt → Isolation | Charms applied to you have 25% increased Effect |
+| **Wrapped Quiver** | Greed → Suffering → Envy | 20% increased bonuses gained from Equipped Quiver |
+| **Wyvern's Breath** | Guilt → Disgust → Paranoia | 40% increased Elemental Ailment Application if you have Shapeshifted to an Animal form Recently |
+| **Zarokh's Gift** ★ | Melancholy → Ferocity → Contempt | Sinister Jewel Socket |
+| **Zone of Control** | Isolation → Isolation → Envy | 10% increased Curse Magnitudes; 20% increased Area of Effect of Curses; Enemies you Curse are Hindered, with 15% reduced Movement Speed |

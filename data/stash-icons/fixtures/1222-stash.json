@@ -1,0 +1,1061 @@
+{
+  "icon_size": 71,
+  "items": [
+    {
+      "name": "Storm Rune",
+      "count": 1,
+      "at": [
+        44,
+        46
+      ]
+    },
+    {
+      "name": "Lesser Rebirth Rune",
+      "count": 1,
+      "at": [
+        114,
+        46
+      ]
+    },
+    {
+      "name": "Lesser Storm Rune",
+      "count": 2,
+      "at": [
+        184,
+        46
+      ]
+    },
+    {
+      "name": "Lesser Mind Rune",
+      "count": 1,
+      "at": [
+        254,
+        46
+      ]
+    },
+    {
+      "name": "Robust Rune",
+      "count": 1,
+      "at": [
+        324,
+        46
+      ]
+    },
+    {
+      "name": "Resolve Rune",
+      "count": 1,
+      "at": [
+        394,
+        46
+      ]
+    },
+    {
+      "name": "Greater Iron Rune",
+      "count": 5,
+      "at": [
+        464,
+        46
+      ]
+    },
+    {
+      "name": "Lesser Body Rune",
+      "count": 1,
+      "at": [
+        534,
+        46
+      ]
+    },
+    {
+      "name": "Lesser Resolve Rune",
+      "count": 1,
+      "at": [
+        604,
+        46
+      ]
+    },
+    {
+      "name": "Body Rune",
+      "count": 1,
+      "at": [
+        674,
+        46
+      ]
+    },
+    {
+      "name": "Iron Rune",
+      "count": 1,
+      "at": [
+        744,
+        46
+      ]
+    },
+    {
+      "name": "Greater Body Rune",
+      "count": 1,
+      "at": [
+        814,
+        46
+      ]
+    },
+    {
+      "name": "Greater Desert Rune",
+      "count": 3,
+      "at": [
+        44,
+        116
+      ]
+    },
+    {
+      "name": "Greater Mind Rune",
+      "count": 4,
+      "at": [
+        114,
+        116
+      ]
+    },
+    {
+      "name": "Inspiration Rune",
+      "count": 1,
+      "at": [
+        184,
+        116
+      ]
+    },
+    {
+      "name": "Rebirth Rune",
+      "count": 1,
+      "at": [
+        254,
+        116
+      ]
+    },
+    {
+      "name": "Greater Glacial Rune",
+      "count": 3,
+      "at": [
+        324,
+        116
+      ]
+    },
+    {
+      "name": "Greater Robust Rune",
+      "count": 2,
+      "at": [
+        394,
+        116
+      ]
+    },
+    {
+      "name": "Greater Adept Rune",
+      "count": 1,
+      "at": [
+        464,
+        116
+      ]
+    },
+    {
+      "name": "Greater Storm Rune",
+      "count": 3,
+      "at": [
+        534,
+        116
+      ]
+    },
+    {
+      "name": "Greater Stone Rune",
+      "count": 2,
+      "at": [
+        604,
+        116
+      ]
+    },
+    {
+      "name": "Greater Inspiration Rune",
+      "count": 1,
+      "at": [
+        674,
+        116
+      ]
+    },
+    {
+      "name": "Greater Inspiration Rune",
+      "count": 1,
+      "at": [
+        744,
+        116
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        814,
+        116
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        44,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        114,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        184,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        254,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        324,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        394,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "count": 1,
+      "at": [
+        464,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 4)",
+      "count": 1,
+      "at": [
+        534,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 5)",
+      "count": 1,
+      "at": [
+        604,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        674,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        744,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        814,
+        186
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        44,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        114,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        184,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        254,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "count": 1,
+      "at": [
+        324,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "count": 1,
+      "at": [
+        394,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "count": 1,
+      "at": [
+        464,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "count": 1,
+      "at": [
+        534,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 11)",
+      "count": 1,
+      "at": [
+        604,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 11)",
+      "count": 1,
+      "at": [
+        674,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        744,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        814,
+        256
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        44,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        114,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "count": 1,
+      "at": [
+        184,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        254,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        324,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 2)",
+      "count": 1,
+      "at": [
+        394,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "count": 1,
+      "at": [
+        464,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        534,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        604,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        674,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        744,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "count": 1,
+      "at": [
+        814,
+        326
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "count": 1,
+      "at": [
+        44,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "count": 1,
+      "at": [
+        114,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "count": 1,
+      "at": [
+        184,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "count": 1,
+      "at": [
+        254,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "count": 1,
+      "at": [
+        324,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "count": 1,
+      "at": [
+        394,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "count": 1,
+      "at": [
+        464,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "count": 1,
+      "at": [
+        534,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        604,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        674,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        744,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        814,
+        396
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "count": 1,
+      "at": [
+        114,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "count": 1,
+      "at": [
+        184,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "count": 1,
+      "at": [
+        254,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 15)",
+      "count": 1,
+      "at": [
+        464,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        534,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        604,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        674,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        744,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "count": 1,
+      "at": [
+        814,
+        466
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 6)",
+      "count": 1,
+      "at": [
+        44,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 8)",
+      "count": 1,
+      "at": [
+        114,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "count": 1,
+      "at": [
+        184,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "count": 1,
+      "at": [
+        254,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "count": 1,
+      "at": [
+        324,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "count": 1,
+      "at": [
+        394,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "count": 1,
+      "at": [
+        464,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "count": 1,
+      "at": [
+        534,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 13)",
+      "count": 1,
+      "at": [
+        604,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 13)",
+      "count": 1,
+      "at": [
+        674,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        744,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        814,
+        536
+      ]
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 16)",
+      "count": 1,
+      "at": [
+        44,
+        606
+      ]
+    },
+    {
+      "name": "Waystone (Tier 7)",
+      "count": 1,
+      "at": [
+        114,
+        606
+      ]
+    },
+    {
+      "name": "Waystone (Tier 6)",
+      "count": 1,
+      "at": [
+        184,
+        606
+      ]
+    },
+    {
+      "name": "Waystone (Tier 6)",
+      "count": 1,
+      "at": [
+        254,
+        606
+      ]
+    },
+    {
+      "name": "Waystone (Tier 7)",
+      "count": 1,
+      "at": [
+        324,
+        606
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        604,
+        606
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        674,
+        606
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "count": 1,
+      "at": [
+        744,
+        606
+      ]
+    },
+    {
+      "name": "Uncut Skill Gem (Level 15)",
+      "count": 1,
+      "at": [
+        814,
+        606
+      ]
+    },
+    {
+      "name": "Waystone (Tier 6)",
+      "count": 1,
+      "at": [
+        114,
+        676
+      ]
+    },
+    {
+      "name": "Waystone (Tier 8)",
+      "count": 1,
+      "at": [
+        184,
+        676
+      ]
+    },
+    {
+      "name": "Waystone (Tier 7)",
+      "count": 1,
+      "at": [
+        254,
+        676
+      ]
+    },
+    {
+      "name": "Medved's Crest of the Circle",
+      "count": 2,
+      "at": [
+        534,
+        676
+      ]
+    },
+    {
+      "name": "Abyss Tablet",
+      "count": 1,
+      "at": [
+        675,
+        677
+      ]
+    },
+    {
+      "name": "Irradiated Tablet",
+      "count": 1,
+      "at": [
+        745,
+        677
+      ]
+    },
+    {
+      "name": "Greater Essence of Haste",
+      "count": 1,
+      "at": [
+        814,
+        676
+      ]
+    },
+    {
+      "name": "Gnawed Rib",
+      "count": 1,
+      "at": [
+        44,
+        746
+      ]
+    },
+    {
+      "name": "Gnawed Jawbone",
+      "count": 2,
+      "at": [
+        114,
+        746
+      ]
+    },
+    {
+      "name": "Preserved Jawbone",
+      "count": 3,
+      "at": [
+        184,
+        746
+      ]
+    },
+    {
+      "name": "Gnawed Collarbone",
+      "count": 1,
+      "at": [
+        254,
+        746
+      ]
+    },
+    {
+      "name": "Essence of the Abyss",
+      "count": 1,
+      "at": [
+        394,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of Command",
+      "count": 1,
+      "at": [
+        464,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of the Body",
+      "count": 1,
+      "at": [
+        534,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of the Mind",
+      "count": 1,
+      "at": [
+        604,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of Flames",
+      "count": 1,
+      "at": [
+        674,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of Insulation",
+      "count": 3,
+      "at": [
+        744,
+        746
+      ]
+    },
+    {
+      "name": "Greater Essence of Sorcery",
+      "count": 2,
+      "at": [
+        814,
+        746
+      ]
+    },
+    {
+      "name": "Essence of Enhancement",
+      "count": 1,
+      "at": [
+        44,
+        816
+      ]
+    },
+    {
+      "name": "Essence of Insulation",
+      "count": 1,
+      "at": [
+        114,
+        816
+      ]
+    },
+    {
+      "name": "Lesser Essence of Ice",
+      "count": 2,
+      "at": [
+        184,
+        816
+      ]
+    },
+    {
+      "name": "Lesser Essence of the Mind",
+      "count": 1,
+      "at": [
+        254,
+        816
+      ]
+    },
+    {
+      "name": "Lesser Essence of Enhancement",
+      "count": 2,
+      "at": [
+        324,
+        816
+      ]
+    },
+    {
+      "name": "Essence of Ice",
+      "count": 1,
+      "at": [
+        394,
+        816
+      ]
+    },
+    {
+      "name": "Essence of the Mind",
+      "count": 1,
+      "at": [
+        464,
+        816
+      ]
+    },
+    {
+      "name": "Essence of the Body",
+      "count": 1,
+      "at": [
+        534,
+        816
+      ]
+    },
+    {
+      "name": "Essence of Thawing",
+      "count": 1,
+      "at": [
+        604,
+        816
+      ]
+    },
+    {
+      "name": "Essence of Grounding",
+      "count": 1,
+      "at": [
+        674,
+        816
+      ]
+    },
+    {
+      "name": "Essence of Battle",
+      "count": 1,
+      "at": [
+        744,
+        816
+      ]
+    },
+    {
+      "name": "Greater Essence of Grounding",
+      "count": 2,
+      "at": [
+        814,
+        816
+      ]
+    }
+  ]
+}

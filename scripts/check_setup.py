@@ -1,0 +1,118 @@
+"""What is not filled in or installed yet. Prints one issue per line; nothing when the project is ready.
+
+Runs at session start (poe2_status.py), so the agent can tell the user. Skill `setup` fixes the issues.
+
+Usage:
+  py scripts/check_setup.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from importlib.util import find_spec
+from pathlib import Path
+
+from config import BUILD, CFG, CLIENT_LOG, CONFIG, CONFIG_ERROR, ROOT, USER
+
+TEMPLATE = ROOT / "templates" / "user" / "config.json"
+BRAIN = ROOT / "soft" / "poe2brain"
+ENDGAME_LEVEL = 65  # below it the class may have no Ascendancy yet and the main skill still changes
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def programs() -> list[str]:
+    out = [f"Python package {name} is missing (stash and troop screenshots)" for name, mod in
+           (("numpy", "numpy"), ("opencv-python-headless", "cv2")) if not find_spec(mod)]
+    if not shutil.which("uv"):
+        out.append("uv is missing (runs poe2brain)")
+    head = BRAIN / ".git" / "HEAD"
+    if not head.exists():
+        out.append("soft/poe2brain is missing (game data, PoB, prices)")
+    else:
+        pinned = re.search(r"\$BrainCommit = '(\w+)'", (ROOT / "setup.ps1").read_text(encoding="utf-8-sig"))
+        now = head.read_text(encoding="utf-8").strip()  # a commit = checked out by setup.ps1; "ref: ..." = the user's own clone
+        if not now.startswith("ref:") and pinned and now != pinned[1]:
+            out.append("soft/poe2brain is not the version this project was tested with")
+        from passives import POB_TREE
+
+        if not (POB_TREE / "1_0" / "tree.lua").exists():
+            out.append("PoB data of poe2brain is missing")
+    if not (ROOT / ".claude" / "skills" / "setup" / "SKILL.md").exists():
+        out.append(".claude/skills is missing (Claude Code sees no project skills)")
+    return [f"{i}: run setup.ps1" for i in out]
+
+
+def profile(snap: dict) -> list[str]:
+    out = [f"config.json has no field `{k}` (new in the template): add it" for k in load(TEMPLATE) if k not in CFG]
+    url = CFG.get("profile_url") or ""
+    name = re.match(r"https://poe\.ninja/poe2/profile/[^/]+/[^/]+/character/([^/?#]+)", url)
+    if not url:
+        out.append("profile_url is empty: no poe.ninja link, so no gear, skills or stats")
+    elif not name:
+        out.append("profile_url is not a poe.ninja character link (.../poe2/profile/<account>/<league>/character/<name>)")
+    if not CLIENT_LOG.exists():
+        out.append("Client.txt not found: set game_dir in config.json (level, zone, passives come from it)")
+    if not snap:
+        out.append("no character snapshot yet: refresh from poe.ninja")
+    elif name and name[1].lower() != snap["character"]["name"].lower():
+        out.append(f"the snapshot is of {snap['character']['name']}, profile_url of {name[1]}: refresh from poe.ninja")
+    elif CLIENT_LOG.exists():
+        from update_snapshot import newer_character
+
+        if other := newer_character(CLIENT_LOG.read_text(encoding="utf-8", errors="replace"), snap["character"]["name"]):
+            out.append(f"Client.txt is shared by all characters and its last level-up is of {other}, not {snap['character']['name']}: "
+                       "zone, act and passives from the log may be theirs; ask who is played now")
+    stash = load(USER / "character" / "stash.json")
+    if not (stash.get("currency") or {}).get("items") and not stash.get("stash"):
+        out.append("stash.json is empty: ask for a Currency Tab screenshot when advice needs resources or a budget")
+    return out
+
+
+def build(snap: dict) -> list[str]:
+    if not CFG.get("active_build"):
+        return ["no active build: passives, gear priorities and /advice have nothing to follow"]
+    where = f"builds/{BUILD.name}"
+    info = load(BUILD / "build.json")
+    if not info:
+        return [f"{where}/build.json is missing"]
+    out = [f"{where}/build.json: `{k}` is empty" for k in ("name", "ascendancy", "core_skills", "stages") if not info.get(k)]
+    for st in info.get("stages") or []:
+        label = f"acts {st['acts']}" if st.get("acts") else f"endgame stage {st.get('doc') or st.get('planner') or '?'}"
+        if st.get("planner") and not any((BUILD / "planner").glob(st["planner"])):
+            out.append(f"{where}, {label}: no planner file '{st['planner']}'")
+        if st.get("doc"):
+            doc = BUILD / st["doc"]
+            if not doc.exists():
+                out.append(f"{where}, {label}: the document is missing")
+            elif not re.search(r"^\| Слот \|", doc.read_text(encoding="utf-8"), re.M):
+                out.append(f"{where}, {label}: no gear-priority table «| Слот |»")
+        elif not st.get("acts"):
+            out.append(f"{where}, {label}: no `doc`, so gear is judged by general priorities")
+    char = snap.get("character") or {}
+    if int(char.get("level") or 0) >= ENDGAME_LEVEL:
+        if info.get("ascendancy") and char["class"] != info["ascendancy"]:
+            out.append(f"{where} is for {info['ascendancy']}, the character is {char['class']}")
+        core = info.get("core_skills") or []
+        if core and not {s.get("name") for s in snap.get("skills") or []} & set(core):
+            out.append(f"{where}: none of core_skills {core} is on the character: wrong name or another build")
+    if (nxt := CFG.get("next_build")) and not (USER / "builds" / nxt / "build.json").exists():
+        out.append(f"next_build: builds/{nxt}/build.json is missing")
+    return out
+
+
+def check() -> list[str]:
+    if CONFIG_ERROR:
+        return [f"config.json is not valid JSON ({CONFIG_ERROR}): fix it first, nothing personal is read"]
+    if not CONFIG.exists():
+        return ["the project is not set up on this PC"]
+    snap = load(USER / "character" / "snapshot.json")
+    return programs() + profile(snap) + build(snap)
+
+
+if __name__ == "__main__":
+    print("\n".join(check()), end="")

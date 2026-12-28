@@ -1,0 +1,32 @@
+{
+  "name": "Explosive Bleed Master at Arms Duelist",
+  "ascendancy": "Master at Arms",
+  "core_skills": ["Perforate", "Sandblast"],
+  "rules": [
+    "Rank damage on gear for Bleed by physical damage only: PoB hit DPS counts elemental adds that never feed Bleed"
+  ],
+  "off_build": ["minion", "companion", "spell", "bow", "arrow", "totem", "ignit", "poison", "energy shield", "critical"],
+  "pob_config": {"enemyArmour": 0},
+  "pob_notes": "Not modelled: attack speed does not speed up the Sandblast disk although DPS shows it",
+  "stages": [
+    {"planner": "Act 1 *.build", "acts": [1]},
+    {"planner": "Act 2 *.build", "acts": [2]},
+    {"planner": "Act 3-6 *.build", "acts": [3, 4, 5, 6]},
+    {"planner": "Maps Start*.build", "doc": "endgame-start.md"},
+    {"planner": "Endgame*.build", "doc": "endgame-final.md", "min_level": 88}
+  ],
+  "guide": {
+    "raw": "my-build.json",
+    "guide_file": "guide.md",
+    "source_url": "https://mobalytics.gg/poe-2/builds/...",
+    "default_author": "author",
+    "short_title": "Explosive Bleed Duelist",
+    "h1_prefix": "Explosive Bleed Master at Arms",
+    "guide_tags": "poe2, build, duelist, auto-generated",
+    "variant_tags": "poe2, build, duelist, auto-generated",
+    "guide_nav": "Навігація: [[my-build|Мій білд]]",
+    "variant_nav": "Навігація: [[my-build|Мій білд]]",
+    "variants": {"Early Endgame": "endgame-start-guide.md", "Endgame": "endgame-final-guide.md"},
+    "only_listed_variants": true
+  }
+}

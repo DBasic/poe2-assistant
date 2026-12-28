@@ -1,0 +1,143 @@
+{
+ "groups": [
+  "Currency"
+ ],
+ "icon_size": 66,
+ "items": [
+  {
+   "name": "Orb of Transmutation",
+   "count": 48,
+   "at": [
+    64,
+    112
+   ],
+   "count_text": "48"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "count": 5,
+   "at": [
+    334,
+    112
+   ],
+   "count_text": "5"
+  },
+  {
+   "name": "Lesser Jeweller's Orb",
+   "count": 2,
+   "at": [
+    622,
+    112
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "count": 61,
+   "at": [
+    64,
+    202
+   ],
+   "count_text": "61"
+  },
+  {
+   "name": "Artificer's Orb",
+   "count": 5,
+   "at": [
+    784,
+    202
+   ],
+   "count_text": "5"
+  },
+  {
+   "name": "Regal Orb",
+   "count": 21,
+   "at": [
+    64,
+    292
+   ],
+   "count_text": "21"
+  },
+  {
+   "name": "Arcanist's Etcher",
+   "count": 4,
+   "at": [
+    603,
+    319
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Armourer's Scrap",
+   "count": 18,
+   "at": [
+    694,
+    319
+   ],
+   "count_text": "18"
+  },
+  {
+   "name": "Blacksmith's Whetstone",
+   "count": 2,
+   "at": [
+    784,
+    318
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Exalted Orb",
+   "count": 12,
+   "at": [
+    64,
+    382
+   ],
+   "count_text": "12"
+  },
+  {
+   "name": "Chaos Orb",
+   "count": 4,
+   "at": [
+    64,
+    472
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Transmutation Shard",
+   "count": 4,
+   "at": [
+    289,
+    643
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Regal Shard",
+   "count": 4,
+   "at": [
+    379,
+    643
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Chance Shard",
+   "count": 3,
+   "at": [
+    469,
+    643
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Artificer's Shard",
+   "count": 8,
+   "at": [
+    559,
+    642
+   ],
+   "count_text": "8"
+  }
+ ]
+}

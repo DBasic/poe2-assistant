@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- sources checked: 2026-12-28, 20:00 -->
+<title>Атлас PoE2 1.0</title>
+<meta name="claude:search" content="Довідник українською про Атлас Path of Exile 2 версії 1.0: маршрут прогресії, Waystones і їх крафт по тірах, ревайви й слоти таблеток за кількістю модів, Precursor Tablets, фортеця Precursor з мінімальними тірами мап і очки Атласу, покроковий шлях перших очок дерева і вибір вузлів, ліг-механіки, Genesis Tree з картами вузлів для семи варіантів прокачки, майстри та орієнтири захисту. Темна фентезі-стилістика з бічним змістом, картками-тултипами, золотими лініями та ігровими іконками валюти, Waystones і Tablets. Шпаргалка, гайд по ендгейму, atlas guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b09;--pan:#17130e;--line:#3e3222;--gold:#c9a45c;--gold2:#ead39a;--ink:#ddd3c2;--mute:#a09582;
+--magic:#8888ff;--rare:#ffff77;--unique:#d07a3a;--cur:#aa9e82;--warn:#e38a78;
+--h:"Spectral",Georgia,serif;--b:"Commissioner","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--b);font-variant-numeric:lining-nums;overflow-x:clip}
+a{color:var(--gold2)}a:hover{color:#fff}
+h1,h2,h3{font-family:var(--h);line-height:1.1;color:var(--gold2);margin:0}
+h1{font-size:clamp(34px,4.6vw,46px);font-weight:600}
+h2{font-size:clamp(26px,3vw,32px);font-weight:600;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:20px;font-weight:600;margin:28px 0 10px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.2em}li{margin:4px 0}
+code{font:15px/1.4 Consolas,monospace;color:var(--gold2);overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+/* layout */
+.page{display:grid;grid-template-columns:minmax(0,1fr);max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+@media(min-width:760px){.page{grid-template-columns:200px minmax(0,1fr);gap:clamp(28px,4vw,56px)}}
+main{max-width:820px;padding-bottom:80px}
+section{padding-top:56px}
+.sum{font-size:18px;color:var(--mute);margin-bottom:20px}
+/* sidebar toc */
+aside{display:none}
+@media(min-width:760px){aside{display:block;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:40px 0}}
+.toc-t{font:600 14px var(--b);color:var(--mute);margin:0 0 10px}
+.toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;padding:7px 0 7px 16px;margin-left:-1px;border-left:2px solid transparent;color:var(--mute);text-decoration:none;font-size:16px;line-height:1.3}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current=true]{color:var(--gold2);border-left-color:var(--gold)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* hero */
+header.top{padding:40px 0 8px}
+header.top p{font-size:19px;max-width:62ch;margin-top:12px}
+/* card: one style */
+.card{background:linear-gradient(#1a150f,#120f0b);border:1px solid var(--line);margin:0 0 16px}
+.card>h3,.card>.ch{margin:0;padding:10px 16px;font:600 19px/1.25 var(--h);color:var(--gold2);text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,rgba(201,164,92,.08),transparent)}
+.card>h3 small{display:block;font:400 14px var(--b);color:var(--mute)}
+.card>div{padding:12px 18px}
+.card>div>:last-child{margin-bottom:0}
+.card.now{border-color:var(--gold)}
+.cards{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cards .card{margin:0}
+@media(min-width:720px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* steps */
+.steps{list-style:none;padding:0;counter-reset:s;margin:0 0 12px}
+.steps>li{counter-increment:s;position:relative;padding:0 0 18px 52px;margin:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);font:600 16px var(--h)}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:4px;width:1px;background:var(--line)}
+.steps b.t1{display:block;font:600 18px/1.3 var(--h);color:var(--gold2)}
+.steps .w{font-size:15px;color:var(--mute)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:16px;margin:0 0 12px}
+th{font:600 14px var(--b);color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--gold)}
+td{padding:9px 10px;border-bottom:1px solid #2a2219;vertical-align:top}
+tr.on td{background:rgba(201,164,92,.09)}
+/* details */
+details{border:1px solid var(--line);margin:0 0 12px;background:var(--pan)}
+summary{cursor:pointer;padding:12px 16px;min-height:44px;font-weight:600;color:var(--gold2)}
+details>div{padding:0 18px 14px}
+/* genesis builds */
+.gb{display:grid;gap:8px 24px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:640px){.gb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gb svg{display:block;width:100%;max-height:480px;background:#0a0709}
+.gb line{stroke:#4a3b52}.gb line.p{stroke:#b57be0}
+.gb circle{fill:#1a141d;stroke:#5d4a68}.gb circle.p{fill:#6d3a96;stroke:#e0bfff}.gb circle.w{fill:var(--gold);stroke:var(--gold2)}
+.gb text{fill:#fff;font-family:var(--b);font-weight:600;text-anchor:middle;dominant-baseline:central}
+.gb ul{list-style:none;padding:0}.gb li b:first-child{color:var(--gold2)}
+/* text marks */
+.ic{width:1.35em;height:1.35em;vertical-align:-.35em;margin-right:3px;filter:drop-shadow(0 1px 2px #000)}
+.ic.big{width:44px;height:44px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 14px}
+.chips li{margin:0;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:1px solid var(--line);background:var(--pan);font-size:15px}
+.chips .ic{width:36px;height:36px;margin:0;vertical-align:middle}
+.m .ic{width:34px;height:34px;vertical-align:middle;margin-right:8px}
+.mg{color:var(--magic)}.ra{color:var(--rare)}.un{color:var(--unique)}.cu{color:var(--cur)}.wr{color:var(--warn)}
+.nv{font-size:15px;color:var(--mute);font-style:italic}
+.t{border-bottom:1px dotted var(--gold);cursor:help;position:relative}
+.t:hover::after,.t:focus::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);width:max-content;max-width:min(300px,80vw);background:#0a0806;border:1px solid var(--gold);color:var(--ink);font:15px/1.4 var(--b);font-style:normal;padding:8px 10px;z-index:30;box-shadow:0 4px 18px #000}
+footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:56px;padding-top:16px}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #2a2219}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold);font-size:14px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+
+<div class="page">
+<aside aria-label="Зміст"><p class="toc-t">На цій сторінці</p><ul class="toc" data-toc></ul></aside>
+
+<main>
+<header class="top">
+ <h1>Атлас PoE2 1.0</h1>
+ <p>Шпаргалка для мап. Атлас стартує з area level 65 (<span class="t" tabindex="0" data-tip="Waystone — одноразовий предмет, який відкриває мапу. Тір (T1–T16) задає складність: area level = 64 + тір.">Waystone</span> T1); штраф до елементальних резистів там <b class="wr">−60%</b>.</p>
+</header>
+
+<section id="tiers" data-title="Прогресія по тірах">
+ <div class="card now">
+  <h3>Прогресія по тірах</h3>
+  <div>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Тіри</th><th>Куди йти</th></tr></thead>
+    <tbody>
+     <tr><td style="white-space:nowrap"><b>T1–T4</b></td><td>Лінійно на північ: найближча <b>Precursor Tower</b> → фортеця</td></tr>
+     <tr><td style="white-space:nowrap"><b>T5–T9</b></td><td><b>Western і Eastern Gateway</b> фортеці</td></tr>
+     <tr><td style="white-space:nowrap"><b>T10–T14</b></td><td><b>Enigma Chambers</b> → ключі до Burning Monolith → <b>Arbiter of Ash</b></td></tr>
+     <tr><td style="white-space:nowrap"><b>T15+</b></td><td><b>Patriarch і Matriarch Halls</b>: Origin Spark + Origin Cradle → <b>Arbiter of Divinity</b></td></tr>
+    </tbody></table></div>
+   <ul>
+    <li>Найвищий Waystone — тільки в мапу з <span class="t" tabindex="0" data-tip="Бос, який часто (не завжди) дає Waystone на 1 тір вище вставленого (T5 → T6). Має кілька мільйонів HP.">Powerful Map Boss</span>.</li>
+    <li>Зайві Waystones — у рецепт 3→1 на <b>Forgemaster's Bench</b>.</li>
+    <li>Перші очки Атласу — у <a href="#tree">порядку з дерева</a>: спершу <span class="t" tabindex="0" data-tip="Shrine (святиня) — об'єкт у мапі, що дає сильний тимчасовий баф.">Shrines</span>.</li>
+    <li>Після сюжету Атласу: <a href="#league">Conquerors of Atlas</a> один раз, далі квестова лінія 1–2 <a href="#mechanics">ліг-механік</a>.</li>
+    <li>Чим крафтити Waystone на кожному тірі — у <a href="#waystones">таблиці нижче</a>.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="route" data-title="Маршрут прогресії">
+ <h2>Маршрут прогресії</h2>
+ <p class="sum">Порядок дій за Fubgun (відео 15.12, після старту ліги).</p>
+ <ol class="steps">
+  <li><b class="t1">Сюжет Атласу: фортеця Precursor</b><span class="w">T1 → T15 (Halls)</span>
+   <p>Tower → фортеця → Arbiter of Ash → Arbiter of Divinity (<a href="#fortress">маршрут</a>). По дорозі — мапи з Powerful Map Boss, щоб піднімати тір.</p></li>
+  <li><b class="t1">Conquerors of Atlas один раз</b><span class="w">Після сюжету Атласу</span>
+   <p>3 замки + вампір-бос → постійний бонус Rarity фракції (<a href="#league">ліга</a>).</p></li>
+  <li><b class="t1">Квестова лінія 1–2 ліг-механік</b><span class="w">На вибір</span>
+   <p>На старт ліги — <b>Abyss</b>, Ritual або Expedition (<a href="#mechanics">механіки</a>).</p></li>
+  <li><b class="t1">Майстри Атласу</b><span class="w">Останніми</span>
+   <p>Hilda, Doryani, Jado: довго й мало дають на прогресі, але важливі для пізнього фарму (<a href="#masters">майстри</a>).</p></li>
+  <li><b class="t1">Страти з таблетками</b><span class="w">T15+ і повне дерево</span>
+   <p>Нагороди механік ростуть із тіром мап (<a href="#strats">страти</a>).</p></li>
+ </ol>
+</section>
+
+<section id="waystones" data-title="Waystones">
+ <h2>Waystones</h2>
+ <p class="sum">Зі звичайних мап Waystone вищого тіру не падає. Тір піднімають три джерела.</p>
+ <div class="cards">
+  <div class="card"><h3>Powerful Map Boss<small>часто +1 тір</small></h3><div>
+   <p>Бос <b>часто, але не завжди</b> дає Waystone на тір вище вставленого. Кілька мільйонів HP: потрібен DPS.</p></div></div>
+  <div class="card"><h3>Рецепт 3 → 1<small>Forgemaster's Bench</small></h3><div>
+   <p>3 некорапчені одного тіру → 1 наступного. Рідкість — найнижча з трьох.</p>
+   <p class="nv">Верстат з квесту Акту 3 «Treasures of Utzaal». У відео — «Reforging Bench» (стара назва).</p></div></div>
+  <div class="card"><h3>Doryani<small>за золото</small></h3><div>
+   <p>Тір на 1 нижче за найвищий пройдений, максимум <b>T14</b>. Асортимент оновлюється з кожним левел-апом.</p></div></div>
+ </div>
+
+ <h3>Крафт по тірах</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Тіри</th><th>Чим крафтити</th><th>Примітка</th></tr></thead>
+  <tbody>
+   <tr><td><span class="m">{{f:EndgameMap1.webp}}</span>T1–T5</td><td><span class="cu">{{i:Orb of Transmutation}}Transmute</span> + <span class="cu">{{i:Orb of Augmentation}}Augment</span></td><td>Magic</td></tr>
+   <tr><td><span class="m">{{f:EndgameMap6.webp}}</span>T6–T12</td><td><span class="cu">{{i:Orb of Alchemy}}Alchemy</span> завжди</td><td>Rare</td></tr>
+   <tr><td><span class="m">{{f:EndgameMap13.webp}}</span>T13–T15</td><td><span class="cu">{{i:Orb of Alchemy}}Alchemy</span> + <span class="cu">{{i:Exalted Orb}}Exalted</span></td><td>Exalted бережи саме для цих тірів</td></tr>
+  </tbody></table></div>
+ <p>Межа на старті — <b>5 модів</b>. <span class="cu">{{i:Vaal Orb}}Vaal Orb</span> на старті не використовуй: може зробити мапу дуже важкою.</p>
+
+ <h3>Моди → ревайви і слоти таблеток</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Модів</th><th><span class="t" tabindex="0" data-tip="Ревайв — повторний вхід після смерті. Портал закривається лише коли ревайв витрачено.">Ревайви</span></th><th>Слоти Tablet</th></tr></thead>
+  <tbody>
+   <tr><td>0–1</td><td>5</td><td>1</td></tr>
+   <tr><td>2</td><td>4</td><td>1</td></tr>
+   <tr><td>3</td><td>3 <span class="nv">(за тим самим кроком)</span></td><td>2</td></tr>
+   <tr><td>4</td><td>2</td><td>2</td></tr>
+   <tr class="on"><td>5 · межа на старті</td><td>1</td><td>2</td></tr>
+   <tr><td>6+</td><td class="wr">0 — одна смерть, і мапа втрачена</td><td>3</td></tr>
+  </tbody></table></div>
+
+ <details><summary>Детальніше про мапи</summary><div><ul>
+  <li>Старт вище T1: Waystones з Актів 5–6 і дешеві T1 від Doryani одразу в рецепт 3→1 — можна почати з T2–T3. Лише якщо білд сильний.</li>
+  <li>Doryani <code>Stitch the Flesh</code> додає ревайв, максимум 6.</li>
+  <li>Смерть від боса мапи прибирає всіх інших монстрів і механіки мапи.</li>
+  <li>Невдалу мапу можна зайти знову: без додаткового контенту, без таблеток, −50% досвіду. Атлас персональний, у паті не спільний.</li>
+  <li>Без повтору після смерті: The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls, The Matriarch Halls.</li>
+  <li><b>T16</b> (area level 80) сам не падає: лише з шансом від Vaal Orb на T15 (корапт може й знизити тір або змінити моди) або з трейду.</li>
+  <li>Корапчений Waystone — до 8 модів. Corrupted Nexus відкривається лише Waystone з 4+ модами.</li>
+  <li>Кожна мапа має свій implicit: Rarity, Pack Size, шанс Waystone, Monster Effectiveness або Rare <span class="nv">(лише Fubgun)</span>.</li>
+  <li><b>Monster Effectiveness:</b> кожні 2% — це +2% міцності монстрів (Toughness), +1% досвіду і +1% кількості предметів.</li>
+  <li>Пізніше в лізі T15 на трейді коштують кілька Exalted.</li>
+ </ul></div></details>
+</section>
+
+<section id="tablets" data-title="Precursor Tablets">
+ <h2>Precursor Tablets</h2>
+ <p class="sum">Багаторазові підсилювачі мапи.</p>
+ <ul>
+  <li><b>Що дають:</b> ліг-механіку в мапу і бонусні моди (Pack Size, Rare Monsters, Quantity of Waystones, Item Rarity). Види:
+   <ul class="chips">
+    <li>{{f:PrecursorTabletAbyss.webp}}Abyss</li><li>{{f:PrecursorTabletBreach.webp}}Breach</li><li>{{f:PrecursorTabletRitual.webp}}Ritual</li>
+    <li>{{f:PrecursorTabletDelirium.webp}}Delirium</li><li>{{f:PrecursorTabletExpedition.webp}}Expedition</li>
+    <li>{{f:PrecursorTabletGeneric.webp}}Irradiated (+1 Area Level)</li><li>{{f:PrecursorTabletBoss.webp}}Overseer Boss</li>
+   </ul></li>
+  <li><b>Куди:</b> прямо в Map Device поруч із Waystone. Вежі тепер лише відкривають туман і дропають таблети.</li>
+  <li><b>Скільки:</b> слоти залежать від модів Waystone (<a href="#waystones">таблиця</a>). Irradiated і Overseer не заважають випадковим механікам у мапі, як і порожній слот.</li>
+  <li><b>4-й таблет:</b> лише в містах area level 75+, через варіант <code>History of the Precursors</code> (після Burning Monolith). Ціна — explicit-моди всіх таблеток на 25% слабші, тож 4 таблетки дають стільки ж, як 3 звичайні (4 × 0,75 = 3). Виграш є, коли слотів було 2: 3 × 0,75 = 2,25.</li>
+  <li><b>Заряди:</b> число на іконці — скільки мап витримає. Мінус 1 за запуск, на 0 таблет зникає.</li>
+ </ul>
+</section>
+
+<section id="fortress" data-title="Фортеця й очки Атласу">
+ <h2>Фортеця й очки Атласу</h2>
+ <p class="sum">Квест «Legacy of the Precursors». Очки основного дерева дають лише мапи з іконками у фортеці та квестові цілі.</p>
+ <ol class="steps">
+  <li><b class="t1">Precursor Tower</b><p>Найближча до Ziggurat Refuge. Після неї на півночі з'являється фортеця.</p></li>
+  <li><b class="t1">Ancient Gateway → Burning Monolith</b><span class="w">будь-який тір</span><p>Burning Monolith — квестова ціль.</p></li>
+  <li><b class="t1">Western і Eastern Gateway</b><span class="w">Waystone T5+</span><p>Ведуть до Enigma Chambers.</p></li>
+  <li><b class="t1">Western і Eastern Enigma Chamber</b><span class="w">Waystone T10+</span><p>Боси — Count Geonor (Western) і Doryani (Eastern). Після боса зайди в портал <code>Return to the Ancient Enigma</code> і забери Crisis Fragment: обидва фрагменти відкривають Arbiter of Ash. Geonor б'є physical і cold та швидко накопичує Freeze.</p></li>
+  <li><b class="t1">Arbiter of Ash</b><span class="w">Burning Monolith · area 74</span><p>Спроби необмежені. «Rapture of flame» і «Fields of Ash»: вибухає все поза колом, стій усередині й переходь у наступне. Червоний туман: стій у чистій смузі. Фаза 2: біла й фіолетова кулі — торкнись обох.</p></li>
+  <li><b class="t1">Patriarch і Matriarch Halls</b><span class="w">Waystone T15+</span><p>Phyx → Origin Spark, Phya → Origin Cradle. Разом — Origin Core.</p></li>
+  <li><b class="t1">Arbiter of Divinity</b><span class="w">Origin Tower · area 79</span><p>Спроби необмежені.</p></li>
+ </ol>
+
+ <h3>Скільки очок за що</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Джерело</th><th>Очки</th></tr></thead>
+  <tbody>
+   <tr><td>Мапа з іконкою у фортеці / з Ancient-модом</td><td>1</td></tr>
+   <tr><td>Precursor Tower</td><td>2 <span class="nv">(Fubgun; «4» у wiki — число з 0.5.1)</span></td></tr>
+   <tr><td>Повторне вбивство Arbiter of Divinity</td><td>3, за кожне вбивство</td></tr>
+   <tr><td>Arbiter of Ash</td><td>за кожне вбивство <span class="nv">(скільки — жодне джерело не каже)</span></td></tr>
+   <tr><td>Пінакл-бос ліг-механіки</td><td>3 у своє сабдерево</td></tr>
+  </tbody></table></div>
+ <details><summary>Детальніше про очки й ключі</summary><div><ul>
+  <li>Очок доступно значно більше, ніж треба: більшість таких мап необов'язкові. Автозавершення фортеці повторним Arbiter of Divinity в 1.0 прибрали.</li>
+  <li>Ключі для Arbiter of Divinity — з Patriarch/Matriarch Halls (зазвичай парою поруч) або Currency Exchange. Для Arbiter of Ash — з трьох Citadel.</li>
+  <li>Ancient-моди на сусідні мапи додають <code>Spires of the Precursors</code>, <code>Precursor Influence</code>, Jado <code>Ancient Activations</code>. У містах їх немає.</li>
+  <li>Crisis Fragment не з'явився (баг): ще раз зайди в зону боса й вийди тим самим порталом. Не допомогло, а Chamber на Атласі зарахований — фрагмент віддає Doryani біля зачинених воріт у Burning Monolith <span class="nv">(звіти за 0.5.x)</span>.</li>
+  <li>Пропустив очко за катсцену Doryani після Arbiter of Ash — з 1.0.0c вона повторюється.</li>
+  <li>Пінакл ліг-механіки раніше давав 6 очок; Expedition — без змін.</li>
+ </ul></div></details>
+</section>
+
+<section id="tree" data-title="Дерево Атласу">
+ <h2>Дерево Атласу</h2>
+ <p class="sum"><code>Ctrl + U</code>. Основне дерево Generic: 81 вузол, 75 очок. Плюс 6 сабдерев ліг-механік.</p>
+ <p class="wr">Вкладені очки не респекаються. Перемикати можна лише варіанти в <span class="t" tabindex="0" data-tip="Choice-вузол — вузол із кількома варіантами. Вибір можна змінювати, очко — ні.">choice-вузлах</span>.</p>
+
+ <h3>Перші 22 очки (T1–T5), по порядку</h3>
+ <p>Порядок Fubgun: спершу Shrines → Strongboxes і Essence → Rogue Exiles, Summoning Circles і Spirits в останню чергу. Вузли — з дерева Starter, шлях від старту перевірено в poe2brain. Кожен вузол бери в тому порядку, як написано.</p>
+ <ol class="steps">
+  <li><b class="t1">Shrines</b><span class="w">3 очки</span>
+   <p><code>Scattered Relics</code> (+300% Shrines) → <code>Seasonal Blessing</code> (+50% сили й тривалості бафів Shrines) → <code>Divined Blessing</code> (вибір святині: Fubgun — EXP або Rarity).</p></li>
+  <li><b class="t1">Більше Shrines і перший Eons</b><span class="w">9 очок</span>
+   <p>Від <code>Seasonal Blessing</code>: <code>Eons of Contamination</code> (+110% Magic Monsters, Irradiated Tablets) → <code>Mountain Adept</code> → <code>Adaptive Biology</code> → <code>Evolving Throngs</code> (Swarm) → <code>Curious Spirits</code> → <code>Overlord's Influence</code> (Shrines) → <code>The Chosen Path</code> (Shrines). Від <code>Overlord's Influence</code>: <code>Healing the Land</code> → <code>Gift of the Cleansed</code> (Shrines): їх відкриває лише Arbiter of Ash, до нього бери <code>Nemesis Rising</code> → <code>Mutating Monsters</code>.</p></li>
+  <li><b class="t1">Strongboxes і Essence</b><span class="w">5 очок</span>
+   <p>Від старту: <code>Treasured Caches</code> → <code>Bardiyan Craftsmanship</code> (Strongboxes). Від старту: <code>Edict's Aftermath</code> → <code>Multi-Dimensional Lattice</code> (Essence) → <code>Eons of Escalation</code> (+75% Rare Monsters).</p></li>
+  <li><b class="t1">Eons of Domination і The Journey Ahead</b><span class="w">5 очок</span>
+   <p>Від <code>Adaptive Biology</code>: <code>Nemesis Rising</code> (Effectiveness або Additional Rare Monster) → <code>Mutating Monsters</code> → <code>Forest Adept</code> → <code>Eons of Domination</code> (+10% Waystones з босів, Overseer Tablets). Від <code>Mutating Monsters</code>: <code>The Journey Ahead</code> (Effectiveness або Rarity).</p></li>
+ </ol>
+ <p class="nv">Найкоротший шлях до <code>Eons of Domination</code> — 3 очки, але через Rogue Exiles (<code>Fellow Outcasts</code> → <code>Dressed in Fineries</code>), яких Fubgun бере пізніше. Далі за Starter: <code>Spires of the Precursors</code> (від <code>Healing the Land</code> через Mastery → <code>Civil Turmoil</code>), <code>Divine Power</code> і решта.</p>
+ <p><b>Вузли на Rare-монстрів:</b> <code>Mutating Monsters</code> і <code>Adaptive Biology</code> дають рарам +1 мод, а тобі — +100% Rarity з кожного моду, +10% Tablets і +10% Waystones з босів. <code>Cataclysm's Wake</code> посилює рарів у Corruption-зонах. Fubgun і Starter беруть усі три одразу. Відклади, лише якщо рари з додатковим модом тебе вбивають.</p>
+
+ <h3>Choice-вузли</h3>
+ <div class="scroll"><table class="stack" id="choices">
+  <thead><tr><th>Вузол</th><th>Fubgun (15.12)</th><th>Starter (Mobalytics)</th></tr></thead>
+  <tbody></tbody></table></div>
+ <p class="nv">Після завершення дерева перемикай вибори під страту: Abyss → Rogue Exiles, Ritual → Summoning Circles. 1.0.0c: Desert Adept тепер +15% шансу на додаткового Rare і +20% шансу на моди Rare. <code>Fabled Showdown</code> (після будь-якого Gateway): 25% шанс, що баф святині повториться на тобі біля арени боса, або 25%, що його отримає бос за додаткову нагороду. <code>Overlord's Domain</code> (після Western Enigma Chamber): +1 Essence, руна Summoning Circle або Rogue Exile на мапах із Powerful Map Boss.</p>
+ <details><summary>Що дають варіанти History of the Precursors, Heart of Corruption і Grass Mastery</summary><div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Вузол</th><th>Варіант 1</th><th>Варіант 2</th><th>Варіант 3</th></tr></thead>
+   <tbody>
+    <tr><td><b>History of the Precursors</b><br><span class="nv">лише міста</span></td><td>+1 таблет, моди таблеток на 25% слабші</td><td>5 убитих Powerful Map Bosses доводять Citadel Boss до <b>Pinnacle of Power</b>: подвійна Effectiveness, подвійні Crisis Fragments, додатковий Lineage Support</td><td>Кожна друга мапа міста додає Fragment of Precursor Power; після боса Citadel кожен фрагмент дає мод сусідній мапі поза містом</td></tr>
+    <tr><td><b>Heart of Corruption</b><br><span class="nv">Corruption Areas</span></td><td>+100% шанс Rogue Exiles, вони Corrupted</td><td>+100% шанс Essences, +1 Essence</td><td>+100% шанс Strongboxes: Rare, Corrupted, з максимумом модів і +2% Item Quantity за мод</td></tr>
+    <tr><td><b>Grass Mastery</b><br><span class="nv">area level 75+</span></td><td>12% шанс Basic → Greater Currencies</td><td>6% шанс Greater → Perfect Currencies</td><td>+20% Effectiveness of Monsters</td></tr>
+   </tbody></table></div>
+  <p class="nv">Heart of Corruption і Grass Mastery — зі скрінів гри 1.0; History of the Precursors — <a href="https://poe2db.tw/us/Citadel">poe2db</a> і <a href="https://raiddex.com/en/path-of-exile-2/guides/citadels">raiddex</a>.</p>
+ </div></details>
+
+ <details><summary>Варіант «Starter» з Mobalytics (48 вузлів)</summary><div>
+  <ul id="starter"></ul>
+  <p><b>Не взято:</b> Rogue Exiles, Summoning Circles, Azmeri Spirits, Swamp/Water/Desert, Adversary's Hoard.</p>
+  <p><b>Майстри:</b> Jado (Unexpected Missions, Eastern Knowledge, Partial Translations, Keen Appraisal), Doryani (Stitch the Flesh, Evolutionary Pressure, Improved Calibration, Volatile Connection). <span class="wr">Eastern Knowledge у 1.0 замінено на Secrets of the Azmeri.</span></p>
+ </div></details>
+</section>
+
+<section id="mechanics" data-title="Ліг-механіки">
+ <h2>Ліг-механіки</h2>
+ <p class="sum">Пройди механіку раз у звичайній мапі й поговори з NPC: з'явиться квест і телепорт до хабу. Expedition — через NPC у Ziggurat Refuge.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Механіка</th><th>Хаб · напрям</th><th>Квест</th><th>Fubgun</th></tr></thead>
+  <tbody>
+   <tr class="on"><td><span class="m">{{f:PrecursorTabletAbyss.webp}}</span><b>Abyss</b></td><td>The Well of Souls · схід</td><td>Abyssal Power</td><td>Сильний з першого дня</td></tr>
+   <tr><td><span class="m">{{f:PrecursorTabletRitual.webp}}</span><b>Ritual</b></td><td>Caer Tarth · захід</td><td>Legacy of the Maji</td><td>Добре на старт</td></tr>
+   <tr><td><span class="m">{{f:PrecursorTabletExpedition.webp}}</span><b>Expedition</b></td><td>Ruins of Kingsmarch · пд-сх</td><td>The Grand Expedition</td><td>Добре на старт</td></tr>
+   <tr><td><span class="m">{{f:PrecursorTabletBreach.webp}}</span><b>Breach</b></td><td>Monastery of the Keepers · південь</td><td>Keepers of the Flame · <a href="#genesis">Genesis Tree</a></td><td>Середній</td></tr>
+   <tr><td><span class="m">{{f:PrecursorTabletDelirium.webp}}</span><b>Delirium</b></td><td>The Withered Willow · пд-зх</td><td>Strange Reflection</td><td>Важкий на старті</td></tr>
+   <tr><td><span class="m">{{f:PrecursorTabletIncursion.webp}}</span><b>Temple of Atziri</b></td><td>Vaal Ruins · пн-сх</td><td>Fate of the Vaal</td><td>Лише якщо розумієш механіку</td></tr>
+  </tbody></table></div>
+ <h3>Як проходити: механіки з хабом</h3>
+ <p>Події закривай <b>до боса мапи</b>: якщо бос тебе вб'є, мапа перезапуститься без них. Виняток — Delirium, його тягнуть до боса.</p>
+ <p><b>Лікування стало на половині HP?</b> Поруч монстр із <code>Prevents Recovery Above 50%</code>: в аурі 4,2 м Life і Energy Shield не відновлюються вище 50%. Ознака — червона іконка Executioner's Presence без таймера зліва вгорі. Відійди від зграї або добий її.</p>
+ <details open><summary>Delirium (туман)</summary><div>
+  <ol>
+   <li>Дзеркало стоїть біля входу. Доки крізь нього не пройти, нічого не починається.</li>
+   <li>Туман котиться до боса мапи, а позаду зникає. Іди разом із ним: ~5 секунд поза туманом — і подія закінчиться.</li>
+   <li>Підбігай до дзеркал на землі: вони випускають зграї монстрів.</li>
+   <li>Убий боса мапи, поки туман активний. Під час бою з босом туман на паузі. Після його смерті подія триває: добий, що хочеш, або натисни End Delirium.</li>
+  </ol>
+  <p><b>Смуга внизу:</b> заповнення — скільки мапи вкрив туман; позначка знизу — де ти; іконки зверху — де з'явиться кольоровий осколок; правий край — бос мапи. Чорна смуга — пауза.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Осколок</th><th>Що буде</th></tr></thead>
+   <tbody>
+    <tr><td>Синій, бірюзовий</td><td>Сильніший рідкісний монстр або пауза туману (який колір за що — джерела розходяться)</td></tr>
+    <tr><td>Фіолетовий</td><td>Сильніші Pure-монстри до кінця події</td></tr>
+    <tr><td>Помаранчевий</td><td>Бос Kosis (тікай із променя з живота) або Omniphobia (перекат, коли стрибає)</td></tr>
+    <tr><td>Червоний</td><td>Портал у Loathsome Mire: йди за течією багна до острова, там амулет із двома notable і вихід</td></tr>
+   </tbody></table></div>
+  <ul>
+   <li>Що далі від дзеркала, то сильніші монстри й кращий лут. Кілька Delirium-таблеток підсилюють туман.</li>
+   <li>Кнопка End Delirium праворуч унизу завершує подію достроково.</li>
+   <li><b>Квест Strange Reflection:</b> 5 босів мап у тумані → Elder Madox відкриває anoint амулета → мапа з Grand Mirror (бос і його відбиток) → мапи в тумані до 100% → Simulacrum (7 хвиль) → бос Tangmazu.</li>
+   <li>Мапи біля The Withered Willow з «Area contains a Mirror of Delirium» дають ще й +1 очко дерева Delirium, якщо бос убитий у тумані.</li>
+  </ul></div></details>
+ <details><summary>Breach (розрив)</summary><div>
+  <ol>
+   <li>Торкнися фіолетової руки: коло росте, з нього йдуть монстри.</li>
+   <li>Убивай швидко, щоб заповнити світлу смугу раніше, ніж її наздожене яскрава.</li>
+   <li>Устиг — розрив стабілізується й викликає рідкісних монстрів хвилями по 5. Інколи наприкінці виходить бос Vruun.</li>
+   <li>Лут падає біля тебе, коли все закінчиться.</li>
+  </ol>
+  <p><b>Breach Hive:</b> пробийся до центру, поклич Ailith і захищай її від хвиль. Фіолетові вогні поруч — допоміжні вміння: лікування, щит, заморозка. Якщо Ailith загине, це провал.</p>
+  <p><b>Hive Fortress:</b> обійди коридори й скрині Grasping Coffers ще до старту хвиль, заодно запам'ятаєш мапу. Після 20 хвиль починається втеча: відкритим лишається один шлях, біжи ним до вхідного порталу й нових монстрів не бий.</p></div></details>
+ <details><summary>Abyss (тріщини)</summary><div>
+  <ol>
+   <li>Убивай монстрів біля тріщин: вони закриваються до ями.</li>
+   <li>З ями лізуть Abyssal-монстри. Убий усіх, і яма закриється, інколи зі скринею Abyssal Trove (кістки для крафту).</li>
+   <li>Остання яма може відкрити підземелля Abyssal Depths: у кінці сильний рідкісний монстр і скрині, на високих мапах інколи бос.</li>
+  </ol>
+  <p><b>Abyssal Fissure</b> на Атласі — ланцюжок таких мап; в останній бос.</p></div></details>
+ <details><summary>Ritual (вівтарі), Tribute і An Audience with the King</summary><div>
+  <ol>
+   <li>Типово вівтарів 3. Убий монстрів у колі й активуй вівтар.</li>
+   <li>Вийти з кола не можна: убиті оживають. Убий їх знову й отримаєш Tribute. Смерть закриває вівтар.</li>
+   <li>Рій сарани вказує на найближчий незакритий вівтар.</li>
+  </ol><ul>
+  <li><b>Tribute</b> (валюта вівтарів) витрачай на Favours після всіх вівтарів мапи. Відкласти предмет (defer) — 15% ціни, далі він з'являється на 10% дешевше.</li>
+  <li>Кнопка <code>Offer Tribute to the King</code> віддає весь залишок Tribute у шкалу; повна шкала дає <b>An Audience with the King</b>. У мапах Rite of the Nameless кнопки немає.</li>
+  <li>Предмет відкриває на Атласі <b>Crux of Nothingness</b> (бос The King in the Mists), вхід через Realmgate. Його можна продати через Currency Exchange.</li>
+ </ul></div></details>
+ <details><summary>Expedition (розкопки)</summary><div>
+  <ol>
+   <li>Від детонатора став ланцюжок вибухівок. Зелене коло показує, які мітки накриє вибух.</li>
+   <li>Мітки: прапор із трискеліоном — скриня; подвійний червоний прапор — монстри; велика брила — Verisium Remnant.</li>
+   <li>Для Remnant вибери комбінацію рун, інакше гра візьме випадкову. Він підсилює все, що викопано тим самим і наступними вибухами.</li>
+   <li>Натисни детонатор, убий монстрів, забери скрині.</li>
+  </ol>
+  <p><b>Logbook</b> відкриває на Атласі острови: щонайменше одна Grand Expedition (велика експедиція, 15 вибухівок), решта — мапи з експедицією, інколи бос. У Map Device його не кладуть.</p>
+  <ol>
+   <li>Тримай Logbook в інвентарі й пройди мапу біля краю океану, поруч із Ruins of Kingsmarch (південний схід).</li>
+   <li>Наведи на значок на краю океану й прочитай до 3 підказок (Island Rumours). Після натискання Logbook витрачається одразу.</li>
+   <li>Острови проходь із Waystone: Grand Expedition від T6, найбільше Remnants на T15+.</li>
+  </ol>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Підказка</th><th>Що буде</th></tr></thead>
+   <tbody>
+    <tr><td>Fallen stars...</td><td>Moor of Fallen Skies: Remnant на 10 рун</td></tr>
+    <tr><td>Unknown ruins...</td><td>Exhumed Ruins: вежа відкриває ще одну ділянку без Logbook</td></tr>
+    <tr><td>End of the circle...</td><td>Бос Medved, від T11</td></tr>
+    <tr><td>The last to fall...</td><td>Бос Vorana, від T11</td></tr>
+    <tr><td>Stardrinker...</td><td>Бос Uhtred, від T14</td></tr>
+    <tr><td>Origin of the fall...</td><td>Бос Olroth, від T14</td></tr>
+   </tbody></table></div>
+  <p>Logbook падає у звичайних експедиціях, у Grand Expedition — ні.</p></div></details>
+ <details><summary>Temple of Atziri (маяки й храм)</summary><div>
+  <ol>
+   <li>На мапі вбий монстрів біля Vaal Beacon і підійди до нього: 1 Energised Crystal і скриня.</li>
+   <li>6 кристалів — один запуск храму у Vaal Ruins. Накопичити можна до 60.</li>
+   <li>Консоль дає 6 карток кімнат. Став їх поруч зі шляхами; яскраво-зелений контур — кімнати покращать одна одну.</li>
+   <li>Веди шлях до Architect's Chamber: бос Xipocado відкриває скрині й кімнати-нагороди. Кімната до Atziri — з area level 75.</li>
+  </ol>
+  <p><b>Що зникає (Destabilisation):</b> після кожного заходу — близько 13% кімнат, після Architect чи Atziri — значно більше. Першими йдуть «висячі» кімнати, які нічого не з'єднують. Якщо їх бракує або в ланцюгу є петля, випадають кімнати зсередини ланцюга.</p>
+  <h3>Консоль Xipocado: Restricted Rooms</h3>
+  <p>Зазвичай 6 карток і 2 слоти за перемогу. Непоставлені картки згоряють. Поставлена кімната не руйнується, доки до неї не прокладено шлях.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Кімната</th><th>Що дає</th></tr></thead>
+   <tbody>
+    <tr><td><b>Royal Access Chamber</b></td><td>Прохід до Atziri (area level 75+). Постав, а в наступному забігу доведи до неї шлях.</td></tr>
+    <tr><td><b>Vault of Reverence</b></td><td>Випадковий Lineage Support Gem; найцінніший слот після Royal Access</td></tr>
+    <tr><td><b>Kishara's Vault</b></td><td>Скрині з валютою</td></tr>
+    <tr><td><b>Jiquani's Vault</b></td><td>Ендгейм-руни</td></tr>
+    <tr><td><b>Ancient Reliquary Vault</b></td><td>Скриня з унікальними предметами</td></tr>
+    <tr><td><b>Extraction Chamber</b></td><td>Верстак, що знищує річ і повертає її руни; Orb of Extraction</td></tr>
+    <tr><td><b>Tablet Research Vault</b></td><td>Корупція таблеток: може додати моди чи заряди або зіпсувати</td></tr>
+   </tbody></table></div>
+  <h3>Медальйони</h3>
+  <p>Зберігаються між забігами, ліміт до 6. Більшість застосовують до запуску храму. <code>Alt</code> на кімнаті показує, чи може з неї впасти медальйон. <code>X</code> видаляє медальйон без повернення.</p>
+  <ul>
+   <li><b>Juatalotli's:</b> захищає одну кімнату від наступної Destabilisation. Став на місток шляху.</li>
+   <li><b>Quipolatl's:</b> +1 тір кімнаті (до T3, з <code>Transcendent Progress</code> до T4).</li>
+   <li><b>Puhuarte's:</b> перекидає звичайні картки. <b>Hayoxi's:</b> перекидає Restricted Rooms.</li>
+   <li><b>Uromoti's:</b> додає картку певної кімнати.</li>
+   <li><b>Estazunti's:</b> ще один варіант Restricted Room. <b>Xopec's:</b> +6 до ліміту кристалів. <b>Azcapa's:</b> +1 слот медальйонів.</li>
+  </ul>
+  <p>Пристрої T3–T4 в <code>Alchemy Lab</code>, <code>Thaumaturge</code>, <code>Corruption Chamber</code> і <code>Sacrificial Chamber</code> руйнують кімнату після використання.</p>
+  <p class="nv">Гравці кажуть, що 24–25.12 однакові кімнати, починаючи з 4-ї, стали підсилювати значно слабше. GGG цього не оголошувала (<a href="https://pathofexile2.com/community/post/26966">коментарі</a>).</p></div></details>
+ <p>Ліга Conquerors (Supplies, командири, замки) — <a href="#league">окремий розділ</a>.</p>
+ <h3>Випадкові події</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Подія</th><th>Що робити</th></tr></thead>
+  <tbody>
+   <tr><td><b>Strongbox</b></td><td>Замкнена скриня: клікни, убий зграї, забери лут. До відкриття її можна покращити валютою, як предмет. Cartographer's — Waystones і таблетки, Researcher's — валюта.</td></tr>
+   <tr><td><b>Essence</b></td><td>Монстр у кристалі: розбий кристал і вбий монстра, випаде есенція. Vaal Orb до бою непередбачувано змінює есенції.</td></tr>
+   <tr><td><b>Shrine</b></td><td>Убий монстрів навколо й клікни: баф на 45 секунд.</td></tr>
+   <tr><td><b>Rogue Exile</b></td><td>Ворог зі скілами й речами гравців. З нього падає весь комплект; якщо він тебе вб'є, то зникне з речами.</td></tr>
+   <tr><td><b>Azmeri Spirit</b></td><td>Вогник тікає й підсилює монстрів, а тоді вселяється в рідкісного чи унікального. Убивай підсилених (кращий лут) і не відставай, бо він зникне.</td></tr>
+   <tr><td><b>Verisium Remnant</b></td><td>Убий охорону, вибери комбінацію рун (це нагорода), витримай хвилі й натисни Shatter Remnant. Довша комбінація — більше хвиль.</td></tr>
+  </tbody></table></div>
+ <details><summary>Summoning Circle (кам'яне коло)</summary><div><ul>
+  <li>3 моноліти навколо кола викликають випадкового боса мап. Коло на мапі одне; кожне додаткове замінює <b>Reactivation Rune</b>: +1 використання кола.</li>
+  <li>Руну можна активувати й до самого кола: заряд додається.</li>
+  <li>Біля кола є чекпойнт. Далека руна створює свій, лише якщо чекпойнт кола вже активовано.</li>
+  <li><code>Blood on the Stones</code> — вибір: боси кола Powerful або руни охороняють 2 паки монстрів.</li>
+ </ul></div></details>
+ <h3>Особливі мапи на Атласі</h3>
+ <ul>
+  <li><b>Corruption:</b> монстри, убиті близько один до одного, можуть злитися в сильнішого.</li>
+  <li><b>Corrupted Nexus:</b> Waystone з 4+ модами. Після боса мапи з'явиться Corrupted Boss; перемога очищує сусідні мапи (Cleansed).</li>
+  <li><b>Irradiated:</b> +1 до рівня монстрів.</li>
+  <li><b>Anomaly</b> і <b>Great Beast:</b> для Jado і Hilda, див. <a href="#masters">Майстри Атласу</a>.</li>
+  <li><b>Reliquary Vault</b> (біля старту; спершу пройди з'єднану з ним мапу): одноразовий Reliquary Key відкриває скриню з одним випадковим foil-уніком. Twilight Reliquary Key падає будь-де.</li>
+ </ul>
+ <details><summary>Choice-вибори сабдерев (Mobalytics)</summary><div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Сабдерево</th><th>Вибори</th></tr></thead>
+   <tbody>
+    <tr><td>Abyss</td><td>Balance of Power: Amanamu · Vile Treasures: Omens · Lord of the Pit: Proliferation <span class="nv">(фракція = тип скринь: Amanamu — Armour, Ulaman — Currency, Kurgal — Weapons. В 1.0 омени Amanamu падають лише з шансом)</span></td></tr>
+    <tr><td>Breach</td><td>Breeding Program: Lavish Fruit · Shape the Chains: Empower Rares · Tear Open the Rift: Major Breach · Sole Purpose: Versatility</td></tr>
+    <tr><td>Delirium</td><td>Recurring Nightmares: Always the Same</td></tr>
+    <tr><td>Ritual</td><td>Traveller's Woe: Tainted · Invigorated Sacrifices: Contrition</td></tr>
+    <tr><td>Expedition</td><td>Cultivate the Sea: Forest (найпростіше; Grass дає лише 20%) · Expanding Territory: Remnants · Calculated Investment: Quantity · Steady Development: Remnants · Strategic Advantage: Speed · Double or Nothing: Double</td></tr>
+   </tbody></table></div>
+  <p class="nv">Fubgun отримав 20+ очок Атласу через Expedition, але вважає це багом.</p>
+ </div></details>
+</section>
+
+<section id="genesis" data-title="Genesis Tree (Breach)">
+ <h2>Genesis Tree (Breach)</h2>
+ <p class="sum">Дерево в Monastery of the Keepers: <span class="t" tabindex="0" data-tip="Плід, що падає з Breach. Тип визначає гілку, а рівень дорівнює рівню мапи.">Wombgift</span> + <span class="t" tabindex="0" data-tip="Ресурс, який дають Breach. Максимум 100 000, продати не можна.">Hiveblood</span> = валюта, персні, амулети або пояси. На старті качай Currency під Catalysts.</p>
+ <ul>
+  <li><b>Вузли відкриває вирощування:</b> 3–5 за раз, уся гілка ≈ 10 вирощувань. Для цього бери найдешевші Wombgifts низького рівня.</li>
+  <li><b>Перерозподіл безкоштовний:</b> перед кожною партією можна зібрати інший варіант.</li>
+  <li><b>Surpassing chance складається:</b> 100% = завжди +1 предмет, 150% = +1 і ще один у половині випадків.</li>
+ </ul>
+ <h3>Звідки очки</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Джерело</th><th>Очок</th></tr></thead>
+  <tbody>
+   <tr><td>Квест Keepers of the Flame: вхід на мапу з Breach Hive 2 · перший Hive 1 · Hive Fortress 1 · Esh і Tul 2 · Xesht 2</td><td>8 кожній гілці</td></tr>
+   <tr><td>Атлас, Breach: <b>Diverse Control</b> (2 очки Атласу)</td><td>+2 кожній гілці</td></tr>
+   <tr><td>Атлас, Breach: <b>Growing Wealth</b> (ще 2 після Diverse Control)</td><td>+5 Currency</td></tr>
+   <tr><td>Атлас, Breach: <b>Exquisite Design</b> (ще 2 після Diverse Control)</td><td>+5 Amulet</td></tr>
+  </tbody></table></div>
+ <p>Разом до 15 у Currency й Amulet, до 10 у Ring і Belt. <b>Breeding Program</b> (2 очки Атласу) подвоює шанс на обраний тип Wombgift.</p>
+ <h3>Breach Splinters → Breachstone</h3>
+ <ul>
+  <li><b>300 Splinters</b> складаються в Revelatory Wombgift лише в інвентарі: у вкладці стешу стос просто росте далі.</li>
+  <li><b>Рівень вирішує ціну:</b> виростити 80-й коштує ≈ 3 000–3 400 Hiveblood, 65-й ≈ 400. Щоб отримати 65-й, вистав 300 Splinters на Currency Exchange за ціною, якої ніхто не дасть, скасуй і забери.</li>
+  <li><b>Breachstone</b> відкриває Breach Stronghold на Атласі, частина потребує двох. Перший дає Ailith після 5 Breach.</li>
+ </ul>
+ <p class="nv">Джерела: <a href="https://exile.codex-wiki.com/learn/breach-farming/">Exile Codex</a> (24.12), <a href="https://gamerant.com/path-of-exile-2-how-to-combine-breach-splinters-poe2/">Game Rant</a> (0.5), <a href="https://poe2source.com/learn/poe2/endgame/breach-monastery-genesis">PoE Source</a>.</p>
+ <h3>Найкращі варіанти</h3>
+ <p>Числа на карті — порядок, у якому ставити очки. Золоте коло — womb, початок гілки. Наведи на вузол, щоб побачити його текст.</p>
+ <div id="builds"></div>
+ <p><b>Не бери:</b> Overgrown Greed (усе стає золотом) і вузли Resistance / Life на поясах: такі пояси дешевше купити.</p>
+ <p class="nv">Карта — з файлів гри 1.0.0c (<a href="https://metaroad.gg/poe2/genesis-tree">planner Metaroad</a>, там можна зібрати свій варіант). Варіанти — за гайдами <a href="https://www.youtube.com/watch?v=SZzI6LFl0_w">Allie</a> (18.12), <a href="https://www.youtube.com/watch?v=zPvKvlkFPAs">Spud the King</a> (23.12), <a href="https://www.aoeah.com/news/4982--poe-2-10-best-genesis-tree-builds--breach-farming-guide">AOEAH</a> (16.12) і <a href="https://mobalytics.gg/poe-2/profile/exfluent/guides/7d-per-map-catalysts-farm-poe2-0-5-5">ExFluent</a> (0.5.5). Точний порядок очок складено за картою.</p>
+</section>
+
+<section id="masters" data-title="Майстри Атласу">
+ <h2>Майстри Атласу</h2>
+ <p class="sum">Окремі гілки бонусів до всіх мап. Робити останніми.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Майстер</th><th>Як відкрити й прокачати</th></tr></thead>
+  <tbody>
+   <tr><td><b>Hilda</b><br><span class="nv">найшвидша</span></td><td>Hilda's Campsite біля старту → 3 Great Beast на мапах, які вона позначить.</td></tr>
+   <tr><td><b>Doryani</b><br><span class="nv">3–4 очки швидко</span></td><td>+1 очко за кожен Corrupted Nexus (перші 3 зазвичай біля старту); 4-те — The Immured Fury у Cleansed-мапі.</td></tr>
+   <tr><td><b>Jado</b></td><td>Anomaly-мапа Sealed Vault біля Ancient Gateway → решта Anomaly-мап. 4 боси Anomaly = повна гілка.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="milestones" data-title="Орієнтири захисту">
+ <h2>Орієнтири захисту</h2>
+ <p class="sum">Дані <code>poe2brain wiki milestones</code>. Для T6–T14 окремого рядка немає: це перехід від першого рядка до другого.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Етап</th><th>Елем. рез.</th><th>Chaos</th><th>Life</th><th>Armour</th><th>MS чобіт</th></tr></thead>
+  <tbody>
+   <tr><td><b>T1–T5</b><br><span class="nv">area 65–69</span></td><td>75%, ідеально +10%</td><td>≥ 0%, краще 25%+</td><td>2 000–2 600+</td><td>6 000+</td><td>25–30%</td></tr>
+   <tr><td>T15–T16<br><span class="nv">area 79–82</span></td><td>75% +30% overcap</td><td>≥ 50%</td><td>2 800–3 500+</td><td>15 000+</td><td>30–35%</td></tr>
+   <tr><td>Пінакл-боси<br><span class="nv">складність 4 · area 82+</span></td><td>75% +30% overcap</td><td>75%</td><td>3 200–4 500+</td><td>20 000+</td><td>30–35%</td></tr>
+  </tbody></table></div>
+ <p><b>Фокус T1–T5:</b> закрити капи, 3-й Ascendancy, 4–5L на основний скіл, Armour applies to Elemental.</p>
+</section>
+
+<section id="league" data-title="Ліга Conquerors">
+ <h2>Ліга Conquerors на мапах</h2>
+ <ul>
+  <li><b>Бонус Rarity фракції (один раз):</b> квест від Last Bastion → 3 замки → вампір-бос праворуч на Атласі. Далі +1% Rarity на мапах за кожен замок твоєї фракції (у Fubgun 15.12: +35%). Бонус лишається назавжди.</li>
+  <li><b>Supplies залежать від тіру:</b> тревел-мапа війни T1 — 750, T15 — 3,5k. Карти «War Supplies» дають багато.</li>
+  <li><b>Фракція</b> спільна для всіх персонажів ліги; замки фракції дають Rarity, особливі мапи й точку старту на Атласі.</li>
+  <li><b>Командири</b> (до 3): проходять ланцюжок мап навіть офлайн за твої війська, Waystones, золото й таблети. Нагороди — без золота. З 1.0.1 витрачають менше Army Power і самі продовжують чергу, коли знову вистачає військ.</li>
+  <li><b>Warlords</b> з 1.0.1 можна викликати лише на мапах T15+.</li>
+  <li><b>Weapon of Mass Corruption (26.12):</b> Karui знищили Weylin Acropolis фракції Ezomyte. На його місці зона корупції зі 100% monster effectiveness: монстри сильніші, але більше луту й досвіду (<a href="https://pathofexile2.com/news/30150">GGG</a>).</li>
+ </ul>
+ <details><summary>Як відправити командира на мапу</summary><div>
+  <ol>
+   <li>Атлас через Map Device → панель Conquerors → <code>Command</code> з ім'ям командира. Армія в нього своя: до 8 стеків із твого резерву.</li>
+   <li>Знайди великий чорний квадрат у золотій рамці над нодою. Він є не на кожній; біля Last Bastion може не бути.</li>
+   <li>Перетягни туди Waystone і, за бажанням, таблет. <code>Traverse</code> і <code>Attack</code> не тисни: вони запускають мапу для тебе.</li>
+   <li>Мапа йде в реальному часі, ~30–60 хв плюс дорога, зокрема офлайн.</li>
+  </ol><ul>
+   <li><b>Лут</b> відповідає Waystone і таблеткам, але без золота, Forgemarks і Bloodvials.</li>
+   <li><b>Втрати</b> ростуть із тіром і кількістю модів: 6-модові T15 потребують великого запасу Power.</li>
+   <li><b>Таблетки:</b> гравці кажуть, що стабільно працює лише перший слот, тож починай з однієї дешевої. Expedition приносить Verisium Alloys.</li>
+   <li><b>Захист замку:</b> <code>Station a Commander</code> → <code>Dispatch</code>, коштує Supplies.</li>
+   <li><b>Зникли квадрати, а Waystone лишився на курсорі (баг):</b> поверни його в інвентар і відкрий Атлас заново.</li>
+  </ul></div></details>
+ <details><summary>Модифікатори Hunting Ground (особливі мапи замків)</summary><div>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Модифікатор</th><th>Що дає</th></tr></thead>
+   <tbody>
+    <tr><td><b>Bloodbound Rogues</b></td><td>Rogue Exiles із кращими нагородами. Лише з них: <b>Enriched Crimson Amulet</b> (реген 1.5–3% Life за секунду) і <b>Enriched Bloodstone Amulet</b> (5–7% increased maximum Life).</td></tr>
+    <tr><td><b>Lattices of Blood</b></td><td>Сильніші есенції з кращими нагородами; Sanguar-есенції дають зброї Corrupted Blood.</td></tr>
+    <tr><td><b>Bloodbound Feeder</b></td><td>Більше луту з монстрів, на яких він впливає; Rare та Unique можуть дати <b>Bat Idol</b>.</td></tr>
+    <tr><td><b>Crimson Wildwood</b></td><td>Замість оменів — Waystones з уже готовими модифікаторами Hunting Ground.</td></tr>
+    <tr><td><b>Romira's Devoted</b></td><td>Посилені Vampiric Shrines.</td></tr>
+    <tr><td><b>Blood Soaked Stones</b></td><td>Боси кола з Vampiric-модом: важчі, але нагороди кращі.</td></tr>
+    <tr><td><b>Risen Sanguar</b></td><td>Монстри щонайменше Magic, більше різновидів.</td></tr>
+   </tbody></table></div>
+  <p class="nv">За <a href="https://pathofexile2.com/news/11223">анонсом GGG 16.12</a>; числа амулетів у грі після 1.0.1 не перевірено.</p>
+ </div></details>
+</section>
+
+<section id="hotfixes" data-title="Хотфікси">
+ <h2>Хотфікси про Атлас</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Патч</th><th>Зміна</th></tr></thead>
+  <tbody>
+   <tr><td>1.0.0b №2</td><td>Arbiter of Ash і Divinity дають очки за кожне вбивство.</td></tr>
+   <tr><td>1.0.0b</td><td>Бої Conqueror на мапах можна повторити після смерті.</td></tr>
+   <tr><td>1.0.0c</td><td>Desert Adept перероблено; катсцена Doryani повторюється; війська вдвічі дешевші золотом, додано Veteran та Elite.</td></tr>
+   <tr><td>1.0.0c Hotfix 1–5</td><td>Citadel-боси від <code>Civil Contentment</code> не відроджуються після смерті на босі мапи. Сила ворожої армії — мінімум 1800.</td></tr>
+   <tr class="on"><td>1.0.1 · вузли</td><td><code>Armaments of Evil</code> — тепер вибір для Rare 5 тіру з Abyss: 1 Desecrated-мод, 10% шансу на 2 або максимум сокетів. <code>On the Wind</code> — опція, де Azmeri Spirits замкнені, доки не звільниш. <code>Light of the Draíocht</code> вмикає Sacred Fox. Виправлено з'єднання вузлів.</td></tr>
+   <tr class="on"><td>1.0.1 · мапи</td><td>Mausoleum: без фази Blighted Core, Ravaging Blightfiend доступний одразу. Grand Mirror у Seepage і Mortuary більше не буває недоступним. Spirit of the Primate тимчасово вимкнено. «Reduced Effect of Tablet Explicit Modifiers» округлюється вгору.</td></tr>
+   <tr class="on"><td>1.0.1 · ліга</td><td>Кнопка повтору бою, коли армія загинула. Ціль Supplies не закривається після першої скрині. Sevira: +50% Life, дроп як в інших пінакл-босів, відродження без ліміту, без паузи.</td></tr>
+   <tr class="on"><td>1.0.1 Hotfix 3–5</td><td><code>Secrets of the Ancients Temple</code>: додаткову Restricted Room за Terraforming Research Room <b>тимчасово вимкнено</b> (25.12). Waystone можна забрати з мапи, яку командир не зміг пройти. Mastered Domain Tablets більше не падають ідентифікованими. Замки інших гравців знову можна атакувати, якщо військ вистачає.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="strats" data-title="Страти (пізніше)">
+ <h2>Страти для фарму</h2>
+ <p class="sum">Для T15+ і повного дерева.</p>
+ <details><summary>Expedition · оновлено для 1.0</summary><div><ul>
+  <li><b>Майстер:</b> Doryani (Stitch the Flesh, Evolutionary Pressure, Improved Calibration, Volatile Connection).</li>
+  <li><b>Таблетки:</b> 3× Irradiated з «Map has 1 additional random map modifier» + Monster Effectiveness / Monster Rarity / більше Rares.</li>
+  <li><b>Waystone:</b> 8 модів, найвища Monster Effectiveness; Pack Size погано. T16 не потрібен (Grand Expedition — area 81).</li>
+  <li><b>Руни:</b> SS — <span class="un">Opulent</span>; S — Power, Death, Bond; A — Time, Oath, Rebirth; B — решта фіолетових; C — решта синіх. Нагороди від 1 <span class="cu">{{i:Divine Orb}}Divine</span> лишати.</li>
+  <li><b>Унікальні мапи:</b> варта лише Fallen Skies (гарантований Perfect Flux).</li>
+ </ul></div></details>
+ <details><summary>Abyss Rares · не оновлено для 1.0</summary><div><ul>
+  <li><b>Jado:</b> 4× Abyss-таблетки з «Map has 2 additional random Modifiers», лише в мапах-містах (4-й слот — <code>History of the Precursors</code>). Waystone T15, 6–8 модів, корапт.</li>
+  <li><b>Hilda:</b> 1× Abyss, 1× Irradiated, 1× Overseer, 1× Breach.</li>
+ </ul></div></details>
+ <details><summary>Deli Rush · оновлено для 1.0</summary><div><ul>
+  <li><b>Jado</b> (+40% ефекту таблеток): Unexpected Missions, Unforeseen Threats, Eastern Knowledge <span class="nv">(в 1.0 замінено)</span>, Partial Translations.</li>
+  <li>3× Delirium-таблетки, Waystone з 6 модами. Закривай reward-плитки по дорозі; енкаунтер закінчуй після боса. T16 корапт і продавати.</li>
+ </ul></div></details>
+ <details><summary>Snake Temple (Atziri's Temple) · оновлено 25.12</summary><div>
+  <p><b>Чи варто:</b> більшості ні. Після неоголошеного нерфу Fubgun оцінює храм у ~4–5 чистих <span class="cu">{{i:Divine Orb}}Divine</span> за забіг (~35–40 за годину), а топ-страти дають 50–60+. Побудова з нуля — 20–30+ годин. Плюс: майже без вкладень.</p>
+  <ul>
+   <li><b>До старту:</b> убий Atziri хоча б раз, пройди всі поставлені Restricted Rooms, зажени Architect у потрібну клітинку. <code>The Lost Architect</code> бери лише на готовий храм.</li>
+   <li><b>Без петель</b> у ланцюгу і без з'єднання зі стартом. Виняток — 2 Legion Barracks біля Spymaster у фіналі.</li>
+   <li><b>Приманки:</b> ліворуч від входу став зайві дороги й кімнати окремо від змії, щоб руйнувалися вони.</li>
+   <li><b>Architect</b> під'єднуй зверху і лише після секції рідкісних кімнат.</li>
+   <li><b>Alchemy Lab</b> не піднімай до T3 до фіналу.</li>
+   <li><b>Порядок:</b> Golem Works ↔ Smithy по периметру → Sacrificial Chamber → Corruption Chamber → Thaumaturge (+ Alchemy Lab) → Architect → розширення → 2 Legion Barracks біля Spymaster.</li>
+  </ul>
+  <p class="nv"><a href="https://www.youtube.com/watch?v=8alzbHmejF0">Відео Fubgun</a> (25.12), <a href="https://tinyurl.com/45a8h9j5">готовий лейаут RSFearless</a>.</p></div></details>
+</section>
+
+<footer id="sources" data-title="Джерела">
+ <p><b>Джерела:</b> <a href="https://pathofexile2.com/community/post/683">патч 1.0.0</a>, <a href="https://pathofexile2.com/community/post/12865">1.0.0c</a>, <a href="https://pathofexile2.com/community/post/24252">1.0.1</a>, <a href="https://pathofexile2.com/community/post/26966">1.0.1 Hotfix 5</a>, <a href="https://www.poe2wiki.net/wiki/Temple_of_Atziri">poe2wiki: Temple of Atziri</a>, <a href="https://pathofexile2.com/community/patch-notes">офіційний список патчноутів</a>, <a href="https://www.poe-vault.com/poe2/news/path-of-exile-2-1-0-hotfix-tracker">трекер хотфіксів</a>, <a href="https://www.poe2wiki.net/wiki/Atlas">poe2wiki: Atlas</a>, <a href="https://www.poe2wiki.net/wiki/Ritual">Ritual</a>, <a href="https://www.poe2wiki.net/wiki/Delirium">Delirium</a>, <a href="https://www.poe2wiki.net/wiki/Breach">Breach</a>, <a href="https://www.poe2wiki.net/wiki/Abyss">Abyss</a>, <a href="https://www.poe2wiki.net/wiki/Expedition">Expedition</a>, <a href="https://www.poe2wiki.net/wiki/Expedition_Logbook">Expedition Logbook</a>, гайди про Logbook (<a href="https://conquestcapped.com/guides/path-of-exile-2/expedition-logbooks/">1.0</a>, <a href="https://flamelitt.com/poe2/expedition-logbook/">1.0.0b</a>), <a href="https://poe2db.tw/us/Executioners_Presence">Executioner's Presence</a>, <a href="https://www.poe2wiki.net/wiki/Temple_of_Atziri">Atziri's Temple</a>, <a href="https://www.poe2wiki.net/wiki/Strongbox">Strongbox</a>, <a href="https://www.poe2wiki.net/wiki/Shrine">Shrine</a>, <a href="https://www.poe2wiki.net/wiki/Azmeri_Spirit">Azmeri Spirit</a>, <a href="https://www.poe2wiki.net/wiki/Corrupted_Nexus">Coalesced Corruption</a>, <a href="https://conquestcapped.com/guides/path-of-exile-2/delirium-fog/">гайд 1.0 про Delirium</a>, poe2db (<a href="https://poe2db.tw/us/Western_Enigma_Chamber">тіри фортеці</a>, <a href="https://poe2db.tw/us/Corrupted_Nexus">Corrupted Nexus</a>, <a href="https://poe2db.tw/us/History_of_the_Precursors">History of the Precursors</a>, <a href="https://poe2db.tw/us/An_Audience_with_the_King">An Audience with the King</a>), <a href="https://dving.net/guides/poe-2-precursor-towers-guide">dving.net: Tablets</a>, Fubgun <a href="https://www.youtube.com/watch?v=GahO1wpslg8">11.12</a> і <a href="https://www.youtube.com/watch?v=bWgTECplAQQ">15.12</a>, <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Mobalytics: Fubgun Atlas</a>, дані <code>poe2brain</code>.</p>
+ <p>Фанатська шпаргалка, не пов'язана з Grinding Gear Games. Стан на 28.12.2026, патч 1.0.1 Hotfix 5.</p>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const choices=[
+ ["Evolving Throngs","Swarm","Swarm"],
+ ["Nemesis Rising","Effectiveness; якщо важко — Rarity; для Abyss — Additional Rare","Additional Rare Monster"],
+ ["The Journey Ahead","Effectiveness або Rarity (тут Rarity глобальна, діє й на скрині)","Rarity"],
+ ["Overlord's Influence","Shrines","Shrine"],
+ ["The Chosen Path","Shrines","Shrines"],
+ ["Gift of the Cleansed","Shrines","Shrines"],
+ ["Divined Blessing","святиня на EXP або Rarity","Gloom Shrine"],
+ ["Well-equipped Opponents","Dexterity","—"],
+ ["Blood on the Stones","Bosses","—"],
+ ["Legendary Duels","Renowned Jewelry (шанс на Headhunter)","—"],
+ ["Crystalline Patterns","на смак","Opulence"],
+ ["Essence Dowsing","на смак","Enhancement"],
+ ["Heart of Corruption","один вибір","Essences"],
+ ["Overlord's Domain","—","Essence"],
+ ["Fabled Showdown","—","Favour the Hero"],
+ ["Corrupted Lattices","—","Duplication"],
+ ["Forest Mastery","Rare Monsters","Rare Monsters"],
+ ["Desert Mastery","варіант 3 (Effectiveness)","—"],
+ ["Grass Mastery","варіант 1","Greater Currency"],
+ ["Water Mastery","завжди 1: Currency зі скринь","—"],
+ ["Mountain Mastery","Rarity; Tablets — якщо фармиш таблетки","Tablets"]];
+document.querySelector('#choices tbody').innerHTML=choices.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+const starter=[["Waystones і таблетки","Eons of Domination, Eons of Contamination, Eons of Escalation, Spires of the Precursors, Precursor Influence, Divine Power, Environment of the Exceptional, Matriarch's Power, Patriarch's Power"],
+ ["Rare-монстри","Adaptive Biology, Mutating Monsters, Cataclysm's Wake, Civil Turmoil, Civil Contentment"],
+ ["Shrines","Scattered Relics, Seasonal Blessing, Curious Spirits, Gathered Masses, Mountain Adept"],
+ ["Essence","Edict's Aftermath, Multi-Dimensional Lattice, Crystalline Overgrowth, Intensifying Energies"],
+ ["Strongboxes і решта","Treasured Caches, Bardiyan Craftsmanship, Symbiotic Strongboxes, Forest Adept, Healing the Land"]];
+document.getElementById('starter').innerHTML=starter.map(g=>`<li><b>${g[0]}:</b> ${g[1]}</li>`).join('');
+
+// Genesis Tree builds: node ids in allocation order, grouped into steps
+const G={{d:genesis.json}};
+const builds=[
+ {t:"Currency: Catalysts",s:"стабільно, для початку · 15 очок",w:11051,open:1,steps:[
+  [[21000,8280,49971,64886,22854,22316],"Шлях до <b>Complete Refinement</b>: виростають лише Catalysts"],
+  [[23188,34992,26189],"Additional Duplicate Catalyst Chance: 3 × 30% на ще один такий самий"],
+  [[51219,62365],"Ще 2 × 30% за Complete Refinement"],
+  [[59271,45210],"Additional Different Catalyst Chance: 2 × 30% на інший тип"],
+  [[30078,29469],"Jewel Catalyst Chance і <b>Enhanced Creation</b>: 4% + 10% на Refined (для самоцвітів)"]],
+  n:"8 очок (без Атласу) = перші 8, 10 = перші 10. <b>Замість 10–15</b> можна взяти 6 вузлів Additional Item Chance вгору від першого: +160% предметів, але без Refined. Ignorant to Power не бери: він прибирає Reaver і Sibilant. Forgo the Flesh і Rejection of One прибирають інші групи, та зазвичай шанс на додатковий предмет кращий."},
+ {t:"Currency: Divine Orbs",s:"ризик · 15 очок",w:11051,steps:[
+  [[21000,50063,21001,6671,4903,62720,3273,22634],"Additional Item Chance: 8 × 20%"],
+  [[37369,36855,27260],"Increased Divine Orb Chance і <b>Nurture Divinity</b>: разом +200% до шансу на Divine"],
+  [[61017,34789,42866,56902],"Ще 3 × 20% і <b>Curse of the Abyss</b>: 2% на Altered Collarbone"]],
+  n:"Збирай, коли маєш хоча б 11 очок: Divine-вузли стоять у самому кінці. +200% — це втричі від малого базового шансу, а не гарантія."},
+ {t:"Amulet: Absent",s:"джекпот · від 7 очок",w:32459,steps:[
+  [[8289,50934,24503,32630,17897,13059],"Шлях до <b>Forms Beyond Understanding</b>: 10% на Lament, Portent або Absent"],
+  [[22497],"Increased Absent Amulet Chance: подвоює шанс на найцінніший"],
+  [[18620],"<b>Bloodless</b>: 10% не витратити Hiveblood"],
+  [[47679,5485,19732],"Ще 2 × 10% на предмет і −5% Hiveblood"],
+  [[50246],"The Burden of Authority: 5% на Corona Amulet"]],
+  n:"Решту очок став на свій смак. Absent рідкісний, і більшість амулетів нічого не варті."},
+ {t:"Amulet: для себе",s:"life + потрібний резист · 15 очок",w:32459,steps:[
+  [[8289,9079,49941,51963,29672,60502,64529],"Суфікси: <b>Scarred Flesh</b> гарантує резист, <b>Imbue the Body</b> дає обрати який"],
+  [[45356,16419,17630,14644,26595,28890],"Префікси: <b>Full of Vigor</b> і <b>Form or Focus</b> (обери Life), Life від рівня 55"],
+  [[20840,48498],"<b>Premonition Fulfilled</b>: суфікси з максимальними значеннями"]],
+  n:"Лише якщо справді бракує амулета. Wombgift бери якомога вищого рівня: від нього залежать тіри модів."},
+ {t:"Ring: Vitalic і Grasping",s:"стабільно · 10 очок",w:37651,steps:[
+  [[64869,56198,18569,19095],"<b>Engorged</b>: 10% на Vitalic Ring"],
+  [[7883,10469,58168],"<b>Prime Appendages</b>: 5% на Grasping Ring"],
+  [[18694,53276],"<b>Refined Grip</b>: частина Breach Rings стає Refined"],
+  [[60382],"Additional Item Chance: 10%"]],
+  n:"В Engorged і Prime Appendages дивись, який перстень обрано."},
+ {t:"Ring: для мініонів",s:"для крафтерів · 10 очок",w:37651,steps:[
+  [[64869,27815,7193,52005],"<b>Hand in the Grave</b> і <b>Corpse's Clutch</b>: завжди мод для мініонів"],
+  [[41099,39388],"<b>Buried Alive</b>: завжди два такі моди"],
+  [[49827,56389,54333],"Моди шкоди мініонів від рівня 60"],
+  [[31951],"Additional Item Chance: 10%"]],
+  n:"Ризикованіше: замість 8–9 візьми сусідній Additional Item Chance і <b>Under Their Skin</b> (5% на Scratching, мініони ламають броню). Найвищі тіри потребують Wombgift рівня 80–82."},
+ {t:"Belt: для мініонів",s:"джекпот · 10 очок",w:57610,steps:[
+  [[9827,21219,18466,54034],"<b>Stench of Carrion</b> і <b>Necrosis</b>: завжди мод для мініонів"],
+  [[15128,63647],"<b>Wrapped in Dread</b>: завжди два такі моди"],
+  [[44601,20578,51925],"<b>Shepherd's Touch</b>: 5%, обери of Ravaging (Melee Splash для мініонів)"],
+  [[695],"Additional Item Chance: 10%"]],
+  n:"Вистачає дешевих Banded Wombgifts рівня 65: +2 до рівня скілів мініонів доступний з ilvl 64."}];
+const draw=b=>{const ids=b.steps.flatMap(s=>s[0]),on=new Set([b.w,...ids]),P=[...on].map(i=>G.nodes[i]);
+ const pad=260,x0=Math.min(...P.map(p=>p[0]))-pad,y0=Math.min(...P.map(p=>p[1]))-pad,W=Math.max(...P.map(p=>p[0]))+pad-x0,H=Math.max(...P.map(p=>p[1]))+pad-y0;
+ const u=Math.max(W/350,H/480),at=i=>G.nodes[i];
+ const L=G.edges.map(([a,c])=>`<line x1="${at(a)[0]}" y1="${at(a)[1]}" x2="${at(c)[0]}" y2="${at(c)[1]}" stroke-width="${2*u}"${on.has(a)&&on.has(c)?' class="p"':''}/>`).join('');
+ const C=Object.entries(G.nodes).map(([i,n])=>{const k=ids.indexOf(+i)+1,w=+i===b.w;return `<g><title>${n[2]}${n[3]?': '+n[3]:''}</title><circle cx="${n[0]}" cy="${n[1]}" r="${(k||w?12:n[4]?7:5)*u}" stroke-width="${1.5*u}"${k?' class="p"':w?' class="w"':''}/>${k?`<text x="${n[0]}" y="${n[1]}" font-size="${13*u}">${k}</text>`:''}</g>`}).join('');
+ return `<svg viewBox="${x0} ${y0} ${W} ${H}" role="img" aria-label="Карта вузлів: ${b.t}">${L}${C}</svg>`};
+document.getElementById('builds').innerHTML=builds.map(b=>{let n=0;
+ const li=b.steps.map(([ids,x])=>{const a=n+1;n+=ids.length;return `<li><b>${a===n?a:a+'–'+n}.</b> ${x}</li>`}).join('');
+ return `<details${b.open?' open':''}><summary>${b.t} <span class="nv">${b.s}</span></summary><div><div class="gb">${draw(b)}<div><ul>${li}</ul><p>${b.n}</p></div></div></div></details>`}).join('');
+
+const secs=[...document.querySelectorAll('[data-title]')];
+const links=secs.map(s=>`<li><a href="#${s.id}">${s.dataset.title}</a></li>`).join('');
+const toc=document.querySelector('[data-toc]');
+toc.innerHTML=links;
+const mark=id=>toc.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id));
+// active = last section whose top passed 30% of the viewport; at page bottom = last section
+const spy=()=>{const y=innerHeight*.3;let id=secs[0].id;
+ for(const s of secs)if(s.getBoundingClientRect().top<=y)id=s.id;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id=secs[secs.length-1].id;
+ mark(id)};
+// a click keeps its section lit (short sections at the bottom never reach the 30% line):
+// while the page travels to the target the lock holds; any scroll after arrival, or a wheel/key/touch, releases it
+let lockY=null,arrived=false,idle;
+const release=()=>{clearTimeout(idle);if(lockY!==null){lockY=null;spy()}};
+// safety net: if the page stops short of the target for 1.5 s (scroll interrupted), hand back to spy()
+const watch=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(lockY!==null&&Math.abs(scrollY-lockY)>=2)release()},1500)};
+// the page scrolls itself: a browser hash jump ignores a second click made while the first one still scrolls
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');const id=a&&a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;e.preventDefault();
+ mark(id);const max=document.documentElement.scrollHeight-innerHeight;
+ lockY=Math.round(Math.min(max,Math.max(0,el.getBoundingClientRect().top+scrollY-24)));arrived=Math.abs(scrollY-lockY)<2;
+ scrollTo({top:lockY,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ try{history.replaceState(null,'','#'+id)}catch(_){}
+ watch()});
+addEventListener('scroll',()=>{if(lockY===null)return spy();
+ if(Math.abs(scrollY-lockY)<2){arrived=true;clearTimeout(idle)}else if(arrived)release();else watch()},{passive:true});
+for(const ev of['wheel','touchstart','keydown'])addEventListener(ev,e=>{if(!(ev==='keydown'&&e.target.closest?.('aside')))release()},{passive:true});
+addEventListener('resize',spy);
+spy();
+}
+</script>
+</body>
+</html>

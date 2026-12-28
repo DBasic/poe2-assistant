@@ -1,0 +1,13 @@
+{
+  "mode": "mission",
+  "expected": [
+    ["Cultist Archer", 34],
+    ["Ezomyte Sharpshooter", 36],
+    ["Ezomyte Sharpshooter", 47],
+    ["Ezomyte Sharpshooter", 64],
+    ["Ezomyte Soldier", 50],
+    ["Ezomyte Sharpshooter", 72],
+    ["Ezomyte Sharpshooter", 64],
+    ["Ezomyte Soldier", 58]
+  ]
+}

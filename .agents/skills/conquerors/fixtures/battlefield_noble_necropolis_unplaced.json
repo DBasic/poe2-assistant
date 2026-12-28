@@ -1,0 +1,13 @@
+{
+  "mode": "battlefield",
+  "expected": [
+    ["Gargoyle Demon", 115, 1],
+    ["Gargoyle Demon", 115, 1],
+    ["Gargoyle Demon", 153, 1],
+    ["Gargoyle Demon", 75, 0],
+    ["Gemling Sniper", 31, 0],
+    ["Ancestral Hornbearer", 70, 0],
+    ["Ancestral Channeler", 45, 0],
+    ["Cultist Witch", 47, 0]
+  ]
+}

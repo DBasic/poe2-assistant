@@ -1,0 +1,13 @@
+{
+  "mode": "mission",
+  "expected": [
+    ["Ezomyte Soldier", 83],
+    ["Ezomyte Sharpshooter", 82],
+    ["Lost Men Zealot", 40],
+    ["Ezomyte Sharpshooter", 107],
+    ["Ezomyte Soldier", 94],
+    ["Ezomyte Soldier", 87],
+    ["Ezomyte Soldier", 92],
+    ["Ezomyte Soldier", 60]
+  ]
+}

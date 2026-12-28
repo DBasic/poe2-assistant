@@ -1,0 +1,298 @@
+{
+ "icon_size": 67,
+ "items": [
+  {
+   "name": "Orb of Transmutation",
+   "count": 140,
+   "at": [
+    69,
+    80
+   ],
+   "count_text": "140"
+  },
+  {
+   "name": "Greater Orb of Transmutation",
+   "count": 15,
+   "at": [
+    150,
+    80
+   ],
+   "count_text": "15",
+   "tier_text": "II"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "count": 24,
+   "at": [
+    339,
+    80
+   ],
+   "count_text": "24"
+  },
+  {
+   "name": "Vaal Orb",
+   "count": 11,
+   "at": [
+    429,
+    80
+   ],
+   "count_text": "11"
+  },
+  {
+   "name": "Lesser Jeweller's Orb",
+   "count": 15,
+   "at": [
+    627,
+    80
+   ],
+   "count_text": "15"
+  },
+  {
+   "name": "Greater Jeweller's Orb",
+   "count": 2,
+   "at": [
+    708,
+    80
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "count": 197,
+   "at": [
+    69,
+    170
+   ],
+   "count_text": "197"
+  },
+  {
+   "name": "Greater Orb of Augmentation",
+   "count": 11,
+   "at": [
+    150,
+    170
+   ],
+   "count_text": "11",
+   "tier_text": "II"
+  },
+  {
+   "name": "Perfect Orb of Augmentation",
+   "count": 1,
+   "at": [
+    231,
+    170
+   ],
+   "count_text": "1",
+   "tier_text": "III"
+  },
+  {
+   "name": "Orb of Chance",
+   "count": 6,
+   "at": [
+    339,
+    170
+   ],
+   "count_text": "6"
+  },
+  {
+   "name": "Divine Orb",
+   "count": 6,
+   "at": [
+    519,
+    170
+   ],
+   "count_text": "6"
+  },
+  {
+   "name": "Artificer's Orb",
+   "count": 27,
+   "at": [
+    789,
+    170
+   ],
+   "count_text": "27"
+  },
+  {
+   "name": "Regal Orb",
+   "count": 75,
+   "at": [
+    69,
+    260
+   ],
+   "count_text": "75"
+  },
+  {
+   "name": "Greater Regal Orb",
+   "count": 1,
+   "at": [
+    150,
+    260
+   ],
+   "count_text": "1",
+   "tier_text": "II"
+  },
+  {
+   "name": "Arcanist's Etcher",
+   "count": 17,
+   "at": [
+    609,
+    286
+   ],
+   "count_text": "17"
+  },
+  {
+   "name": "Armourer's Scrap",
+   "count": 70,
+   "at": [
+    699,
+    287
+   ],
+   "count_text": "70"
+  },
+  {
+   "name": "Blacksmith's Whetstone",
+   "count": 46,
+   "at": [
+    789,
+    286
+   ],
+   "count_text": "46"
+  },
+  {
+   "name": "Exalted Orb",
+   "count": 42,
+   "at": [
+    69,
+    350
+   ],
+   "count_text": "42"
+  },
+  {
+   "name": "Chaos Orb",
+   "count": 12,
+   "at": [
+    69,
+    440
+   ],
+   "count_text": "12"
+  },
+  {
+   "name": "Greater Chaos Orb",
+   "count": 1,
+   "at": [
+    150,
+    440
+   ],
+   "count_text": "1",
+   "tier_text": "II"
+  },
+  {
+   "name": "Regal Shard",
+   "count": 2,
+   "at": [
+    384,
+    611
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Chance Shard",
+   "count": 1,
+   "at": [
+    474,
+    611
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Artificer's Shard",
+   "count": 9,
+   "at": [
+    564,
+    611
+   ],
+   "count_text": "9"
+  },
+  {
+   "name": "Verisium",
+   "count": 492,
+   "at": [
+    186,
+    710
+   ],
+   "count_text": "492"
+  },
+  {
+   "name": "Sanguar Thread",
+   "count": 3,
+   "at": [
+    272,
+    710
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Vermilion Gold",
+   "count": 3,
+   "at": [
+    348,
+    710
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Sanguar Oil",
+   "count": 1,
+   "at": [
+    429,
+    710
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Scarlet Hide",
+   "count": 6,
+   "at": [
+    510,
+    710
+   ],
+   "count_text": "6"
+  },
+  {
+   "name": "Sanguar Resin",
+   "count": 2,
+   "at": [
+    594,
+    710
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Crimson Iron",
+   "count": 8,
+   "at": [
+    672,
+    710
+   ],
+   "count_text": "8"
+  },
+  {
+   "name": "Esh's Catalyst",
+   "count": 2,
+   "at": [
+    186,
+    791
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Raw Bloodstone",
+   "count": 1,
+   "at": [
+    267,
+    791
+   ],
+   "count_text": "1"
+  }
+ ]
+}

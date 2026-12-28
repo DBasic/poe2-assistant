@@ -1,0 +1,50 @@
+[
+  {
+    "group": "Tablets",
+    "id": "irradiated-tablet",
+    "text": "Irradiated Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletGeneric.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "overseer-tablet",
+    "text": "Overseer Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletBoss.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "breach-tablet",
+    "text": "Breach Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletBreach.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "ritual-tablet",
+    "text": "Ritual Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletRitual.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "delirium-tablet",
+    "text": "Delirium Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletDelirium.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "expedition-tablet",
+    "text": "Expedition Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletExpedition.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "abyss-tablet",
+    "text": "Abyss Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletAbyss.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "temple-tablet",
+    "text": "Temple Tablet",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletIncursion.webp"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "mode": "battlefield",
+  "expected_siege": true,
+  "expected": [
+    ["Gargoyle Demon", 115, 1],
+    ["Gargoyle Demon", 115, 1],
+    ["Gargoyle Demon", 153, 1],
+    ["Gargoyle Demon", 75, 0],
+    ["Gemling Sniper", 31, 0],
+    ["Ancestral Hornbearer", 70, 0],
+    ["Ancestral Channeler", 45, 0],
+    ["Ezomyte Sharpshooter", 246, 0]
+  ]
+}

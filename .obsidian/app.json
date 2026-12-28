@@ -1,0 +1,19 @@
+{
+  "userIgnoreFilters": [
+    "artifacts/",
+    "docs/img/",
+    "hideouts/",
+    "user/hideouts/",
+    "user/character/cards/",
+    "raw/",
+    "scripts/",
+    "soft/",
+    "templates/",
+    "data/",
+    "/^user\\/builds\\/[^\\/]+\\/(planner|filters)\\//"
+  ],
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "showLineNumber": true,
+  "readableLineLength": true
+}

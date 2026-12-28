@@ -1,0 +1,17 @@
+# big or third-party data (re-downloadable)
+raw/
+soft/
+
+# Obsidian UI state
+.obsidian/workspace*.json
+
+# personal data: config, character, builds (its own private repo)
+/user/
+
+# built: py scripts/build_atlas_page.py
+/artifacts/atlas/index.html
+
+# local-only
+.claude/settings.local.json
+/.claude/skills
+__pycache__/

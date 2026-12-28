@@ -1,0 +1,62 @@
+{
+ "groups": [
+  "Currency"
+ ],
+ "icon_size": 68,
+ "items": [
+  {
+   "name": "Orb of Transmutation",
+   "count": 8,
+   "at": [
+    53,
+    64
+   ],
+   "count_text": "8"
+  },
+  {
+   "name": "Orb of Alchemy",
+   "count": 1,
+   "at": [
+    323,
+    64
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Orb of Augmentation",
+   "count": 13,
+   "at": [
+    53,
+    154
+   ],
+   "count_text": "13"
+  },
+  {
+   "name": "Regal Orb",
+   "count": 2,
+   "at": [
+    53,
+    244
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Exalted Orb",
+   "count": 1,
+   "at": [
+    53,
+    334
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Regal Shard",
+   "count": 1,
+   "at": [
+    368,
+    595
+   ],
+   "count_text": "1"
+  }
+ ]
+}

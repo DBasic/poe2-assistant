@@ -1,0 +1,13 @@
+{
+  "note": "In-game renames not yet in trade2 static.json. Applied to static names on load; a no-op once static.json has the new names. Source: 1.0.0c patch notes (patches/1.0.md), poe2db pages Sanguar_Resin/Thread/Oil.",
+  "names": {
+    "Crimson Copper": "Sanguar Resin",
+    "Crimson Leather": "Sanguar Thread",
+    "Crimson Silver": "Sanguar Oil"
+  },
+  "icons": {
+    "Sanguar Oil": "local/sanguar-oil.png",
+    "Sanguar Resin": "local/sanguar-resin.png",
+    "Sanguar Thread": "local/sanguar-thread.png"
+  }
+}

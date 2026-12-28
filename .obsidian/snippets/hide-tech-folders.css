@@ -1,0 +1,15 @@
+/* Folders without notes: hidden in the Obsidian file explorer */
+.nav-folder:has(> .nav-folder-title[data-path="artifacts"]),
+.nav-folder:has(> .nav-folder-title[data-path="docs/img"]),
+.nav-folder:has(> .nav-folder-title[data-path="hideouts"]),
+.nav-folder:has(> .nav-folder-title[data-path="raw"]),
+.nav-folder:has(> .nav-folder-title[data-path="scripts"]),
+.nav-folder:has(> .nav-folder-title[data-path="soft"]),
+.nav-folder:has(> .nav-folder-title[data-path="templates"]),
+.nav-folder:has(> .nav-folder-title[data-path="data"]),
+.nav-folder:has(> .nav-folder-title[data-path="user/hideouts"]),
+.nav-folder:has(> .nav-folder-title[data-path="user/character/cards"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/planner"]),
+.nav-folder:has(> .nav-folder-title[data-path$="/filters"]) {
+  display: none;
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "battlefield",
+  "expected": [
+    ["Ezomyte Soldier", 83],
+    ["Ezomyte Soldier", 72],
+    ["Ezomyte Soldier", 86],
+    ["Ezomyte Soldier", 87],
+    ["Gemling Sniper", 31],
+    ["Wardrum Kin", 24],
+    ["Ancestral Channeler", 45],
+    ["Azak Shaman", 24]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "groups": ["Forgemarks"],
+  "items": [
+    {"name": "Sanguar Oil", "count": 1},
+    {"name": "Sanguar Resin", "count": 3},
+    {"name": "Sanguar Thread", "count": 3}
+  ]
+}

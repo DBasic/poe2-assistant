@@ -1,0 +1,80 @@
+[
+  {
+    "group": "Charms",
+    "id": "thawing-charm",
+    "text": "Thawing Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/thawingcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "staunching-charm",
+    "text": "Staunching Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/staunchingcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "antidote-charm",
+    "text": "Antidote Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/antidotecharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "dousing-charm",
+    "text": "Dousing Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/dousingcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "grounding-charm",
+    "text": "Grounding Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/groundingcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "stone-charm",
+    "text": "Stone Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/stonecharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "silver-charm",
+    "text": "Silver Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/silvercharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "ruby-charm",
+    "text": "Ruby Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/rubycharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "sapphire-charm",
+    "text": "Sapphire Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/sapphirecharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "topaz-charm",
+    "text": "Topaz Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/topazcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "amethyst-charm",
+    "text": "Amethyst Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/amethystcharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "golden-charm",
+    "text": "Golden Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/goldencharm.webp"
+  },
+  {
+    "group": "Charms",
+    "id": "cleansing-charm",
+    "text": "Cleansing Charm",
+    "url": "https://cdn.poe2db.tw/image/art/2ditems/charms/basetypes/amethystcharm.webp"
+  }
+]

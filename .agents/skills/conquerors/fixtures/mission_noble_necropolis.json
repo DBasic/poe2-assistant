@@ -1,0 +1,13 @@
+{
+  "mode": "mission",
+  "expected": [
+    ["Skulking Ghoul", 270],
+    ["Gargoyle Demon", 26],
+    ["Faridun Javelineer", 52],
+    ["Spined Necromancer", 42],
+    ["Skulking Ghoul", 239],
+    ["Skulking Ghoul", 179],
+    ["Gargoyle Demon", 20],
+    ["Lost Men Brute", 38]
+  ]
+}

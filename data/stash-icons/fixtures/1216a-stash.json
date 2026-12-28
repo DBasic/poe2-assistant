@@ -1,0 +1,461 @@
+{
+ "groups": null,
+ "icon_size": 71,
+ "items": [
+  {
+   "name": "Gnawed Jawbone",
+   "count": 1,
+   "at": [
+    42,
+    43
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Storm Rune",
+   "count": 1,
+   "at": [
+    112,
+    43
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Rebirth Rune",
+   "count": 1,
+   "at": [
+    182,
+    43
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Glacial Rune",
+   "count": 1,
+   "at": [
+    42,
+    113
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Mind Rune",
+   "count": 4,
+   "at": [
+    112,
+    113
+   ],
+   "count_text": "4"
+  },
+  {
+   "name": "Lesser Resolve Rune",
+   "count": 1,
+   "at": [
+    42,
+    183
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Body Rune",
+   "count": 2,
+   "at": [
+    112,
+    183
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Lesser Storm Rune",
+   "count": 2,
+   "at": [
+    42,
+    253
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Crimson Copper",
+   "count": 3,
+   "at": [
+    112,
+    253
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 5)",
+   "count": 1,
+   "at": [
+    42,
+    323
+   ],
+   "tier_text": "V"
+  },
+  {
+   "name": "Crimson Silver",
+   "count": 1,
+   "at": [
+    112,
+    323
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1,
+   "at": [
+    392,
+    323
+   ],
+   "tier_text": "IX"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1,
+   "at": [
+    462,
+    323
+   ],
+   "tier_text": "IX"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 9)",
+   "count": 1,
+   "at": [
+    672,
+    323
+   ],
+   "tier_text": "IX"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 2)",
+   "count": 1,
+   "at": [
+    42,
+    393
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 3)",
+   "count": 1,
+   "at": [
+    392,
+    393
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Support Gem (Level 3)",
+   "count": 1,
+   "at": [
+    462,
+    393
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 8)",
+   "count": 1,
+   "at": [
+    672,
+    393
+   ],
+   "tier_text": "VIII"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 4)",
+   "count": 1,
+   "at": [
+    42,
+    463
+   ],
+   "tier_text": "IV"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1,
+   "at": [
+    112,
+    463
+   ],
+   "tier_text": "VI"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1,
+   "at": [
+    182,
+    463
+   ],
+   "tier_text": "VI"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 6)",
+   "count": 1,
+   "at": [
+    252,
+    463
+   ],
+   "tier_text": "VI"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    392,
+    463
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 9)",
+   "count": 1,
+   "at": [
+    672,
+    463
+   ],
+   "tier_text": "IX"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    42,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    112,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    182,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    252,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    322,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Skill Gem (Level 3)",
+   "count": 1,
+   "at": [
+    392,
+    533
+   ],
+   "tier_text": "III"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    462,
+    533
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    532,
+    533
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    602,
+    533
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Spirit Gem (Level 6)",
+   "count": 1,
+   "at": [
+    812,
+    533
+   ],
+   "tier_text": "VI"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    182,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    252,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    322,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    392,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    462,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    532,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Uncut Support Gem (Level 2)",
+   "count": 1,
+   "at": [
+    602,
+    603
+   ],
+   "tier_text": "II"
+  },
+  {
+   "name": "Lesser Essence of Insulation",
+   "count": 1,
+   "at": [
+    42,
+    673
+   ],
+   "count_text": "1"
+  },
+  {
+   "name": "Lesser Essence of Ice",
+   "count": 2,
+   "at": [
+    112,
+    673
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Lesser Essence of Enhancement",
+   "count": 2,
+   "at": [
+    42,
+    743
+   ],
+   "count_text": "2"
+  },
+  {
+   "name": "Topaz Charm",
+   "count": 1,
+   "at": [
+    113,
+    744
+   ]
+  },
+  {
+   "name": "Staunching Charm",
+   "count": 1,
+   "at": [
+    183,
+    744
+   ]
+  },
+  {
+   "name": "Staunching Charm",
+   "count": 1,
+   "at": [
+    253,
+    744
+   ]
+  },
+  {
+   "name": "Antidote Charm",
+   "count": 1,
+   "at": [
+    323,
+    744
+   ]
+  },
+  {
+   "name": "Stone Charm",
+   "count": 1,
+   "at": [
+    392,
+    744
+   ]
+  },
+  {
+   "name": "Crimson Leather",
+   "count": 3,
+   "at": [
+    42,
+    813
+   ],
+   "count_text": "3"
+  },
+  {
+   "name": "Gnawed Rib",
+   "count": 1,
+   "at": [
+    112,
+    813
+   ],
+   "count_text": "1"
+  }
+ ],
+  "unknown": 19
+}

@@ -1,0 +1,1210 @@
+---
+title: "Модифікатори: Джевели (Jewels) (PoE 2 1.0)"
+tags: [poe2, crafting, modifiers, reference]
+patch: 1.0
+updated: "2026-12-20"
+source: "poe2db.tw (Modifiers Calc), зібрано 2026-12-20"
+---
+
+# Модифікатори: Джевели (Jewels)
+
+Індекс і пояснення формату: [[modifiers|Модифікатори по слотах]]. Гайд із крафту: [[crafting-guide|Крафт у PoE 2]].
+
+- [[#Ruby|Ruby]]
+- [[#Emerald|Emerald]]
+- [[#Sapphire|Sapphire]]
+- [[#Diamond|Diamond]]
+- [[#Time-Lost Ruby|Time-Lost Ruby]]
+- [[#Time-Lost Emerald|Time-Lost Emerald]]
+- [[#Time-Lost Sapphire|Time-Lost Sapphire]]
+- [[#Time-Lost Diamond|Time-Lost Diamond]]
+
+## Ruby
+#### Префікси (звичайні)
+- (4—6)% increased Area of Effect — 1T, ilvl 1, 3.448%
+- (12—18)% increased Armour — 1T, ilvl 1, 3.448%
+- Break (8—12)% increased Armour — 1T, ilvl 1, 3.448%
+- (8—12)% increased Attack Damage — 1T, ilvl 1, 3.448%
+- (4—6)% increased Block chance — 1T, ilvl 1, 3.448%
+- (12—18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 3.448%
+- (16—24)% increased Damage against Enemies with Fully Broken Armour — 1T, ilvl 1, 3.448%
+- (8—12)% increased Elemental Damage — 1T, ilvl 1, 3.448%
+- Empowered Attacks deal (12—18)% increased Damage — 1T, ilvl 1, 3.448%
+- (8—12)% increased Fire Damage — 1T, ilvl 1, 3.448%
+- Damage Penetrates (6—9)% Fire Resistance — 1T, ilvl 1, 3.448%
+- (8—12)% increased Ignite Magnitude — 1T, ilvl 1, 3.448%
+- (9—12)% increased Damage with Maces — 1T, ilvl 1, 3.448%
+- +(1—2) to Maximum Rage — 1T, ilvl 1, 3.448%
+- (8—12)% increased Melee Damage — 1T, ilvl 1, 3.448%
+- Minions have (5—8)% increased Area of Effect — 1T, ilvl 1, 3.448%
+- Minions have (8—12)% increased maximum Life — 1T, ilvl 1, 3.448%
+- (8—12)% increased Global Physical Damage — 1T, ilvl 1, 3.448%
+- (20—30)% increased Armour, Evasion and Energy Shield from Equipped Shield — 1T, ilvl 1, 3.448%
+- (8—12)% increased Magnitude of Bleeding you inflict — 1T, ilvl 1, 3.448%
+- (9—12)% increased Damage with Swords — 1T, ilvl 1, 3.448%
+- (12—18)% increased Thorns damage — 1T, ilvl 1, 3.448%
+- (12—16)% increased Totem Damage — 1T, ilvl 1, 3.448%
+- (12—18)% increased Totem Life — 1T, ilvl 1, 3.448%
+- (12—18)% increased Damage with Warcries — 1T, ilvl 1, 3.448%
+- Banner Skills have (9—12)% increased Area of Effect — 1T, ilvl 1, 3.448%
+- (16—24)% increased Presence Area of Effect — 1T, ilvl 1, 3.448%
+- (5—15)% increased Damage while Shapeshifted — 1T, ilvl 1, 3.448%
+- (5—15)% increased Damage with Plant Skills — 1T, ilvl 1, 3.448%
+#### Суфікси (звичайні)
+- (12—18)% increased Armour Break Duration — 1T, ilvl 1, 4.167%
+- (6—9)% increased Bleeding Duration — 1T, ilvl 1, 4.167%
+- (12—18)% increased Critical Damage Bonus — 1T, ilvl 1, 4.167%
+- (12—18)% increased Flammability Magnitude — 1T, ilvl 1, 4.167%
+- (6—9)% increased Skill Effect Duration — 1T, ilvl 1, 4.167%
+- (8—12)% increased Knockback Distance — 1T, ilvl 1, 4.167%
+- (4—6)% of Skill Mana Costs Converted to Life Costs — 1T, ilvl 1, 4.167%
+- (8—12)% increased amount of Life Leeched — 1T, ilvl 1, 4.167%
+- (6—9)% increased Life Regeneration rate — 1T, ilvl 1, 4.167%
+- (16—24)% increased Stun Buildup with Maces — 1T, ilvl 1, 4.167%
+- +1% to Maximum Fire Resistance — 1T, ilvl 1, 4.167%
+- Minions have (9—12)% additional Physical Damage Reduction — 1T, ilvl 1, 4.167%
+- Gain 1 Rage on Melee Hit — 1T, ilvl 1, 4.167%
+- Gain (1—3) Rage when Hit by an Enemy — 1T, ilvl 1, 4.167%
+- (12—18)% increased Stun Buildup — 1T, ilvl 1, 4.167%
+- (9—12)% increased Stun Threshold — 1T, ilvl 1, 4.167%
+- (12—18)% increased Totem Placement speed — 1T, ilvl 1, 4.167%
+- (8—12)% increased Warcry Cooldown Recovery Rate — 1T, ilvl 1, 4.167%
+- (12—18)% increased Warcry Speed — 1T, ilvl 1, 4.167%
+- (14—21)% increased Glory generation for Banner Skills — 1T, ilvl 1, 4.167%
+- Banner Skills have (16—24)% increased Duration — 1T, ilvl 1, 4.167%
+- Sand Disks have (4—6)% increased Area of Effect — 1T, ilvl 1, 4.167%
+- (4—6)% increased Sand Disk Travel Distance — 1T, ilvl 1, 4.167%
+- (6—10)% Surpassing Chance to create an additional Fissure — 1T, ilvl 1, 4.167%
+#### Liquid Emotions — префікси
+- **Diluted Liquid Ire:** (12—18)% increased Armour
+- **Diluted Liquid Guilt:** (8—12)% increased Fire Damage
+- **Diluted Liquid Greed:** (8—12)% increased Global Physical Damage
+- **Liquid Paranoia:** (8—12)% increased Attack Damage
+- **Concentrated Liquid Suffering:** +(1—2) to Maximum Rage
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Suffixes
+- **Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Liquid Envy:** (4—6)% of Skill Mana Costs Converted to Life Costs
+- **Liquid Disgust:** (6—9)% increased Life Regeneration rate
+- **Liquid Despair:** Gain 1 Rage on Melee Hit
+- **Concentrated Liquid Fear:** (12—18)% increased Critical Damage Bonus
+- **Concentrated Liquid Isolation:** +1% to Maximum Fire Resistance
+- **Potent Liquid Melancholy:** Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Prefixes
+- **Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- (4—8)% increased Warcry Buff Effect / (5—10)% increased Damage with Warcries — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Fire Damage / Damage Penetrates (4—7)% Fire Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Lightning Damage / Damage Penetrates (4—7)% Lightning Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Cold Damage / Damage Penetrates (4—7)% Cold Resistance — 1T, ilvl 1, 3.704%
+- Companions deal (5—10)% increased Damage / Companions have (5—10)% increased maximum Life — 1T, ilvl 1, 3.704%
+- (4—8)% increased Global Physical Damage / Break (4—8)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Elemental Damage / (4—8)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.704%
+- (4—8)% increased Chaos Damage / (3—6)% increased Withered Magnitude — 1T, ilvl 1, 3.704%
+- Minions have (4—8)% increased maximum Life / minion area of effect +% [3,6] — 1T, ilvl 1, 3.704%
+- (8—15)% increased Presence Area of Effect / Aura Skills have (2—4)% increased Magnitudes — 1T, ilvl 1, 3.704%
+- (4—8)% increased Exposure Effect — 1T, ilvl 1, 3.704%
+- (10—20)% increased Magnitude of Abyssal Wasting you inflict — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Evasion Rating — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased maximum Energy Shield — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+#### Desecrated-суфікси (кістки Абісу)
+- (1—2)% increased Strength — 1T, ilvl 1, 33.333%
+- (1—2)% increased Dexterity — 1T, ilvl 1, 33.333%
+- (1—2)% increased Intelligence — 1T, ilvl 1, 33.333%
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Emerald
+#### Префікси (звичайні)
+- (6—9)% increased Accuracy Rating — 1T, ilvl 1, 2.941%
+- (8—12)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 2.941%
+- (8—12)% increased Attack Damage — 1T, ilvl 1, 2.941%
+- (6—9)% increased Blind Effect — 1T, ilvl 1, 2.941%
+- (12—18)% increased Damage with Hits against Rare and Unique Enemies — 1T, ilvl 1, 2.941%
+- (8—12)% increased Accuracy Rating with Bows — 1T, ilvl 1, 2.941%
+- (9—12)% increased Damage with Bows — 1T, ilvl 1, 2.941%
+- (12—18)% increased Damage while you have an active Charm — 1T, ilvl 1, 2.941%
+- (12—18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 2.941%
+- (9—12)% increased Damage with Crossbows — 1T, ilvl 1, 2.941%
+- (8—12)% increased Elemental Damage — 1T, ilvl 1, 2.941%
+- (12—18)% increased Evasion Rating — 1T, ilvl 1, 2.941%
+- Herald Skills deal (16—24)% increased Damage — 1T, ilvl 1, 2.941%
+- (8—12)% increased Lightning Damage — 1T, ilvl 1, 2.941%
+- Damage Penetrates (6—9)% Lightning Resistance — 1T, ilvl 1, 2.941%
+- (4—8)% increased Effect of your Mark Skills — 1T, ilvl 1, 2.941%
+- (8—12)% increased Magnitude of Poison you inflict — 1T, ilvl 1, 2.941%
+- (8—12)% increased Projectile Damage — 1T, ilvl 1, 2.941%
+- (4—8)% increased Projectile Speed — 1T, ilvl 1, 2.941%
+- (9—12)% increased Damage with Quarterstaves — 1T, ilvl 1, 2.941%
+- (4—6)% increased bonuses gained from Equipped Quiver — 1T, ilvl 1, 2.941%
+- (10—15)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 2.941%
+- (9—12)% increased Damage with Spears — 1T, ilvl 1, 2.941%
+- (12—18)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds — 1T, ilvl 1, 2.941%
+- (12—18)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds — 1T, ilvl 1, 2.941%
+- (16—24)% increased Parry Damage — 1T, ilvl 1, 2.941%
+- Companions deal (12—18)% increased Damage — 1T, ilvl 1, 2.941%
+- Companions have (12—18)% increased maximum Life — 1T, ilvl 1, 2.941%
+- (12—18)% increased Hazard Damage — 1T, ilvl 1, 2.941%
+- (10—15)% increased Damage with Ambushing Skills — 1T, ilvl 1, 2.941%
+- (8—12)% increased Impale Magnitude — 1T, ilvl 1, 2.941%
+- (6—10)% Surpassing chance to extract an additional Impale — 1T, ilvl 1, 2.941%
+- Fragment Skills deal (10—15)% increased Damage — 1T, ilvl 1, 2.941%
+- (5—15)% increased Damage with Plant Skills — 1T, ilvl 1, 2.941%
+#### Суфікси (звичайні)
+- (8—12)% increased chance to inflict Ailments — 1T, ilvl 1, 2.381%
+- (12—18)% increased Elemental Ailment Threshold — 1T, ilvl 1, 2.381%
+- (2—4)% increased Attack Speed — 1T, ilvl 1, 2.381%
+- Projectiles have (3—5)% chance to Chain an additional time from terrain — 1T, ilvl 1, 2.381%
+- (8—12)% increased Charm Effect Duration — 1T, ilvl 1, 2.381%
+- (8—12)% increased Charm Charges gained — 1T, ilvl 1, 2.381%
+- (3—5)% increased Cooldown Recovery Rate — 1T, ilvl 1, 2.381%
+- (12—18)% increased Critical Damage Bonus — 1T, ilvl 1, 2.381%
+- (10—15)% increased Crossbow Reload speed — 1T, ilvl 1, 2.381%
+- (6—9)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 2.381%
+- Debuffs on you expire (6—9)% faster — 1T, ilvl 1, 2.381%
+- (6—9)% increased Duration of Ignite, Shock and Chill on Enemies — 1T, ilvl 1, 2.381%
+- Damaging Ailments deal damage (4—6)% faster — 1T, ilvl 1, 2.381%
+- (6—9)% increased Flask Charges gained — 1T, ilvl 1, 2.381%
+- (6—9)% increased Flask Effect Duration — 1T, ilvl 1, 2.381%
+- Projectiles have (10—15)% chance for an additional Projectile when Forking — 1T, ilvl 1, 2.381%
+- (8—12)% increased Life Recovery from Flasks — 1T, ilvl 1, 2.381%
+- (12—18)% increased Life Flask Charges gained — 1T, ilvl 1, 2.381%
+- (8—12)% increased Mana Recovery from Flasks — 1T, ilvl 1, 2.381%
+- (12—18)% increased Mana Flask Charges gained — 1T, ilvl 1, 2.381%
+- (8—12)% increased amount of Mana Leeched — 1T, ilvl 1, 2.381%
+- Mark Skills have (8—12)% increased Use Speed — 1T, ilvl 1, 2.381%
+- Mark Skills have (20—30)% increased Skill Effect Duration — 1T, ilvl 1, 2.381%
+- +1% to Maximum Lightning Resistance — 1T, ilvl 1, 2.381%
+- (1—2)% increased Movement Speed — 1T, ilvl 1, 2.381%
+- +(12—18)% Surpassing chance to Pierce a target — 1T, ilvl 1, 2.381%
+- (12—18)% increased Pin Buildup — 1T, ilvl 1, 2.381%
+- (6—9)% increased Poison Duration — 1T, ilvl 1, 2.381%
+- (12—18)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 2.381%
+- (12—18)% increased chance to Shock — 1T, ilvl 1, 2.381%
+- (16—24)% increased Shock Duration — 1T, ilvl 1, 2.381%
+- 6% reduced Slowing Potency of Debuffs on You — 1T, ilvl 1, 2.381%
+- (16—24)% increased Stun Threshold if you haven't been Stunned Recently — 1T, ilvl 1, 2.381%
+- (10—15)% increased Parried Debuff Duration — 1T, ilvl 1, 2.381%
+- (16—24)% increased Stun Threshold while Parrying — 1T, ilvl 1, 2.381%
+- (6—10)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 2.381%
+- You can apply +(1—2) Maximum Impales on targets — 1T, ilvl 1, 2.381%
+- Shades have (10—15)% increased maximum Life — 1T, ilvl 1, 2.381%
+- (10—15)% increased Shade duration — 1T, ilvl 1, 2.381%
+- Hazards have (4—6)% Surpassing Chance to Rearm — 1T, ilvl 1, 2.381%
+- Sand Disks have (4—6)% increased Area of Effect — 1T, ilvl 1, 2.381%
+- (4—6)% increased Sand Disk Travel Distance — 1T, ilvl 1, 2.381%
+#### Liquid Emotions — префікси
+- **Diluted Liquid Ire:** (12—18)% increased Evasion Rating
+- **Diluted Liquid Guilt:** (8—12)% increased Lightning Damage
+- **Diluted Liquid Greed:** (8—12)% increased Elemental Damage
+- **Liquid Despair:** (8—12)% increased Magnitude of Ailments you inflict
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Suffixes
+- **Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Liquid Paranoia:** (2—4)% increased Attack Speed
+- **Liquid Envy:** (3—5)% increased Cooldown Recovery Rate
+- **Liquid Disgust:** Recover (1—2)% of maximum Life on Kill
+- **Concentrated Liquid Fear:** (12—18)% increased Critical Damage Bonus
+- **Concentrated Liquid Suffering:** (1—2)% increased Movement Speed
+- **Concentrated Liquid Isolation:** +1% to Maximum Lightning Resistance
+- **Potent Liquid Melancholy:** Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Prefixes
+- **Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- (4—8)% increased Warcry Buff Effect / (5—10)% increased Damage with Warcries — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Fire Damage / Damage Penetrates (4—7)% Fire Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Lightning Damage / Damage Penetrates (4—7)% Lightning Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Cold Damage / Damage Penetrates (4—7)% Cold Resistance — 1T, ilvl 1, 3.704%
+- Companions deal (5—10)% increased Damage / Companions have (5—10)% increased maximum Life — 1T, ilvl 1, 3.704%
+- (4—8)% increased Global Physical Damage / Break (4—8)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Elemental Damage / (4—8)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.704%
+- (4—8)% increased Chaos Damage / (3—6)% increased Withered Magnitude — 1T, ilvl 1, 3.704%
+- Minions have (4—8)% increased maximum Life / minion area of effect +% [3,6] — 1T, ilvl 1, 3.704%
+- (8—15)% increased Presence Area of Effect / Aura Skills have (2—4)% increased Magnitudes — 1T, ilvl 1, 3.704%
+- (4—8)% increased Exposure Effect — 1T, ilvl 1, 3.704%
+- (10—20)% increased Magnitude of Abyssal Wasting you inflict — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Evasion Rating — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased maximum Energy Shield — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+#### Desecrated-суфікси (кістки Абісу)
+- (1—2)% increased Strength — 1T, ilvl 1, 33.333%
+- (1—2)% increased Dexterity — 1T, ilvl 1, 33.333%
+- (1—2)% increased Intelligence — 1T, ilvl 1, 33.333%
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Sapphire
+#### Префікси (звичайні)
+- (8—12)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.846%
+- (4—6)% increased Area of Effect — 1T, ilvl 1, 3.846%
+- (8—12)% increased Chaos Damage — 1T, ilvl 1, 3.846%
+- (8—12)% increased Cold Damage — 1T, ilvl 1, 3.846%
+- Damage Penetrates (6—9)% Cold Resistance — 1T, ilvl 1, 3.846%
+- (12—18)% increased Damage if you have Consumed a Corpse Recently — 1T, ilvl 1, 3.846%
+- (12—18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 3.846%
+- (8—12)% increased Area of Effect of Curses — 1T, ilvl 1, 3.846%
+- (2—4)% increased Curse Magnitudes — 1T, ilvl 1, 3.846%
+- (9—12)% increased Damage with Daggers — 1T, ilvl 1, 3.846%
+- (8—12)% increased Elemental Damage — 1T, ilvl 1, 3.846%
+- (12—18)% increased maximum Energy Shield — 1T, ilvl 1, 3.846%
+- (10—15)% faster start of Energy Shield Recharge — 1T, ilvl 1, 3.846%
+- (32—48)% increased Energy Shield from Equipped Focus — 1T, ilvl 1, 3.846%
+- (8—12)% increased Ignite Magnitude — 1T, ilvl 1, 3.846%
+- Minions deal (8—12)% increased Damage — 1T, ilvl 1, 3.846%
+- Offerings have (16—24)% increased Maximum Life — 1T, ilvl 1, 3.846%
+- (10—15)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 3.846%
+- (8—12)% increased Spell Damage — 1T, ilvl 1, 3.846%
+- (9—12)% increased Trap Damage — 1T, ilvl 1, 3.846%
+- Triggered Spells deal (12—16)% increased Spell Damage — 1T, ilvl 1, 3.846%
+- (6—9)% increased Withered Magnitude — 1T, ilvl 1, 3.846%
+- (16—24)% increased Presence Area of Effect — 1T, ilvl 1, 3.846%
+- Fragment Skills deal (10—15)% increased Damage — 1T, ilvl 1, 3.846%
+- (5—15)% increased Damage while Shapeshifted — 1T, ilvl 1, 3.846%
+- (5—15)% increased Damage with Plant Skills — 1T, ilvl 1, 3.846%
+#### Суфікси (звичайні)
+- (8—12)% increased chance to inflict Ailments — 1T, ilvl 1, 2.941%
+- (2—4)% increased Cast Speed — 1T, ilvl 1, 2.941%
+- (16—24)% increased Chill Duration on Enemies — 1T, ilvl 1, 2.941%
+- (12—18)% increased Critical Damage Bonus — 1T, ilvl 1, 2.941%
+- 8% faster Curse Activation — 1T, ilvl 1, 2.941%
+- (16—24)% increased Curse Duration — 1T, ilvl 1, 2.941%
+- 6% of Damage is taken from Mana before Life — 1T, ilvl 1, 2.941%
+- (6—9)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 2.941%
+- Debuffs on you expire (6—9)% faster — 1T, ilvl 1, 2.941%
+- Meta Skills gain (4—8)% increased Energy — 1T, ilvl 1, 2.941%
+- Damaging Ailments deal damage (4—6)% faster — 1T, ilvl 1, 2.941%
+- (12—18)% increased Freeze Buildup — 1T, ilvl 1, 2.941%
+- (20—30)% increased Freeze Threshold — 1T, ilvl 1, 2.941%
+- (12—18)% increased Flammability Magnitude — 1T, ilvl 1, 2.941%
+- (6—9)% increased Skill Effect Duration — 1T, ilvl 1, 2.941%
+- Recover (1—2)% of maximum Life on Kill — 1T, ilvl 1, 2.941%
+- (2—3)% of Damage taken Recouped as Life — 1T, ilvl 1, 2.941%
+- Recover (1—2)% of maximum Mana on Kill — 1T, ilvl 1, 2.941%
+- (8—12)% increased Mana Regeneration Rate — 1T, ilvl 1, 2.941%
+- +1% to Maximum Cold Resistance — 1T, ilvl 1, 2.941%
+- Minions have (2—4)% increased Attack and Cast Speed — 1T, ilvl 1, 2.941%
+- Minions have +(8—12)% to Chaos Resistance — 1T, ilvl 1, 2.941%
+- Minions have (16—24)% increased Critical Damage Bonus — 1T, ilvl 1, 2.941%
+- Minions have +(6—9)% to all Elemental Resistances — 1T, ilvl 1, 2.941%
+- Offering Skills have (16—24)% increased Duration — 1T, ilvl 1, 2.941%
+- (12—18)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 2.941%
+- (12—18)% increased chance to Shock — 1T, ilvl 1, 2.941%
+- (16—24)% increased Shock Duration — 1T, ilvl 1, 2.941%
+- Add (8—12)% of maximum Energy Shield to your Stun Threshold — 1T, ilvl 1, 2.941%
+- Add (8—12)% of maximum Energy Shield to your Ailment Threshold — 1T, ilvl 1, 2.941%
+- (6—10)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 2.941%
+- Shades have (10—15)% increased maximum Life — 1T, ilvl 1, 2.941%
+- (10—15)% increased Shade duration — 1T, ilvl 1, 2.941%
+- Hazards have (4—6)% Surpassing Chance to Rearm — 1T, ilvl 1, 2.941%
+#### Liquid Emotions — префікси
+- **Diluted Liquid Ire:** (12—18)% increased maximum Energy Shield
+- **Diluted Liquid Guilt:** (8—12)% increased Cold Damage
+- **Diluted Liquid Greed:** (8—12)% increased Chaos Damage
+- **Liquid Envy:** (8—12)% increased Spell Damage
+- **Concentrated Liquid Suffering:** (4—6)% increased Area of Effect
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Suffixes
+- **Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Liquid Paranoia:** (2—4)% increased Cast Speed
+- **Liquid Disgust:** Recover (1—2)% of maximum Mana on Kill
+- **Liquid Despair:** (6—9)% increased Skill Effect Duration
+- **Concentrated Liquid Fear:** (12—18)% increased Critical Damage Bonus
+- **Concentrated Liquid Isolation:** +1% to Maximum Cold Resistance
+- **Potent Liquid Melancholy:** Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Prefixes
+- **Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- (4—8)% increased Warcry Buff Effect / (5—10)% increased Damage with Warcries — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Fire Damage / Damage Penetrates (4—7)% Fire Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Lightning Damage / Damage Penetrates (4—7)% Lightning Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Cold Damage / Damage Penetrates (4—7)% Cold Resistance — 1T, ilvl 1, 3.704%
+- Companions deal (5—10)% increased Damage / Companions have (5—10)% increased maximum Life — 1T, ilvl 1, 3.704%
+- (4—8)% increased Global Physical Damage / Break (4—8)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Elemental Damage / (4—8)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.704%
+- (4—8)% increased Chaos Damage / (3—6)% increased Withered Magnitude — 1T, ilvl 1, 3.704%
+- Minions have (4—8)% increased maximum Life / minion area of effect +% [3,6] — 1T, ilvl 1, 3.704%
+- (8—15)% increased Presence Area of Effect / Aura Skills have (2—4)% increased Magnitudes — 1T, ilvl 1, 3.704%
+- (4—8)% increased Exposure Effect — 1T, ilvl 1, 3.704%
+- (10—20)% increased Magnitude of Abyssal Wasting you inflict — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Evasion Rating — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased maximum Energy Shield — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+#### Desecrated-суфікси (кістки Абісу)
+- (1—2)% increased Strength — 1T, ilvl 1, 33.333%
+- (1—2)% increased Dexterity — 1T, ilvl 1, 33.333%
+- (1—2)% increased Intelligence — 1T, ilvl 1, 33.333%
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Diamond
+#### Префікси (звичайні)
+- (6—9)% increased Accuracy Rating — 1T, ilvl 1, 1.333%
+- (8—12)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 1.333%
+- (4—6)% increased Area of Effect — 1T, ilvl 1, 1.333%
+- (12—18)% increased Armour — 1T, ilvl 1, 1.333%
+- Break (8—12)% increased Armour — 1T, ilvl 1, 1.333%
+- (8—12)% increased Attack Damage — 1T, ilvl 1, 1.333%
+- (6—9)% increased Blind Effect — 1T, ilvl 1, 1.333%
+- (4—6)% increased Block chance — 1T, ilvl 1, 1.333%
+- (12—18)% increased Damage with Hits against Rare and Unique Enemies — 1T, ilvl 1, 1.333%
+- (8—12)% increased Accuracy Rating with Bows — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Bows — 1T, ilvl 1, 1.333%
+- (12—18)% increased Damage while you have an active Charm — 1T, ilvl 1, 1.333%
+- (8—12)% increased Chaos Damage — 1T, ilvl 1, 1.333%
+- (8—12)% increased Cold Damage — 1T, ilvl 1, 1.333%
+- Damage Penetrates (6—9)% Cold Resistance — 1T, ilvl 1, 1.333%
+- (12—18)% increased Damage if you have Consumed a Corpse Recently — 1T, ilvl 1, 1.333%
+- (12—18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Crossbows — 1T, ilvl 1, 1.333%
+- (8—12)% increased Area of Effect of Curses — 1T, ilvl 1, 1.333%
+- (2—4)% increased Curse Magnitudes — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Daggers — 1T, ilvl 1, 1.333%
+- (16—24)% increased Damage against Enemies with Fully Broken Armour — 1T, ilvl 1, 1.333%
+- (8—12)% increased Elemental Damage — 1T, ilvl 1, 1.333%
+- Empowered Attacks deal (12—18)% increased Damage — 1T, ilvl 1, 1.333%
+- (12—18)% increased maximum Energy Shield — 1T, ilvl 1, 1.333%
+- (10—15)% faster start of Energy Shield Recharge — 1T, ilvl 1, 1.333%
+- (12—18)% increased Evasion Rating — 1T, ilvl 1, 1.333%
+- (8—12)% increased Fire Damage — 1T, ilvl 1, 1.333%
+- Damage Penetrates (6—9)% Fire Resistance — 1T, ilvl 1, 1.333%
+- (32—48)% increased Energy Shield from Equipped Focus — 1T, ilvl 1, 1.333%
+- Herald Skills deal (16—24)% increased Damage — 1T, ilvl 1, 1.333%
+- (8—12)% increased Ignite Magnitude — 1T, ilvl 1, 1.333%
+- (8—12)% increased Lightning Damage — 1T, ilvl 1, 1.333%
+- Damage Penetrates (6—9)% Lightning Resistance — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Maces — 1T, ilvl 1, 1.333%
+- (4—8)% increased Effect of your Mark Skills — 1T, ilvl 1, 1.333%
+- +(1—2) to Maximum Rage — 1T, ilvl 1, 1.333%
+- (8—12)% increased Melee Damage — 1T, ilvl 1, 1.333%
+- Minions have (5—8)% increased Area of Effect — 1T, ilvl 1, 1.333%
+- Minions deal (8—12)% increased Damage — 1T, ilvl 1, 1.333%
+- Minions have (8—12)% increased maximum Life — 1T, ilvl 1, 1.333%
+- Offerings have (16—24)% increased Maximum Life — 1T, ilvl 1, 1.333%
+- (8—12)% increased Global Physical Damage — 1T, ilvl 1, 1.333%
+- (8—12)% increased Magnitude of Poison you inflict — 1T, ilvl 1, 1.333%
+- (8—12)% increased Projectile Damage — 1T, ilvl 1, 1.333%
+- (4—8)% increased Projectile Speed — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Quarterstaves — 1T, ilvl 1, 1.333%
+- (4—6)% increased bonuses gained from Equipped Quiver — 1T, ilvl 1, 1.333%
+- (20—30)% increased Armour, Evasion and Energy Shield from Equipped Shield — 1T, ilvl 1, 1.333%
+- (10—15)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Spears — 1T, ilvl 1, 1.333%
+- (8—12)% increased Spell Damage — 1T, ilvl 1, 1.333%
+- (8—12)% increased Magnitude of Bleeding you inflict — 1T, ilvl 1, 1.333%
+- (9—12)% increased Damage with Swords — 1T, ilvl 1, 1.333%
+- (12—18)% increased Thorns damage — 1T, ilvl 1, 1.333%
+- (12—16)% increased Totem Damage — 1T, ilvl 1, 1.333%
+- (12—18)% increased Totem Life — 1T, ilvl 1, 1.333%
+- (9—12)% increased Trap Damage — 1T, ilvl 1, 1.333%
+- Triggered Spells deal (12—16)% increased Spell Damage — 1T, ilvl 1, 1.333%
+- (12—18)% increased Damage with Warcries — 1T, ilvl 1, 1.333%
+- (6—9)% increased Withered Magnitude — 1T, ilvl 1, 1.333%
+- (12—18)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds — 1T, ilvl 1, 1.333%
+- (12—18)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds — 1T, ilvl 1, 1.333%
+- (16—24)% increased Parry Damage — 1T, ilvl 1, 1.333%
+- Companions deal (12—18)% increased Damage — 1T, ilvl 1, 1.333%
+- Companions have (12—18)% increased maximum Life — 1T, ilvl 1, 1.333%
+- (12—18)% increased Hazard Damage — 1T, ilvl 1, 1.333%
+- Banner Skills have (9—12)% increased Area of Effect — 1T, ilvl 1, 1.333%
+- (16—24)% increased Presence Area of Effect — 1T, ilvl 1, 1.333%
+- (10—15)% increased Damage with Ambushing Skills — 1T, ilvl 1, 1.333%
+- (8—12)% increased Impale Magnitude — 1T, ilvl 1, 1.333%
+- (6—10)% Surpassing chance to extract an additional Impale — 1T, ilvl 1, 1.333%
+- Fragment Skills deal (10—15)% increased Damage — 1T, ilvl 1, 1.333%
+- (5—15)% increased Damage while Shapeshifted — 1T, ilvl 1, 1.333%
+- (5—15)% increased Damage with Plant Skills — 1T, ilvl 1, 1.333%
+#### Суфікси (звичайні)
+- (8—12)% increased chance to inflict Ailments — 1T, ilvl 1, 1.205%
+- (12—18)% increased Elemental Ailment Threshold — 1T, ilvl 1, 1.205%
+- (12—18)% increased Armour Break Duration — 1T, ilvl 1, 1.205%
+- (2—4)% increased Attack Speed — 1T, ilvl 1, 1.205%
+- (6—9)% increased Bleeding Duration — 1T, ilvl 1, 1.205%
+- (2—4)% increased Cast Speed — 1T, ilvl 1, 1.205%
+- Projectiles have (3—5)% chance to Chain an additional time from terrain — 1T, ilvl 1, 1.205%
+- (8—12)% increased Charm Effect Duration — 1T, ilvl 1, 1.205%
+- (8—12)% increased Charm Charges gained — 1T, ilvl 1, 1.205%
+- (16—24)% increased Chill Duration on Enemies — 1T, ilvl 1, 1.205%
+- (3—5)% increased Cooldown Recovery Rate — 1T, ilvl 1, 1.205%
+- (12—18)% increased Critical Damage Bonus — 1T, ilvl 1, 1.205%
+- (10—15)% increased Crossbow Reload speed — 1T, ilvl 1, 1.205%
+- 8% faster Curse Activation — 1T, ilvl 1, 1.205%
+- (16—24)% increased Curse Duration — 1T, ilvl 1, 1.205%
+- 6% of Damage is taken from Mana before Life — 1T, ilvl 1, 1.205%
+- (6—9)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 1.205%
+- Debuffs on you expire (6—9)% faster — 1T, ilvl 1, 1.205%
+- (6—9)% increased Duration of Ignite, Shock and Chill on Enemies — 1T, ilvl 1, 1.205%
+- Meta Skills gain (4—8)% increased Energy — 1T, ilvl 1, 1.205%
+- Damaging Ailments deal damage (4—6)% faster — 1T, ilvl 1, 1.205%
+- (6—9)% increased Flask Charges gained — 1T, ilvl 1, 1.205%
+- (6—9)% increased Flask Effect Duration — 1T, ilvl 1, 1.205%
+- Projectiles have (10—15)% chance for an additional Projectile when Forking — 1T, ilvl 1, 1.205%
+- (12—18)% increased Freeze Buildup — 1T, ilvl 1, 1.205%
+- (20—30)% increased Freeze Threshold — 1T, ilvl 1, 1.205%
+- (12—18)% increased Flammability Magnitude — 1T, ilvl 1, 1.205%
+- (6—9)% increased Skill Effect Duration — 1T, ilvl 1, 1.205%
+- (8—12)% increased Knockback Distance — 1T, ilvl 1, 1.205%
+- (4—6)% of Skill Mana Costs Converted to Life Costs — 1T, ilvl 1, 1.205%
+- (8—12)% increased Life Recovery from Flasks — 1T, ilvl 1, 1.205%
+- (12—18)% increased Life Flask Charges gained — 1T, ilvl 1, 1.205%
+- (8—12)% increased amount of Life Leeched — 1T, ilvl 1, 1.205%
+- Recover (1—2)% of maximum Life on Kill — 1T, ilvl 1, 1.205%
+- (2—3)% of Damage taken Recouped as Life — 1T, ilvl 1, 1.205%
+- (6—9)% increased Life Regeneration rate — 1T, ilvl 1, 1.205%
+- (16—24)% increased Stun Buildup with Maces — 1T, ilvl 1, 1.205%
+- (8—12)% increased Mana Recovery from Flasks — 1T, ilvl 1, 1.205%
+- (12—18)% increased Mana Flask Charges gained — 1T, ilvl 1, 1.205%
+- (8—12)% increased amount of Mana Leeched — 1T, ilvl 1, 1.205%
+- Recover (1—2)% of maximum Mana on Kill — 1T, ilvl 1, 1.205%
+- (8—12)% increased Mana Regeneration Rate — 1T, ilvl 1, 1.205%
+- Mark Skills have (8—12)% increased Use Speed — 1T, ilvl 1, 1.205%
+- Mark Skills have (20—30)% increased Skill Effect Duration — 1T, ilvl 1, 1.205%
+- +1% to Maximum Cold Resistance — 1T, ilvl 1, 1.205%
+- +1% to Maximum Fire Resistance — 1T, ilvl 1, 1.205%
+- +1% to Maximum Lightning Resistance — 1T, ilvl 1, 1.205%
+- Minions have (2—4)% increased Attack and Cast Speed — 1T, ilvl 1, 1.205%
+- Minions have +(8—12)% to Chaos Resistance — 1T, ilvl 1, 1.205%
+- Minions have (16—24)% increased Critical Damage Bonus — 1T, ilvl 1, 1.205%
+- Minions have (9—12)% additional Physical Damage Reduction — 1T, ilvl 1, 1.205%
+- Minions have +(6—9)% to all Elemental Resistances — 1T, ilvl 1, 1.205%
+- (1—2)% increased Movement Speed — 1T, ilvl 1, 1.205%
+- Offering Skills have (16—24)% increased Duration — 1T, ilvl 1, 1.205%
+- +(12—18)% Surpassing chance to Pierce a target — 1T, ilvl 1, 1.205%
+- (12—18)% increased Pin Buildup — 1T, ilvl 1, 1.205%
+- (6—9)% increased Poison Duration — 1T, ilvl 1, 1.205%
+- (12—18)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 1.205%
+- Gain 1 Rage on Melee Hit — 1T, ilvl 1, 1.205%
+- Gain (1—3) Rage when Hit by an Enemy — 1T, ilvl 1, 1.205%
+- (12—18)% increased chance to Shock — 1T, ilvl 1, 1.205%
+- (16—24)% increased Shock Duration — 1T, ilvl 1, 1.205%
+- 6% reduced Slowing Potency of Debuffs on You — 1T, ilvl 1, 1.205%
+- (12—18)% increased Stun Buildup — 1T, ilvl 1, 1.205%
+- (9—12)% increased Stun Threshold — 1T, ilvl 1, 1.205%
+- Add (8—12)% of maximum Energy Shield to your Stun Threshold — 1T, ilvl 1, 1.205%
+- Add (8—12)% of maximum Energy Shield to your Ailment Threshold — 1T, ilvl 1, 1.205%
+- (16—24)% increased Stun Threshold if you haven't been Stunned Recently — 1T, ilvl 1, 1.205%
+- (12—18)% increased Totem Placement speed — 1T, ilvl 1, 1.205%
+- (8—12)% increased Warcry Cooldown Recovery Rate — 1T, ilvl 1, 1.205%
+- (12—18)% increased Warcry Speed — 1T, ilvl 1, 1.205%
+- (10—15)% increased Parried Debuff Duration — 1T, ilvl 1, 1.205%
+- (16—24)% increased Stun Threshold while Parrying — 1T, ilvl 1, 1.205%
+- (14—21)% increased Glory generation for Banner Skills — 1T, ilvl 1, 1.205%
+- Banner Skills have (16—24)% increased Duration — 1T, ilvl 1, 1.205%
+- (6—10)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 1.205%
+- You can apply +(1—2) Maximum Impales on targets — 1T, ilvl 1, 1.205%
+- Shades have (10—15)% increased maximum Life — 1T, ilvl 1, 1.205%
+- (10—15)% increased Shade duration — 1T, ilvl 1, 1.205%
+- Hazards have (4—6)% Surpassing Chance to Rearm — 1T, ilvl 1, 1.205%
+- Sand Disks have (4—6)% increased Area of Effect — 1T, ilvl 1, 1.205%
+- (4—6)% increased Sand Disk Travel Distance — 1T, ilvl 1, 1.205%
+- (6—10)% Surpassing Chance to create an additional Fissure — 1T, ilvl 1, 1.205%
+#### Liquid Emotions — префікси
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Suffixes
+- **Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Concentrated Liquid Isolation:** +1% to Maximum Chaos Resistance
+- **Potent Liquid Ferocity:** (40—60)% increased Effect of Prefixes
+- **Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- (4—8)% increased Warcry Buff Effect / (5—10)% increased Damage with Warcries — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Totem Damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Fire Damage / Damage Penetrates (4—7)% Fire Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Lightning Damage / Damage Penetrates (4—7)% Lightning Resistance — 1T, ilvl 1, 3.704%
+- (4—8)% increased Cold Damage / Damage Penetrates (4—7)% Cold Resistance — 1T, ilvl 1, 3.704%
+- Companions deal (5—10)% increased Damage / Companions have (5—10)% increased maximum Life — 1T, ilvl 1, 3.704%
+- (4—8)% increased Global Physical Damage / Break (4—8)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Elemental Damage / (4—8)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.704%
+- (4—8)% increased Chaos Damage / (3—6)% increased Withered Magnitude — 1T, ilvl 1, 3.704%
+- Minions have (4—8)% increased maximum Life / minion area of effect +% [3,6] — 1T, ilvl 1, 3.704%
+- (8—15)% increased Presence Area of Effect / Aura Skills have (2—4)% increased Magnitudes — 1T, ilvl 1, 3.704%
+- (4—8)% increased Exposure Effect — 1T, ilvl 1, 3.704%
+- (10—20)% increased Magnitude of Abyssal Wasting you inflict — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Armour — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased Evasion Rating — 1T, ilvl 1, 3.704%
+- (4—8)% increased Spell Damage / (5—10)% increased maximum Energy Shield — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Attack Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Evasion Rating / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / Minions deal (4—8)% increased Damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased Armour / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+- (5—10)% increased maximum Energy Shield / (4—8)% increased Thorns damage — 1T, ilvl 1, 3.704%
+#### Desecrated-суфікси (кістки Абісу)
+- (1—2)% increased Strength — 1T, ilvl 1, 33.333%
+- (1—2)% increased Dexterity — 1T, ilvl 1, 33.333%
+- (1—2)% increased Intelligence — 1T, ilvl 1, 33.333%
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Time-Lost Ruby
+#### Префікси (звичайні)
+- Upgrades Radius to Medium / local jewel effect base radius [150] — 1T, ilvl 1, 3.226%
+- Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300] — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (2—3)% increased Armour — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant Break (1—2)% increased Armour — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Attack Damage — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (1—3)% increased Block chance — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (6—9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (3—4)% increased Damage against Enemies with Fully Broken Armour — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant Empowered Attacks deal (2—3)% increased Damage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Fire Damage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Fire Resistance — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (4—6)% increased Ignite Magnitude — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Maces — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant +1 to Maximum Rage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Melee Damage — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant Minions have (3—5)% increased Area of Effect — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant Minions have (1—2)% increased maximum Life — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (9—14)% increased Armour, Evasion and Energy Shield from Equipped Shield — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Bleeding you inflict — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Swords — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (2—3)% increased Thorns damage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Damage — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Life — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Warcries — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant Banner Skills have (2—3)% increased Area of Effect — 1T, ilvl 1, 3.226%
+- Notable Passive Skills in Radius also grant (8—12)% increased Presence Area of Effect — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage while Shapeshifted — 1T, ilvl 1, 3.226%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Plant Skills — 1T, ilvl 1, 3.226%
+#### Суфікси (звичайні)
+- (16—24)% increased Effect of Small Passive Skills in Radius — 1T, ilvl 1, 4.000%
+- (16—24)% increased Effect of Notable Passive Skills in Radius — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (6—9)% increased Armour Break Duration — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (4—6)% increased Bleeding Duration — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant (2—3)% increased Flammability Magnitude — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (4—6)% increased Knockback Distance — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant (2—3)% increased amount of Life Leeched — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (8—12)% increased Stun Buildup with Maces — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant Minions have (1—2)% additional Physical Damage Reduction — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant Gain (1—2) Rage when Hit by an Enemy — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (6—9)% increased Stun Buildup — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant (1—2)% increased Stun Threshold — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Placement speed — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (4—6)% increased Warcry Cooldown Recovery Rate — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant (2—3)% increased Warcry Speed — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (8—12)% increased Glory generation for Banner Skills — 1T, ilvl 1, 4.000%
+- Small Passive Skills in Radius also grant Banner Skills have (3—4)% increased Duration — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant Sand Disks have (3—4)% increased Area of Effect — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (3—4)% increased Sand Disk Travel Distance — 1T, ilvl 1, 4.000%
+- Notable Passive Skills in Radius also grant (3—4)% Surpassing Chance to create an additional Fissure — 1T, ilvl 1, 4.000%
+#### Liquid Emotions — префікси
+- **Ancient Diluted Liquid Ire:** Small Passive Skills in Radius also grant (2—3)% increased Armour
+- **Ancient Diluted Liquid Guilt:** Small Passive Skills in Radius also grant (1—2)% increased Fire Damage
+- **Ancient Diluted Liquid Greed:** Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage
+- **Ancient Liquid Paranoia:** Small Passive Skills in Radius also grant (1—2)% increased Attack Damage
+- **Ancient Concentrated Liquid Suffering:** Notable Passive Skills in Radius also grant +1 to Maximum Rage
+- **Ancient Concentrated Liquid Isolation:** Increases and Reductions to / Cold and Lightning Damage in Radius are transformed to apply to Fire Damage
+- **Ancient Potent Liquid Melancholy:** Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]
+- **Ancient Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Ancient Liquid Envy:** Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs
+- **Ancient Liquid Disgust:** Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate
+- **Ancient Liquid Despair:** Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit
+- **Ancient Concentrated Liquid Fear:** Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus
+- **Ancient Potent Liquid Ferocity:** Notable Passive Skills in Radius also grant +(5—7)% to Fire Resistance
+- **Ancient Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Global Armour, Evasion and Energy Shield — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Mana — 1T, ilvl 1
+#### Desecrated-суфікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Mana Cost Efficiency — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Hits have (5—3)% reduced Critical Hit Chance against you — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Regenerate (0.1—0.15)% of maximum Life per second — 1T, ilvl 1
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Time-Lost Emerald
+#### Префікси (звичайні)
+- Upgrades Radius to Medium / local jewel effect base radius [150] — 1T, ilvl 1, 2.857%
+- Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300] — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Accuracy Rating — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Attack Damage — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (3—5)% increased Blind Effect — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Hits against Rare and Unique Enemies — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Accuracy Rating with Bows — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Bows — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage while you have an active Charm — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (6—9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Crossbows — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Herald Skills deal (2—4)% increased Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Lightning Resistance — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (2—3)% increased Effect of your Mark Skills — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Poison you inflict — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Projectile Damage — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (2—3)% increased Projectile Speed — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Quarterstaves — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (2—3)% increased bonuses gained from Equipped Quiver — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (5—7)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Spears — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Parry Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Companions deal (2—3)% increased Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Companions have (2—3)% increased maximum Life — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Hazard Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Ambushing Skills — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Impale Magnitude — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Fragment Skills deal (2—3)% increased Damage — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Plant Skills — 1T, ilvl 1, 2.857%
+#### Суфікси (звичайні)
+- (16—24)% increased Effect of Small Passive Skills in Radius — 1T, ilvl 1, 2.326%
+- (16—24)% increased Effect of Notable Passive Skills in Radius — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (4—6)% increased chance to inflict Ailments — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased Elemental Ailment Threshold — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Projectiles have (1—2)% chance to Chain an additional time from terrain — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (1—2)% increased Charm Effect Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (4—6)% increased Charm Charges gained — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (5—7)% increased Crossbow Reload speed — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (4—5)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Debuffs on you expire (3—5)% faster — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (3—5)% increased Duration of Ignite, Shock and Chill on Enemies — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2—3)% faster — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (3—5)% increased Flask Charges gained — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (1—2)% increased Flask Effect Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Projectiles have (5—7)% chance for an additional Projectile when Forking — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased Life Recovery from Flasks — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Life Flask Charges gained — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (1—2)% increased Mana Recovery from Flasks — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Mana Flask Charges gained — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (1—2)% increased amount of Mana Leeched — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant Mark Skills have (2—3)% increased Use Speed — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant Mark Skills have (3—4)% increased Skill Effect Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant 1% increased Movement Speed — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant +(6—9)% Surpassing chance to Pierce a target — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Pin Buildup — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (4—6)% increased Poison Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased chance to Shock — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased Shock Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (5—2)% reduced Slowing Potency of Debuffs on You — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased Stun Threshold if you haven't been Stunned Recently — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (6—9)% increased Parried Debuff Duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (8—12)% increased Stun Threshold while Parrying — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (3—4)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (3—4)% Surpassing chance to extract an additional Impale — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant Shades have (2—3)% increased maximum Life — 1T, ilvl 1, 2.326%
+- Small Passive Skills in Radius also grant (2—3)% increased Shade duration — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Hazards have (3—5)% Surpassing Chance to Rearm — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant Sand Disks have (3—4)% increased Area of Effect — 1T, ilvl 1, 2.326%
+- Notable Passive Skills in Radius also grant (3—4)% increased Sand Disk Travel Distance — 1T, ilvl 1, 2.326%
+#### Liquid Emotions — префікси
+- **Ancient Diluted Liquid Ire:** Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating
+- **Ancient Diluted Liquid Guilt:** Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage
+- **Ancient Diluted Liquid Greed:** Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage
+- **Ancient Liquid Despair:** Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Ailments you inflict
+- **Ancient Concentrated Liquid Isolation:** Increases and Reductions to / Cold and Fire Damage in Radius are transformed to apply to Lightning Damage
+- **Ancient Potent Liquid Melancholy:** Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]
+- **Ancient Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Ancient Liquid Paranoia:** Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed
+- **Ancient Liquid Envy:** Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate
+- **Ancient Liquid Disgust:** Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill
+- **Ancient Concentrated Liquid Fear:** Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus
+- **Ancient Concentrated Liquid Suffering:** Notable Passive Skills in Radius also grant 1% increased Movement Speed
+- **Ancient Potent Liquid Ferocity:** Notable Passive Skills in Radius also grant +(5—7)% to Lightning Resistance
+- **Ancient Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Global Armour, Evasion and Energy Shield — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Mana — 1T, ilvl 1
+#### Desecrated-суфікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Mana Cost Efficiency — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Hits have (5—3)% reduced Critical Hit Chance against you — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Regenerate (0.1—0.15)% of maximum Life per second — 1T, ilvl 1
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Time-Lost Sapphire
+#### Префікси (звичайні)
+- Upgrades Radius to Medium / local jewel effect base radius [150] — 1T, ilvl 1, 3.571%
+- Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300] — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Cold Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Cold Resistance — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage if you have Consumed a Corpse Recently — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (6—9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (4—6)% increased Area of Effect of Curses — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant 1% increased Curse Magnitudes — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Daggers — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (5—7)% faster start of Energy Shield Recharge — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (16—24)% increased Energy Shield from Equipped Focus — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (4—6)% increased Ignite Magnitude — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant Minions deal (1—2)% increased Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant Offerings have (2—3)% increased Maximum Life — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (5—7)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Spell Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Trap Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant Triggered Spells deal (2—3)% increased Spell Damage — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (3—5)% increased Withered Magnitude — 1T, ilvl 1, 3.571%
+- Notable Passive Skills in Radius also grant (8—12)% increased Presence Area of Effect — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant Fragment Skills deal (2—3)% increased Damage — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage while Shapeshifted — 1T, ilvl 1, 3.571%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Plant Skills — 1T, ilvl 1, 3.571%
+#### Суфікси (звичайні)
+- (16—24)% increased Effect of Small Passive Skills in Radius — 1T, ilvl 1, 2.857%
+- (16—24)% increased Effect of Notable Passive Skills in Radius — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (4—6)% increased chance to inflict Ailments — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (8—12)% increased Chill Duration on Enemies — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—4)% increased Curse Duration — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (4—5)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Debuffs on you expire (3—5)% faster — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Meta Skills gain (2—4)% increased Energy — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2—3)% faster — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (6—9)% increased Freeze Buildup — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—4)% increased Freeze Threshold — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Flammability Magnitude — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (1—2)% increased Mana Regeneration Rate — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Minions have (1—2)% increased Attack and Cast Speed — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Minions have +(1—2)% to Chaos Resistance — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Minions have (6—9)% increased Critical Hit Chance — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Minions have (8—12)% increased Critical Damage Bonus — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Minions have +(1—2)% to all Elemental Resistances — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Offering Skills have (8—12)% increased Duration — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (6—9)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased chance to Shock — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Shock Duration — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Add (1—2)% of maximum Energy Shield to your Stun Threshold — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Add (1—2)% of maximum Energy Shield to your Ailment Threshold — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant (3—4)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant Shades have (2—3)% increased maximum Life — 1T, ilvl 1, 2.857%
+- Small Passive Skills in Radius also grant (2—3)% increased Shade duration — 1T, ilvl 1, 2.857%
+- Notable Passive Skills in Radius also grant Hazards have (3—5)% Surpassing Chance to Rearm — 1T, ilvl 1, 2.857%
+#### Liquid Emotions — префікси
+- **Ancient Diluted Liquid Ire:** Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield
+- **Ancient Diluted Liquid Guilt:** Small Passive Skills in Radius also grant (1—2)% increased Cold Damage
+- **Ancient Diluted Liquid Greed:** Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage
+- **Ancient Liquid Envy:** Small Passive Skills in Radius also grant (1—2)% increased Spell Damage
+- **Ancient Concentrated Liquid Suffering:** Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect
+- **Ancient Concentrated Liquid Isolation:** Increases and Reductions to / Fire and Lightning Damage in Radius are transformed to apply to Cold Damage
+- **Ancient Potent Liquid Melancholy:** Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]
+- **Ancient Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Ancient Liquid Paranoia:** Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed
+- **Ancient Liquid Disgust:** Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill
+- **Ancient Liquid Despair:** Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration
+- **Ancient Concentrated Liquid Fear:** Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus
+- **Ancient Potent Liquid Ferocity:** Notable Passive Skills in Radius also grant +(5—7)% to Cold Resistance
+- **Ancient Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Global Armour, Evasion and Energy Shield — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Mana — 1T, ilvl 1
+#### Desecrated-суфікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Mana Cost Efficiency — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Hits have (5—3)% reduced Critical Hit Chance against you — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Regenerate (0.1—0.15)% of maximum Life per second — 1T, ilvl 1
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
+
+## Time-Lost Diamond
+#### Префікси (звичайні)
+- Upgrades Radius to Medium / local jewel effect base radius [150] — 1T, ilvl 1, 1.316%
+- Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300] — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Accuracy Rating — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Ailments you inflict — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Armour — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Break (1—2)% increased Armour — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Attack Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (3—5)% increased Blind Effect — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (1—3)% increased Block chance — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Hits against Rare and Unique Enemies — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Accuracy Rating with Bows — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Bows — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage while you have an active Charm — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Cold Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Cold Resistance — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage if you have Consumed a Corpse Recently — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (6—9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Crossbows — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (4—6)% increased Area of Effect of Curses — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant 1% increased Curse Magnitudes — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Daggers — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (3—4)% increased Damage against Enemies with Fully Broken Armour — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Empowered Attacks deal (2—3)% increased Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (5—7)% faster start of Energy Shield Recharge — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Fire Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Fire Resistance — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (16—24)% increased Energy Shield from Equipped Focus — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Herald Skills deal (2—4)% increased Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (4—6)% increased Ignite Magnitude — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Damage Penetrates (1—2)% Lightning Resistance — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Maces — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (2—3)% increased Effect of your Mark Skills — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant +1 to Maximum Rage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Melee Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant Minions have (3—5)% increased Area of Effect — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Minions deal (1—2)% increased Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Minions have (1—2)% increased maximum Life — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Offerings have (2—3)% increased Maximum Life — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Poison you inflict — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Projectile Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (2—3)% increased Projectile Speed — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Quarterstaves — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (2—3)% increased bonuses gained from Equipped Quiver — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (9—14)% increased Armour, Evasion and Energy Shield from Equipped Shield — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (5—7)% increased Magnitude of Shock you inflict — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Spears — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Spell Damage — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Bleeding you inflict — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Swords — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Thorns damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Life — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Trap Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Triggered Spells deal (2—3)% increased Spell Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Warcries — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (3—5)% increased Withered Magnitude — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Parry Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Companions deal (2—3)% increased Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Companions have (2—3)% increased maximum Life — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Hazard Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Banner Skills have (2—3)% increased Area of Effect — 1T, ilvl 1, 1.316%
+- Notable Passive Skills in Radius also grant (8—12)% increased Presence Area of Effect — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Damage with Ambushing Skills — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (2—3)% increased Impale Magnitude — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant Fragment Skills deal (2—3)% increased Damage — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage while Shapeshifted — 1T, ilvl 1, 1.316%
+- Small Passive Skills in Radius also grant (1—2)% increased Damage with Plant Skills — 1T, ilvl 1, 1.316%
+#### Суфікси (звичайні)
+- (16—24)% increased Effect of Small Passive Skills in Radius — 1T, ilvl 1, 1.220%
+- (16—24)% increased Effect of Notable Passive Skills in Radius — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased chance to inflict Ailments — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Elemental Ailment Threshold — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Armour Break Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased Bleeding Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Projectiles have (1—2)% chance to Chain an additional time from terrain — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased Charm Effect Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased Charm Charges gained — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (8—12)% increased Chill Duration on Enemies — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (5—7)% increased Crossbow Reload speed — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—4)% increased Curse Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—5)% increased Duration of Damaging Ailments on Enemies — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Debuffs on you expire (3—5)% faster — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—5)% increased Duration of Ignite, Shock and Chill on Enemies — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Meta Skills gain (2—4)% increased Energy — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2—3)% faster — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—5)% increased Flask Charges gained — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased Flask Effect Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Projectiles have (5—7)% chance for an additional Projectile when Forking — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Freeze Buildup — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—4)% increased Freeze Threshold — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Flammability Magnitude — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased Knockback Distance — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Life Recovery from Flasks — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Life Flask Charges gained — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased amount of Life Leeched — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (8—12)% increased Stun Buildup with Maces — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased Mana Recovery from Flasks — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Mana Flask Charges gained — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased amount of Mana Leeched — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased Mana Regeneration Rate — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Mark Skills have (2—3)% increased Use Speed — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Mark Skills have (3—4)% increased Skill Effect Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Minions have (1—2)% increased Attack and Cast Speed — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Minions have +(1—2)% to Chaos Resistance — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Minions have (6—9)% increased Critical Hit Chance — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Minions have (8—12)% increased Critical Damage Bonus — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Minions have (1—2)% additional Physical Damage Reduction — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Minions have +(1—2)% to all Elemental Resistances — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant 1% increased Movement Speed — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Offering Skills have (8—12)% increased Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant +(6—9)% Surpassing chance to Pierce a target — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Pin Buildup — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased Poison Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Freeze Buildup with Quarterstaves — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Gain (1—2) Rage when Hit by an Enemy — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased chance to Shock — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Shock Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (5—2)% reduced Slowing Potency of Debuffs on You — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Stun Buildup — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (1—2)% increased Stun Threshold — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Add (1—2)% of maximum Energy Shield to your Stun Threshold — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Add (1—2)% of maximum Energy Shield to your Ailment Threshold — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Stun Threshold if you haven't been Stunned Recently — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Totem Placement speed — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (4—6)% increased Warcry Cooldown Recovery Rate — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Warcry Speed — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (6—9)% increased Parried Debuff Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (8—12)% increased Stun Threshold while Parrying — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (8—12)% increased Glory generation for Banner Skills — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Banner Skills have (3—4)% increased Duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—4)% increased Cooldown Recovery Rate for throwing Traps — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—4)% Surpassing chance to extract an additional Impale — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant Shades have (2—3)% increased maximum Life — 1T, ilvl 1, 1.220%
+- Small Passive Skills in Radius also grant (2—3)% increased Shade duration — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Hazards have (3—5)% Surpassing Chance to Rearm — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant Sand Disks have (3—4)% increased Area of Effect — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—4)% increased Sand Disk Travel Distance — 1T, ilvl 1, 1.220%
+- Notable Passive Skills in Radius also grant (3—4)% Surpassing Chance to create an additional Fissure — 1T, ilvl 1, 1.220%
+#### Liquid Emotions — префікси
+- **Ancient Potent Liquid Melancholy:** Upgrades Radius to Large / 25% reduced Effect of Small Passive Skills in Radius / local jewel effect base radius [300]
+- **Ancient Potent Liquid Contempt:** +1 Suffix Modifier allowed
+#### Liquid Emotions — суфікси
+- **Ancient Potent Liquid Ferocity:** Notable Passive Skills in Radius also grant +(4—5)% to Chaos Resistance
+- **Ancient Potent Liquid Contempt:** +1 Prefix Modifier allowed
+#### Desecrated-префікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant 1% of Damage is taken from Mana before Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% of Damage taken Recouped as Mana — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Global Armour, Evasion and Energy Shield — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Life — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant 1% increased maximum Mana — 1T, ilvl 1
+#### Desecrated-суфікси (кістки Абісу)
+- Notable Passive Skills in Radius also grant Charms gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Life Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant (2—3)% increased Mana Cost Efficiency — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Mana Flasks gain 0.1 charges per Second — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Hits have (5—3)% reduced Critical Hit Chance against you — 1T, ilvl 1
+- Notable Passive Skills in Radius also grant Regenerate (0.1—0.15)% of maximum Life per second — 1T, ilvl 1
+#### Corrupted (імплісіти Vaal Orb)
+- +(4—6) to Strength
+- +(4—6) to Dexterity
+- +(4—6) to Intelligence
+- +(5—10)% to Fire Resistance
+- +(5—10)% to Cold Resistance
+- +(5—10)% to Lightning Resistance
+- +(3—7)% to Chaos Resistance
+- Immune to Maim
+- You cannot be Hindered
+- Corrupted Blood cannot be inflicted on you
+- Cannot be Blinded
+#### Orb of Sacrifice (посилений корапт)
+- +(10—13)% to Chaos Resistance
+- +(15—20)% to Cold Resistance
+- +(14—16) to Dexterity
+- +(15—20)% to Fire Resistance
+- +(14—16) to Intelligence
+- +(15—20)% to Lightning Resistance
+- +(14—16) to Strength
