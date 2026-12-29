@@ -608,7 +608,7 @@ def write_army_cache(
         "updated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         "active_power": active_power,
     }
-    for key in ("faction", "supplies", "supplies_updated_at"):
+    for key in ("faction", "supplies", "supplies_updated_at", "built"):
         if key in prev:
             payload[key] = prev[key]
     payload["active"] = [fmt_slot(x, True) for x in army]

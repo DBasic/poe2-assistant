@@ -1,5 +1,6 @@
-"""Fetch PoE 2 Conquerors of Wraeclast troops, stronghold buildings, and troop icons
-from https://poe2conquerors.com into .agents/skills/conquerors/data/ and icons/.
+"""Fetch PoE 2 Conquerors of Wraeclast data into .agents/skills/conquerors/data/ and icons/:
+troops and icons from https://poe2conquerors.com, stronghold buildings and what each one requires
+from https://vaal.tools. buildings.json holds facts only; chains and totals are computed by stronghold.py.
 
 Usage:
   py .agents/skills/conquerors/scripts/fetch_conquerors.py           # fetch data + missing icons
@@ -17,7 +18,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+from stronghold import FACTIONS, validate
+
 BASE_URL = "https://poe2conquerors.com"
+BUILDINGS_URL = "https://vaal.tools/mechanics/conquerors-of-wraeclast/"
 UA = {"User-Agent": "Mozilla/5.0"}
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -25,8 +29,6 @@ DATA_DIR = SKILL_DIR / "data"
 ICON_DIR = SKILL_DIR / "icons"
 TROOPS_JSON = DATA_DIR / "troops.json"
 BUILDINGS_JSON = DATA_DIR / "buildings.json"
-# Prerequisites the site gets wrong, checked in game: building -> the one required right before it
-PREREQ_FIXES = {"Adventurer's Guild": "Tavern II"}
 
 
 def fetch_bytes(url: str, timeout: int = 20) -> bytes:
@@ -97,64 +99,42 @@ def parse_troops(page_html: str) -> list[dict]:
     return troops
 
 
-def parse_stronghold(faction: str, page_html: str) -> dict:
-    tables = re.findall(r"<table\b[^>]*>(.*?)</table>", page_html, re.S)
-    troop_unlocks: list[dict] = []
-    buildings: list[dict] = []
+def parse_strongholds(page_html: str, troops: list[dict]) -> dict[str, dict]:
+    by_id = {t["id"]: t for t in troops}
+    factions = {f: {"faction": f.capitalize(), "buildings": [], "troop_unlocks": []} for f in FACTIONS}
 
-    for tbl in tables:
-        headers = [clean_text(h).lower() for h in re.findall(r"<th\b[^>]*>(.*?)</th>", tbl, re.S)]
-        tbody = re.search(r"<tbody>(.*?)</tbody>", tbl, re.S)
-        if not tbody:
+    for card in re.findall(r'<article class="conquerors-overview-card.*?</article>', page_html, re.S):
+        m = re.search(r'<h3 id="(buildings|units)-(.+?)-card">(.*?)</h3>', card, re.S)
+        fac = re.search(r'class="conquerors-card-faction">(.*?)<', card)
+        if not m or not fac or fac.group(1).lower() not in factions:
             continue
-        rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", tbody.group(1), re.S)
-
-        if headers and headers[0] == "troop" and "buildings" in headers:
-            for row in rows:
-                tds = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
-                if len(tds) < 5:
-                    continue
-                m_href = re.search(r'href="/troops/([^/"]+)/"', tds[0])
-                tid = m_href.group(1) if m_href else ""
-                chain = [c.strip() for c in clean_text(tds[3]).split("→") if c.strip()]
-                troop_unlocks.append({
-                    "troop_id": tid,
-                    "troop": clean_text(tds[0]),
-                    "power": parse_num(tds[1]),
-                    "total_supplies": parse_num(tds[2]),
-                    "buildings": chain,
-                    "gold_per_unit": parse_num(tds[4]),
-                })
-        elif headers and any("building" in h for h in headers):
-            for row in rows:
-                tds = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
-                if len(tds) < 2:
-                    continue
-                entry = {}
-                for h, cell in zip(headers, tds):
-                    key = re.sub(r"[^a-z0-9]+", "_", h).strip("_")
-                    val = clean_text(cell)
-                    num = parse_num(cell)
-                    entry[key] = num if (num is not None and re.fullmatch(r"[\d,.\-]+", val)) else val
-                buildings.append(entry)
-
-    by_name = {b["building"]: b for b in buildings}
-    for name, needs in PREREQ_FIXES.items():
-        if name not in by_name:
-            continue
-        total = by_name[needs]["total_incl_earlier_levels"] + by_name[name]["cost"]
-        by_name[name]["total_incl_earlier_levels"] = total
-        for u in troop_unlocks:
-            if u["buildings"][-1] == name:
-                if needs not in u["buildings"]:
-                    u["buildings"].insert(-1, needs)
-                u["total_supplies"] = total
-
-    return {
-        "faction": faction.capitalize(),
-        "troop_unlocks": troop_unlocks,
-        "buildings": buildings,
-    }
+        kind, slug, name = m.group(1), m.group(2), clean_text(m.group(3))
+        out = factions[fac.group(1).lower()]
+        links = {
+            title: [clean_text(x) for x in re.findall(r"<li>(.*?)</li>", items, re.S)]
+            for title, items in re.findall(r'conquerors-card-relation"><h4>(.*?)</h4><ul[^>]*>(.*?)</ul>', card, re.S)
+        }
+        if kind == "buildings":
+            cost = re.search(r'data-stat="supplyCost">(.*?)</dd>', card, re.S)
+            desc = re.search(r'class="conquerors-card-description">(.*?)</p>', card, re.S)
+            out["buildings"].append({
+                "building": name,
+                "cost": parse_num(clean_text(cost.group(1)).removesuffix(" Supplies")),
+                "requires": links.get("Requires", []),
+                "what_it_does": clean_text(desc.group(1)),
+            })
+        elif "Recruited in" in links:
+            jade = re.search(r'data-stat="bastionCost">.*?([\d,]+) Jade', card, re.S)
+            out["troop_unlocks"].append({
+                "troop_id": slug,
+                "troop": name,
+                "power": by_id[slug]["power"],
+                "recruited_in": links["Recruited in"][0],
+                "trained_from": links.get("Requires", [None])[0],
+                "price": parse_num(jade.group(1)) if jade else by_id[slug]["stronghold_gold"],
+                "currency": "Jade" if jade else "Gold",
+            })
+    return factions
 
 
 def download_icons(troops: list[dict], force: bool = False) -> tuple[int, int]:
@@ -205,15 +185,13 @@ def main() -> int:
     troops = parse_troops(troops_html)
     print(f"Parsed {len(troops)} troops.")
 
-    strongholds = {}
-    for fac in ("ezomyte", "maraketh", "karui"):
-        print(f"Fetching /stronghold/{fac}/ ...")
-        sh_html = fetch_text(f"{BASE_URL}/stronghold/{fac}/")
-        strongholds[fac] = parse_stronghold(fac, sh_html)
-        print(
-            f"  {fac}: {len(strongholds[fac]['troop_unlocks'])} troop unlocks, "
-            f"{len(strongholds[fac]['buildings'])} buildings"
-        )
+    print("Fetching stronghold buildings ...")
+    strongholds = parse_strongholds(fetch_text(BUILDINGS_URL), troops)
+    if errs := validate(strongholds):
+        print("ERROR: stronghold data is inconsistent, nothing written:", *errs, sep="\n  ", file=sys.stderr)
+        return 1
+    for fac, sh in strongholds.items():
+        print(f"  {fac}: {len(sh['troop_unlocks'])} troop unlocks, {len(sh['buildings'])} buildings")
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     TROOPS_JSON.write_text(
@@ -221,7 +199,7 @@ def main() -> int:
         encoding="utf-8",
     )
     BUILDINGS_JSON.write_text(
-        json.dumps({"fetched_at": now, "source": f"{BASE_URL}/stronghold/", "factions": strongholds}, indent=2, ensure_ascii=False),
+        json.dumps({"fetched_at": now, "source": BUILDINGS_URL, "factions": strongholds}, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 

@@ -5,6 +5,8 @@ Usage:
   py .agents/skills/conquerors/scripts/counter_pick.py --commander
   py .agents/skills/conquerors/scripts/counter_pick.py --stronghold ezomyte [--supplies 156000]
   py .agents/skills/conquerors/scripts/counter_pick.py --troop "Royal Knight"
+
+Building costs are what is left to pay: buildings listed in army.json "built" (same faction) are left out.
 """
 
 from __future__ import annotations
@@ -13,6 +15,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from stronghold import remaining, troop_buildings, with_requirements
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = SKILL_DIR.parent.parent.parent
@@ -26,6 +30,19 @@ def load_data() -> tuple[list[dict], dict]:
     troops = json.loads(TROOPS_JSON.read_text(encoding="utf-8"))["troops"]
     buildings = json.loads(BUILDINGS_JSON.read_text(encoding="utf-8"))["factions"]
     return troops, buildings
+
+
+def built_in(faction: str) -> list[str]:
+    army = json.loads(ARMY_JSON.read_text(encoding="utf-8")) if ARMY_JSON.exists() else {}
+    return army.get("built", []) if army.get("faction") == faction else []
+
+
+def unlock_text(fac: dict, unlock: dict, supplies: int | None = None) -> str:
+    left, cost = remaining(fac, troop_buildings(fac, unlock), built_in(fac["faction"].lower()))
+    if not left:
+        return "already built"
+    afford = "" if supplies is None else (" [AFFORD]" if cost <= supplies else " [NEED MORE]")
+    return f"{' -> '.join(left)} ({cost} Supplies){afford}"
 
 
 def find_troop(name: str, troops: list[dict]) -> dict | None:
@@ -270,19 +287,16 @@ def show_stronghold(faction: str, buildings_data: dict, supplies: int | None) ->
     fac = buildings_data[key]
     print(f"=== {fac['faction']} Stronghold (Troop Unlocks) ===")
     for u in fac["troop_unlocks"]:
-        cost = u["total_supplies"] or 0
-        mark = ""
-        if supplies is not None:
-            mark = " [AFFORD]" if cost <= supplies else " [NEED MORE]"
-        chain = " -> ".join(u["buildings"])
-        print(f"  {u['troop']:<26} Power {str(u['power']):<3} | {cost:>6} Supplies | Gold {u['gold_per_unit']}/unit | {chain}{mark}")
-    print(f"\n=== {fac['faction']} Buildings ({len(fac['buildings'])}) ===")
+        print(f"  {u['troop']:<26} Power {u['power']:<3} | {u['price']} {u['currency']}/unit | {unlock_text(fac, u, supplies)}")
+    built = built_in(key)
+    done = with_requirements(fac, built)
+    print(f"\n=== {fac['faction']} Buildings ({len(done)}/{len(fac['buildings'])} built) ===")
     for b in fac["buildings"]:
-        name = b.get("building", "?")
-        cost = b.get("cost", "?")
-        tot = b.get("total_incl_earlier_levels", "?")
-        desc = b.get("what_it_does", "")
-        print(f"  {name:<24} Cost: {str(cost):<8} (Total: {str(tot):<7}) | {desc}")
+        name = b["building"]
+        _, total = remaining(fac, with_requirements(fac, [name]), built)
+        state = "BUILT" if name in done else f"Total left: {total}"
+        needs = f" | needs {', '.join(b['requires'])}" if b["requires"] else ""
+        print(f"  {name:<24} Cost: {b['cost']:<6} ({state}){needs} | {b['what_it_does']}")
     return 0
 
 
@@ -299,7 +313,7 @@ def show_troop(name: str, troops: list[dict], buildings_data: dict) -> int:
     for fac in buildings_data.values():
         for u in fac["troop_unlocks"]:
             if u["troop_id"] == t["id"]:
-                print(f"  Stronghold Unlock ({fac['faction']}): {' -> '.join(u['buildings'])} ({u['total_supplies']} Supplies)")
+                print(f"  Stronghold Unlock ({fac['faction']}): {unlock_text(fac, u)}")
     return 0
 
 
@@ -437,9 +451,7 @@ def main() -> int:
         u = unlock_map.get(t["id"])
         unlock_txt = ""
         if u:
-            cost = u["total_supplies"] or 0
-            afford = "" if supplies is None else (" [AFFORD]" if cost <= supplies else " [OVER BUDGET]")
-            unlock_txt = f" | Unlock: {' -> '.join(u['buildings'])} ({cost} Supplies){afford}"
+            unlock_txt = f" | Unlock: {unlock_text(buildings_data[faction], u, supplies)}"
         print(f"  [{sc:4.1f}] {t['name']:<24} (Power {t['power']}) -> {'; '.join(reasons)}{unlock_txt}")
         shown += 1
         if shown >= 10:

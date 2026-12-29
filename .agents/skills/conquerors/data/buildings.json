@@ -1,892 +1,913 @@
 {
-  "fetched_at": "2026-12-29T02:57:36+00:00",
-  "source": "https://poe2conquerors.com/stronghold/",
+  "fetched_at": "2026-12-29T03:02:50+00:00",
+  "source": "https://vaal.tools/mechanics/conquerors-of-wraeclast/",
   "factions": {
     "ezomyte": {
       "faction": "Ezomyte",
-      "troop_unlocks": [
-        {
-          "troop_id": "ezomyte-soldier",
-          "troop": "Ezomyte Soldier",
-          "power": 4,
-          "total_supplies": 0,
-          "buildings": [
-            "Barracks I"
-          ],
-          "gold_per_unit": 38
-        },
-        {
-          "troop_id": "ezomyte-champion",
-          "troop": "Ezomyte Champion",
-          "power": 8,
-          "total_supplies": 16000,
-          "buildings": [
-            "Barracks I",
-            "Barracks II",
-            "Barracks III"
-          ],
-          "gold_per_unit": 44
-        },
-        {
-          "troop_id": "ezomyte-sharpshooter",
-          "troop": "Ezomyte Sharpshooter",
-          "power": 4,
-          "total_supplies": 2000,
-          "buildings": [
-            "Archery Range I"
-          ],
-          "gold_per_unit": 41
-        },
-        {
-          "troop_id": "hedge-knight",
-          "troop": "Hedge Knight",
-          "power": 8,
-          "total_supplies": 5500,
-          "buildings": [
-            "Iron Hall I"
-          ],
-          "gold_per_unit": 78
-        },
-        {
-          "troop_id": "royal-knight",
-          "troop": "Royal Knight",
-          "power": 12,
-          "total_supplies": 20900,
-          "buildings": [
-            "Iron Hall I",
-            "Iron Hall II"
-          ],
-          "gold_per_unit": 45
-        },
-        {
-          "troop_id": "ezomyte-longbowman",
-          "troop": "Ezomyte Longbowman",
-          "power": 9,
-          "total_supplies": 25200,
-          "buildings": [
-            "Archery Range I",
-            "Archery Range II",
-            "Archery Range III"
-          ],
-          "gold_per_unit": 50
-        },
-        {
-          "troop_id": "cultist-archer",
-          "troop": "Cultist Archer",
-          "power": 7,
-          "total_supplies": 7800,
-          "buildings": [
-            "Clanless Thicket"
-          ],
-          "gold_per_unit": 67
-        },
-        {
-          "troop_id": "ezomyte-cleaver",
-          "troop": "Ezomyte Cleaver",
-          "power": 6,
-          "total_supplies": 3000,
-          "buildings": [
-            "Tavern I"
-          ],
-          "gold_per_unit": 57
-        },
-        {
-          "troop_id": "adventurer",
-          "troop": "Adventurer",
-          "power": 9,
-          "total_supplies": 20700,
-          "buildings": [
-            "Tavern I",
-            "Tavern II",
-            "Adventurer's Guild"
-          ],
-          "gold_per_unit": 34
-        },
-        {
-          "troop_id": "iron-thaumaturgist",
-          "troop": "Iron Thaumaturgist",
-          "power": 8,
-          "total_supplies": 2800,
-          "buildings": [
-            "Mage Academy I"
-          ],
-          "gold_per_unit": 83
-        },
-        {
-          "troop_id": "iron-pyromancer",
-          "troop": "Iron Pyromancer",
-          "power": 13,
-          "total_supplies": 23200,
-          "buildings": [
-            "Mage Academy I",
-            "Thaumaturgic Wing"
-          ],
-          "gold_per_unit": 46
-        },
-        {
-          "troop_id": "seraph-of-blind-devotion",
-          "troop": "Seraph of Blind Devotion",
-          "power": 40,
-          "total_supplies": 41503,
-          "buildings": [
-            "Cathedral"
-          ],
-          "gold_per_unit": 389
-        },
-        {
-          "troop_id": "skeleton-spriggan",
-          "troop": "Skeleton Spriggan",
-          "power": 6,
-          "total_supplies": 4500,
-          "buildings": [
-            "Draiocht Grove I"
-          ],
-          "gold_per_unit": 62
-        },
-        {
-          "troop_id": "druidic-spriggans",
-          "troop": "Druidic Spriggans",
-          "power": 9,
-          "total_supplies": 18100,
-          "buildings": [
-            "Draiocht Grove I",
-            "Draiocht Grove II"
-          ],
-          "gold_per_unit": 29
-        },
-        {
-          "troop_id": "cultist-witch",
-          "troop": "Cultist Witch",
-          "power": 6,
-          "total_supplies": 9100,
-          "buildings": [
-            "Witchdoctor's Hut"
-          ],
-          "gold_per_unit": 63
-        },
-        {
-          "troop_id": "cultist-soothsayer",
-          "troop": "Cultist Soothsayer",
-          "power": 10,
-          "total_supplies": 23900,
-          "buildings": [
-            "Witchdoctor's Hut",
-            "Occult Altar"
-          ],
-          "gold_per_unit": 37
-        }
-      ],
       "buildings": [
         {
-          "building": "Barracks I",
-          "cost": "Free",
-          "total_incl_earlier_levels": 0,
-          "what_it_does": "Basic quarters for infantry. Allows the recruitment of Ezomyte Soldiers."
-        },
-        {
-          "building": "Barracks II",
-          "cost": 5200,
-          "total_incl_earlier_levels": 5200,
-          "what_it_does": "Increases the production rate of Ezomyte Soldier."
-        },
-        {
-          "building": "Barracks III",
-          "cost": 10800,
-          "total_incl_earlier_levels": 16000,
-          "what_it_does": "Allows Ezomyte Soldiers to be trained into Ezomyte Champions."
-        },
-        {
-          "building": "Iron Hall I",
-          "cost": 5500,
-          "total_incl_earlier_levels": 5500,
-          "what_it_does": "Worthy blades are forged in this hall. Allows the recruitment of Hedge Knights."
-        },
-        {
-          "building": "Iron Hall II",
-          "cost": 15400,
-          "total_incl_earlier_levels": 20900,
-          "what_it_does": "Allows Hedge Knights to be trained into Royal Knights."
+          "building": "Adventurer's Guild",
+          "cost": 12200,
+          "requires": [
+            "Tavern I"
+          ],
+          "what_it_does": "Those who seek glory gather here. Allows Ezomyte Cleavers to be trained into Adventurers."
         },
         {
           "building": "Archery Range I",
           "cost": 2000,
-          "total_incl_earlier_levels": 2000,
+          "requires": [],
           "what_it_does": "Strike your foes from afar. Allows the recruitment of Ezomyte Sharpshooters."
         },
         {
           "building": "Archery Range II",
           "cost": 6000,
-          "total_incl_earlier_levels": 8000,
+          "requires": [
+            "Archery Range I"
+          ],
           "what_it_does": "Increases the production rate of Ezomyte Sharpshooters."
         },
         {
           "building": "Archery Range III",
           "cost": 17200,
-          "total_incl_earlier_levels": 25200,
+          "requires": [
+            "Archery Range II"
+          ],
           "what_it_does": "Allows Ezomyte Sharpshooters to be trained into Ezomyte Longbowmen."
         },
         {
-          "building": "Tavern I",
-          "cost": 3000,
-          "total_incl_earlier_levels": 3000,
-          "what_it_does": "Axe in one hand, ale in the other. Allows the recruitment of Ezomyte Cleavers."
+          "building": "Barracks I",
+          "cost": 0,
+          "requires": [],
+          "what_it_does": "Basic quarters for infantry. Allows the recruitment of Ezomyte Soldiers."
         },
         {
-          "building": "Tavern II",
-          "cost": 5500,
-          "total_incl_earlier_levels": 8500,
-          "what_it_does": "Increases the production rate of Ezomyte Cleavers."
+          "building": "Barracks II",
+          "cost": 5200,
+          "requires": [
+            "Barracks I"
+          ],
+          "what_it_does": "Increases the production rate of Ezomyte Soldier."
         },
         {
-          "building": "Adventurer's Guild",
-          "cost": 12200,
-          "total_incl_earlier_levels": 20700,
-          "what_it_does": "Those who seek glory gather here. Allows Ezomyte Cleavers to be trained into Adventurers."
-        },
-        {
-          "building": "Mage Academy I",
-          "cost": 2800,
-          "total_incl_earlier_levels": 2800,
-          "what_it_does": "Unbridled magicks, utilised with training. Allows the recruitment of Iron Thaumaturgists."
-        },
-        {
-          "building": "Mage Academy II",
-          "cost": 7900,
-          "total_incl_earlier_levels": 10700,
-          "what_it_does": "Increases the production rate of Iron Thaumaturgists."
-        },
-        {
-          "building": "Thaumaturgic Wing",
-          "cost": 20400,
-          "total_incl_earlier_levels": 23200,
-          "what_it_does": "Harness darker forces for your cause. Allows Iron Thaumaturgists to be trained into Iron Pyromancers."
+          "building": "Barracks III",
+          "cost": 10800,
+          "requires": [
+            "Barracks II"
+          ],
+          "what_it_does": "Allows Ezomyte Soldiers to be trained into Ezomyte Champions."
         },
         {
           "building": "Cathedral",
           "cost": 41503,
-          "total_incl_earlier_levels": 41503,
+          "requires": [],
           "what_it_does": "Faith calls them to serve. Allows the recruitment of Seraphs."
+        },
+        {
+          "building": "Clanless Thicket",
+          "cost": 7800,
+          "requires": [],
+          "what_it_does": "Reminiscent of the home they lost. Allows the recruitment of Cultist Archers."
         },
         {
           "building": "Draiocht Grove I",
           "cost": 4500,
-          "total_incl_earlier_levels": 4500,
+          "requires": [],
           "what_it_does": "Strange beings are drawn to the grove. Allows the recruitment of Skeleton Spriggans."
         },
         {
           "building": "Draiocht Grove II",
           "cost": 13600,
-          "total_incl_earlier_levels": 18100,
+          "requires": [
+            "Draiocht Grove I"
+          ],
           "what_it_does": "Allows Druids to lead your Skeleton Spriggans."
         },
         {
-          "building": "Clanless Thicket",
-          "cost": 7800,
-          "total_incl_earlier_levels": 7800,
-          "what_it_does": "Reminiscent of the home they lost. Allows the recruitment of Cultist Archers."
+          "building": "Iron Hall I",
+          "cost": 5500,
+          "requires": [],
+          "what_it_does": "Worthy blades are forged in this hall. Allows the recruitment of Hedge Knights."
         },
         {
-          "building": "Witchdoctor's Hut",
-          "cost": 9100,
-          "total_incl_earlier_levels": 9100,
-          "what_it_does": "A place of whispers and woes. Allows the recruitment of Cultist Witches."
+          "building": "Iron Hall II",
+          "cost": 15400,
+          "requires": [
+            "Iron Hall I"
+          ],
+          "what_it_does": "Allows Hedge Knights to be trained into Royal Knights."
+        },
+        {
+          "building": "Mage Academy I",
+          "cost": 2800,
+          "requires": [],
+          "what_it_does": "Unbridled magicks, utilised with training. Allows the recruitment of Iron Thaumaturgists."
+        },
+        {
+          "building": "Mage Academy II",
+          "cost": 7900,
+          "requires": [
+            "Mage Academy I"
+          ],
+          "what_it_does": "Increases the production rate of Iron Thaumaturgists."
         },
         {
           "building": "Occult Altar",
           "cost": 14800,
-          "total_incl_earlier_levels": 23900,
+          "requires": [
+            "Witchdoctor's Hut"
+          ],
           "what_it_does": "Entreat with the Nameless. Allows Cultist Witches to be trained into Cultist Soothsayers."
         },
         {
           "building": "Ritual Site I",
           "cost": 3996,
-          "total_incl_earlier_levels": 3996,
+          "requires": [
+            "Clanless Thicket",
+            "Witchdoctor's Hut"
+          ],
           "what_it_does": "As if Freythorn were remade. Increases the production rate of Cultist Witches and Cultist Archers."
         },
         {
           "building": "Ritual Site II",
           "cost": 7992,
-          "total_incl_earlier_levels": 11988,
+          "requires": [
+            "Ritual Site I"
+          ],
           "what_it_does": "Increases the production rate of Cultist Witches and Cultist Archers."
         },
         {
           "building": "Ritual Site III",
           "cost": 15984,
-          "total_incl_earlier_levels": 27972,
+          "requires": [
+            "Ritual Site II"
+          ],
           "what_it_does": "Increases the production rate of Cultist Witches and Cultist Archers."
+        },
+        {
+          "building": "Tavern I",
+          "cost": 3000,
+          "requires": [],
+          "what_it_does": "Axe in one hand, ale in the other. Allows the recruitment of Ezomyte Cleavers."
+        },
+        {
+          "building": "Tavern II",
+          "cost": 5500,
+          "requires": [
+            "Tavern I"
+          ],
+          "what_it_does": "Increases the production rate of Ezomyte Cleavers."
+        },
+        {
+          "building": "Thaumaturgic Wing",
+          "cost": 20400,
+          "requires": [
+            "Mage Academy II"
+          ],
+          "what_it_does": "Harness darker forces for your cause. Allows Iron Thaumaturgists to be trained into Iron Pyromancers."
+        },
+        {
+          "building": "Witchdoctor's Hut",
+          "cost": 9100,
+          "requires": [],
+          "what_it_does": "A place of whispers and woes. Allows the recruitment of Cultist Witches."
+        }
+      ],
+      "troop_unlocks": [
+        {
+          "troop_id": "adventurer",
+          "troop": "Adventurer",
+          "power": 9,
+          "recruited_in": "Adventurer's Guild",
+          "trained_from": "Ezomyte Cleaver",
+          "price": 34,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "cultist-archer",
+          "troop": "Cultist Archer",
+          "power": 7,
+          "recruited_in": "Clanless Thicket",
+          "trained_from": null,
+          "price": 67,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "cultist-soothsayer",
+          "troop": "Cultist Soothsayer",
+          "power": 10,
+          "recruited_in": "Occult Altar",
+          "trained_from": "Cultist Witch",
+          "price": 37,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "cultist-witch",
+          "troop": "Cultist Witch",
+          "power": 6,
+          "recruited_in": "Witchdoctor's Hut",
+          "trained_from": null,
+          "price": 63,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "druidic-spriggans",
+          "troop": "Druidic Spriggans",
+          "power": 9,
+          "recruited_in": "Draiocht Grove II",
+          "trained_from": "Skeleton Spriggan",
+          "price": 29,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ezomyte-champion",
+          "troop": "Ezomyte Champion",
+          "power": 8,
+          "recruited_in": "Barracks III",
+          "trained_from": "Ezomyte Soldier",
+          "price": 44,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ezomyte-cleaver",
+          "troop": "Ezomyte Cleaver",
+          "power": 6,
+          "recruited_in": "Tavern I",
+          "trained_from": null,
+          "price": 57,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ezomyte-longbowman",
+          "troop": "Ezomyte Longbowman",
+          "power": 9,
+          "recruited_in": "Archery Range III",
+          "trained_from": "Ezomyte Sharpshooter",
+          "price": 50,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ezomyte-sharpshooter",
+          "troop": "Ezomyte Sharpshooter",
+          "power": 4,
+          "recruited_in": "Archery Range I",
+          "trained_from": null,
+          "price": 41,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ezomyte-soldier",
+          "troop": "Ezomyte Soldier",
+          "power": 4,
+          "recruited_in": "Barracks I",
+          "trained_from": null,
+          "price": 38,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "hedge-knight",
+          "troop": "Hedge Knight",
+          "power": 8,
+          "recruited_in": "Iron Hall I",
+          "trained_from": null,
+          "price": 78,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "iron-pyromancer",
+          "troop": "Iron Pyromancer",
+          "power": 13,
+          "recruited_in": "Thaumaturgic Wing",
+          "trained_from": "Iron Thaumaturgist",
+          "price": 46,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "iron-thaumaturgist",
+          "troop": "Iron Thaumaturgist",
+          "power": 8,
+          "recruited_in": "Mage Academy I",
+          "trained_from": null,
+          "price": 83,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "royal-knight",
+          "troop": "Royal Knight",
+          "power": 12,
+          "recruited_in": "Iron Hall II",
+          "trained_from": "Hedge Knight",
+          "price": 45,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "seraph-of-blind-devotion",
+          "troop": "Seraph of Blind Devotion",
+          "power": 40,
+          "recruited_in": "Cathedral",
+          "trained_from": null,
+          "price": 389,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "skeleton-spriggan",
+          "troop": "Skeleton Spriggan",
+          "power": 6,
+          "recruited_in": "Draiocht Grove I",
+          "trained_from": null,
+          "price": 62,
+          "currency": "Gold"
         }
       ]
     },
     "maraketh": {
       "faction": "Maraketh",
-      "troop_unlocks": [
-        {
-          "troop_id": "faridun-spearwoman",
-          "troop": "Faridun Spearwoman",
-          "power": 5,
-          "total_supplies": 1600,
-          "buildings": [
-            "Spearfighter Garrison I"
-          ],
-          "gold_per_unit": 49
-        },
-        {
-          "troop_id": "faridun-javelineer",
-          "troop": "Faridun Javelineer",
-          "power": 5,
-          "total_supplies": 0,
-          "buildings": [
-            "Javelin Range I"
-          ],
-          "gold_per_unit": 54
-        },
-        {
-          "troop_id": "faridun-impaler",
-          "troop": "Faridun Impaler",
-          "power": 11,
-          "total_supplies": 10400,
-          "buildings": [
-            "Spearfighter Garrison I",
-            "Dekharas Arsenal"
-          ],
-          "gold_per_unit": 62
-        },
-        {
-          "troop_id": "faridun-heavy-infantry",
-          "troop": "Faridun Heavy Infantry",
-          "power": 7,
-          "total_supplies": 4400,
-          "buildings": [
-            "Spearfighter Garrison I",
-            "Red Guard Barracks I"
-          ],
-          "gold_per_unit": 22
-        },
-        {
-          "troop_id": "faridun-swordsman",
-          "troop": "Faridun Swordsman",
-          "power": 6,
-          "total_supplies": 2400,
-          "buildings": [
-            "Crimson Blade Hall I"
-          ],
-          "gold_per_unit": 61
-        },
-        {
-          "troop_id": "faridun-butcher",
-          "troop": "Faridun Butcher",
-          "power": 13,
-          "total_supplies": 12800,
-          "buildings": [
-            "Crimson Blade Hall I",
-            "Sekhema's Keep"
-          ],
-          "gold_per_unit": 69
-        },
-        {
-          "troop_id": "faridun-corpse-strider",
-          "troop": "Faridun Corpse Strider",
-          "power": 21,
-          "total_supplies": 18800,
-          "buildings": [
-            "Javelin Range I",
-            "Blasphemous Spire"
-          ],
-          "gold_per_unit": 167
-        },
-        {
-          "troop_id": "faridun-tormentor",
-          "troop": "Faridun Tormentor",
-          "power": 7,
-          "total_supplies": 7600,
-          "buildings": [
-            "Lost Men Haven I"
-          ],
-          "gold_per_unit": 70
-        },
-        {
-          "troop_id": "faridun-plaguebringer",
-          "troop": "Faridun Plaguebringer",
-          "power": 11,
-          "total_supplies": 24400,
-          "buildings": [
-            "Lost Men Haven I",
-            "Mescaline Den"
-          ],
-          "gold_per_unit": 36
-        },
-        {
-          "troop_id": "serpent-clan",
-          "troop": "Serpent Clan",
-          "power": 6,
-          "total_supplies": 2600,
-          "buildings": [
-            "Kabala Clan Hatchery I"
-          ],
-          "gold_per_unit": 57
-        },
-        {
-          "troop_id": "bewitching-serpent",
-          "troop": "Bewitching Serpent",
-          "power": 11,
-          "total_supplies": 10600,
-          "buildings": [
-            "Kabala Clan Hatchery I",
-            "Kabala Spirit Lodge"
-          ],
-          "gold_per_unit": 53
-        },
-        {
-          "troop_id": "chained-chimera",
-          "troop": "Chained Chimera",
-          "power": 31,
-          "total_supplies": 37800,
-          "buildings": [
-            "Chimera Rookery"
-          ],
-          "gold_per_unit": 310
-        }
-      ],
       "buildings": [
-        {
-          "building": "Trading Post I",
-          "cost": 4800,
-          "total_incl_earlier_levels": 4800,
-          "what_it_does": "Open your markets, increasing how often you produce Troops."
-        },
-        {
-          "building": "Trading Post II",
-          "cost": 10800,
-          "total_incl_earlier_levels": 15600,
-          "what_it_does": "Word of your trade spreads, increasing how often you produce Troops."
-        },
-        {
-          "building": "Trading Post III",
-          "cost": 18000,
-          "total_incl_earlier_levels": 33600,
-          "what_it_does": "More stops on your trading route brings more soldiers to join you, increasing how often you produce Troops."
-        },
-        {
-          "building": "Trading Post IV",
-          "cost": 27200,
-          "total_incl_earlier_levels": 60800,
-          "what_it_does": "Trading in new markets means meeting new faces, increasing how often you produce Troops."
-        },
-        {
-          "building": "Trading Post V",
-          "cost": 36800,
-          "total_incl_earlier_levels": 97600,
-          "what_it_does": "Warriors flock from the all lands to your cause, increasing how often you produce Troops."
-        },
-        {
-          "building": "Red Guard Barracks I",
-          "cost": 2800,
-          "total_incl_earlier_levels": 4400,
-          "what_it_does": "Allows Faridun Spearwomen to be trained into Faridun Heavy Infantry."
-        },
-        {
-          "building": "Red Guard Barracks II",
-          "cost": 9600,
-          "total_incl_earlier_levels": 12400,
-          "what_it_does": "Reduces the cost of training Faridun Heavy Infantry."
-        },
-        {
-          "building": "Crimson Blade Hall I",
-          "cost": 2400,
-          "total_incl_earlier_levels": 2400,
-          "what_it_does": "Allows the recruitment of Faridun Swordsmen."
-        },
-        {
-          "building": "Crimson Blade Hall II",
-          "cost": 6800,
-          "total_incl_earlier_levels": 9200,
-          "what_it_does": "Increases the production rate of Faridun Swordsmen."
-        },
-        {
-          "building": "Sekhema's Keep",
-          "cost": 10400,
-          "total_incl_earlier_levels": 12800,
-          "what_it_does": "Allows Faridun Swordsmen to be trained into Faridun Butchers."
-        },
-        {
-          "building": "Javelin Range I",
-          "cost": "Free",
-          "total_incl_earlier_levels": 0,
-          "what_it_does": "Allows the recruitment of Faridun Javelineers."
-        },
-        {
-          "building": "Javelin Range II",
-          "cost": 4400,
-          "total_incl_earlier_levels": 4400,
-          "what_it_does": "Increases the production rate of Faridun Javelineers."
-        },
-        {
-          "building": "Spearfighter Garrison I",
-          "cost": 1600,
-          "total_incl_earlier_levels": 1600,
-          "what_it_does": "Allows the recruitment of Faridun Spearwomen."
-        },
-        {
-          "building": "Spearfighter Garrison II",
-          "cost": 3600,
-          "total_incl_earlier_levels": 5200,
-          "what_it_does": "Increases the production rate of Faridun Spearwomen."
-        },
-        {
-          "building": "Dekharas Arsenal",
-          "cost": 8800,
-          "total_incl_earlier_levels": 10400,
-          "what_it_does": "Allows Faridun Spearwomen to be trained into Faridun Impalers."
-        },
-        {
-          "building": "Lost Men Haven I",
-          "cost": 7600,
-          "total_incl_earlier_levels": 7600,
-          "what_it_does": "Allows the recruitment of Faridun Tormentors."
-        },
-        {
-          "building": "Lost Men Haven II",
-          "cost": 12400,
-          "total_incl_earlier_levels": 20000,
-          "what_it_does": "Increases the production rate of Faridun Tormentors."
-        },
-        {
-          "building": "Mescaline Den",
-          "cost": 16800,
-          "total_incl_earlier_levels": 24400,
-          "what_it_does": "Allows Faridun Tormentors to be trained into Faridun Plaguebringers."
-        },
         {
           "building": "Blasphemous Spire",
           "cost": 18800,
-          "total_incl_earlier_levels": 18800,
+          "requires": [
+            "Javelin Range I",
+            "Lost Men Haven I"
+          ],
           "what_it_does": "Allows Faridun Javelineers to be trained into Faridun Corpse Striders."
         },
         {
           "building": "Chimera Rookery",
           "cost": 37800,
-          "total_incl_earlier_levels": 37800,
+          "requires": [],
           "what_it_does": "Allows the recruitment of Chained Chimeras."
+        },
+        {
+          "building": "Crimson Blade Hall I",
+          "cost": 2400,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Faridun Swordsmen."
+        },
+        {
+          "building": "Crimson Blade Hall II",
+          "cost": 6800,
+          "requires": [
+            "Crimson Blade Hall I"
+          ],
+          "what_it_does": "Increases the production rate of Faridun Swordsmen."
+        },
+        {
+          "building": "Dekharas Arsenal",
+          "cost": 8800,
+          "requires": [
+            "Javelin Range I",
+            "Spearfighter Garrison I"
+          ],
+          "what_it_does": "Allows Faridun Spearwomen to be trained into Faridun Impalers."
+        },
+        {
+          "building": "Javelin Range I",
+          "cost": 0,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Faridun Javelineers."
+        },
+        {
+          "building": "Javelin Range II",
+          "cost": 4400,
+          "requires": [
+            "Javelin Range I"
+          ],
+          "what_it_does": "Increases the production rate of Faridun Javelineers."
         },
         {
           "building": "Kabala Clan Hatchery I",
           "cost": 2600,
-          "total_incl_earlier_levels": 2600,
+          "requires": [],
           "what_it_does": "Allows the recruitment of Serpent Clan."
         },
         {
           "building": "Kabala Clan Hatchery II",
           "cost": 5400,
-          "total_incl_earlier_levels": 8000,
+          "requires": [
+            "Kabala Clan Hatchery I"
+          ],
           "what_it_does": "Increases the production rate of Serpent Clan."
         },
         {
           "building": "Kabala Spirit Lodge",
           "cost": 8000,
-          "total_incl_earlier_levels": 10600,
+          "requires": [
+            "Kabala Clan Hatchery II"
+          ],
           "what_it_does": "Allows Serpent Clan to be trained into Bewitching Serpents."
+        },
+        {
+          "building": "Lost Men Haven I",
+          "cost": 7600,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Faridun Tormentors."
+        },
+        {
+          "building": "Lost Men Haven II",
+          "cost": 12400,
+          "requires": [
+            "Lost Men Haven I"
+          ],
+          "what_it_does": "Increases the production rate of Faridun Tormentors."
+        },
+        {
+          "building": "Mescaline Den",
+          "cost": 16800,
+          "requires": [
+            "Lost Men Haven I"
+          ],
+          "what_it_does": "Allows Faridun Tormentors to be trained into Faridun Plaguebringers."
+        },
+        {
+          "building": "Red Guard Barracks I",
+          "cost": 2800,
+          "requires": [
+            "Spearfighter Garrison I"
+          ],
+          "what_it_does": "Allows Faridun Spearwomen to be trained into Faridun Heavy Infantry."
+        },
+        {
+          "building": "Red Guard Barracks II",
+          "cost": 9600,
+          "requires": [
+            "Red Guard Barracks I"
+          ],
+          "what_it_does": "Reduces the cost of training Faridun Heavy Infantry."
+        },
+        {
+          "building": "Sekhema's Keep",
+          "cost": 10400,
+          "requires": [
+            "Crimson Blade Hall I"
+          ],
+          "what_it_does": "Allows Faridun Swordsmen to be trained into Faridun Butchers."
+        },
+        {
+          "building": "Spearfighter Garrison I",
+          "cost": 1600,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Faridun Spearwomen."
+        },
+        {
+          "building": "Spearfighter Garrison II",
+          "cost": 3600,
+          "requires": [
+            "Spearfighter Garrison I"
+          ],
+          "what_it_does": "Increases the production rate of Faridun Spearwomen."
+        },
+        {
+          "building": "Trading Post I",
+          "cost": 4800,
+          "requires": [],
+          "what_it_does": "Open your markets, increasing how often you produce Troops."
+        },
+        {
+          "building": "Trading Post II",
+          "cost": 10800,
+          "requires": [
+            "Trading Post I"
+          ],
+          "what_it_does": "Word of your trade spreads, increasing how often you produce Troops."
+        },
+        {
+          "building": "Trading Post III",
+          "cost": 18000,
+          "requires": [
+            "Trading Post II"
+          ],
+          "what_it_does": "More stops on your trading route brings more soldiers to join you, increasing how often you produce Troops."
+        },
+        {
+          "building": "Trading Post IV",
+          "cost": 27200,
+          "requires": [
+            "Trading Post III"
+          ],
+          "what_it_does": "Trading in new markets means meeting new faces, increasing how often you produce Troops."
+        },
+        {
+          "building": "Trading Post V",
+          "cost": 36800,
+          "requires": [
+            "Trading Post IV"
+          ],
+          "what_it_does": "Warriors flock from the all lands to your cause, increasing how often you produce Troops."
+        }
+      ],
+      "troop_unlocks": [
+        {
+          "troop_id": "bewitching-serpent",
+          "troop": "Bewitching Serpent",
+          "power": 11,
+          "recruited_in": "Kabala Spirit Lodge",
+          "trained_from": "Serpent Clan",
+          "price": 53,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "chained-chimera",
+          "troop": "Chained Chimera",
+          "power": 31,
+          "recruited_in": "Chimera Rookery",
+          "trained_from": null,
+          "price": 310,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-butcher",
+          "troop": "Faridun Butcher",
+          "power": 13,
+          "recruited_in": "Sekhema's Keep",
+          "trained_from": "Faridun Swordsman",
+          "price": 69,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-corpse-strider",
+          "troop": "Faridun Corpse Strider",
+          "power": 21,
+          "recruited_in": "Blasphemous Spire",
+          "trained_from": "Faridun Javelineer",
+          "price": 167,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-heavy-infantry",
+          "troop": "Faridun Heavy Infantry",
+          "power": 7,
+          "recruited_in": "Red Guard Barracks I",
+          "trained_from": "Faridun Spearwoman",
+          "price": 22,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-impaler",
+          "troop": "Faridun Impaler",
+          "power": 11,
+          "recruited_in": "Dekharas Arsenal",
+          "trained_from": "Faridun Spearwoman",
+          "price": 62,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-javelineer",
+          "troop": "Faridun Javelineer",
+          "power": 5,
+          "recruited_in": "Javelin Range I",
+          "trained_from": null,
+          "price": 54,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-plaguebringer",
+          "troop": "Faridun Plaguebringer",
+          "power": 11,
+          "recruited_in": "Mescaline Den",
+          "trained_from": "Faridun Tormentor",
+          "price": 36,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-spearwoman",
+          "troop": "Faridun Spearwoman",
+          "power": 5,
+          "recruited_in": "Spearfighter Garrison I",
+          "trained_from": null,
+          "price": 49,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-swordsman",
+          "troop": "Faridun Swordsman",
+          "power": 6,
+          "recruited_in": "Crimson Blade Hall I",
+          "trained_from": null,
+          "price": 61,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "faridun-tormentor",
+          "troop": "Faridun Tormentor",
+          "power": 7,
+          "recruited_in": "Lost Men Haven I",
+          "trained_from": null,
+          "price": 70,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "serpent-clan",
+          "troop": "Serpent Clan",
+          "power": 6,
+          "recruited_in": "Kabala Clan Hatchery I",
+          "trained_from": null,
+          "price": 57,
+          "currency": "Gold"
         }
       ]
     },
     "karui": {
       "faction": "Karui",
-      "troop_unlocks": [
-        {
-          "troop_id": "tasalio-trawler",
-          "troop": "Tasalio Trawler",
-          "power": 7,
-          "total_supplies": 1600,
-          "buildings": [
-            "Naval Outpost I"
-          ],
-          "gold_per_unit": 69
-        },
-        {
-          "troop_id": "honoured-warmaster",
-          "troop": "Honoured Warmaster",
-          "power": 13,
-          "total_supplies": 10800,
-          "buildings": [
-            "Naval Outpost I",
-            "Jade Quarry I",
-            "Naval Outpost II"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "spearfisher",
-          "troop": "Spearfisher",
-          "power": 7,
-          "total_supplies": 0,
-          "buildings": [
-            "Fishing Village I"
-          ],
-          "gold_per_unit": 71
-        },
-        {
-          "troop_id": "jade-spearwoman",
-          "troop": "Jade Spearwoman",
-          "power": 15,
-          "total_supplies": 18800,
-          "buildings": [
-            "Fishing Village I",
-            "Fishing Village II",
-            "Jade Quarry I",
-            "Fishing Village III"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "karui-warrior",
-          "troop": "Karui Warrior",
-          "power": 6,
-          "total_supplies": 2000,
-          "buildings": [
-            "Pā Stronghold I"
-          ],
-          "gold_per_unit": 60
-        },
-        {
-          "troop_id": "jade-warrior",
-          "troop": "Jade Warrior",
-          "power": 11,
-          "total_supplies": 21200,
-          "buildings": [
-            "Pā Stronghold I",
-            "Pā Stronghold II",
-            "Jade Quarry I",
-            "Pā Stronghold III"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "ancestral-hornbearer",
-          "troop": "Ancestral Hornbearer",
-          "power": 7,
-          "total_supplies": 6000,
-          "buildings": [
-            "Pā Stronghold I",
-            "Pā Stronghold II"
-          ],
-          "gold_per_unit": 72
-        },
-        {
-          "troop_id": "ancestral-warrior",
-          "troop": "Ancestral Warrior",
-          "power": 9,
-          "total_supplies": 3600,
-          "buildings": [
-            "Pā Bulwark I"
-          ],
-          "gold_per_unit": 91
-        },
-        {
-          "troop_id": "blackbark-demolisher",
-          "troop": "Blackbark Demolisher",
-          "power": 16,
-          "total_supplies": 22400,
-          "buildings": [
-            "Pā Bulwark I",
-            "Jade Quarry I",
-            "Temple of Ngamahu"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "ancestral-channeler",
-          "troop": "Ancestral Channeler",
-          "power": 8,
-          "total_supplies": 5600,
-          "buildings": [
-            "Ancestral Shrine I"
-          ],
-          "gold_per_unit": 82
-        },
-        {
-          "troop_id": "ancestral-guide",
-          "troop": "Ancestral Guide",
-          "power": 14,
-          "total_supplies": 24400,
-          "buildings": [
-            "Ancestral Shrine I",
-            "Jade Quarry I",
-            "Sanctum of Hinekora"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "primal-spirit",
-          "troop": "Primal Spirit",
-          "power": 10,
-          "total_supplies": 10000,
-          "buildings": [
-            "Forest of Tawhoa"
-          ],
-          "gold_per_unit": 99
-        },
-        {
-          "troop_id": "ngamahu-ravager",
-          "troop": "Ngamahu Ravager",
-          "power": 16,
-          "total_supplies": 33600,
-          "buildings": [
-            "Forest of Tawhoa",
-            "Jade Quarry I",
-            "Volcano I"
-          ],
-          "gold_per_unit": null
-        },
-        {
-          "troop_id": "ngamahu-devastator",
-          "troop": "Ngamahu Devastator",
-          "power": 26,
-          "total_supplies": 55200,
-          "buildings": [
-            "Volcano I",
-            "Jade Quarry I",
-            "Volcano II"
-          ],
-          "gold_per_unit": null
-        }
-      ],
       "buildings": [
-        {
-          "building": "Jade Quarry I",
-          "cost": 2000,
-          "total_incl_earlier_levels": 2000,
-          "what_it_does": "Builds a Jade Quarry which generates Jade."
-        },
-        {
-          "building": "Jade Quarry II",
-          "cost": 11200,
-          "total_incl_earlier_levels": 13200,
-          "what_it_does": "Descend deeper into the earth, increasing how much Jade your quarry generates."
-        },
-        {
-          "building": "Jade Quarry III",
-          "cost": 22400,
-          "total_incl_earlier_levels": 35600,
-          "what_it_does": "You have harnessed the might of the volcanos, increasing how much Jade your quarry generates."
-        },
-        {
-          "building": "Jade Carver",
-          "cost": 16600,
-          "total_incl_earlier_levels": 16600,
-          "what_it_does": "The Jade you generate is blessed by the ancestors, reducing how much is needed to upgrade Troops."
-        },
-        {
-          "building": "Naval Outpost I",
-          "cost": 1600,
-          "total_incl_earlier_levels": 1600,
-          "what_it_does": "Allows the recruitment of Tasalio Trawlers."
-        },
-        {
-          "building": "Naval Outpost II",
-          "cost": 7200,
-          "total_incl_earlier_levels": 10800,
-          "what_it_does": "Allows Tasalio Trawlers to be imbued with Jade, upgrading them to Honoured Warmasters."
-        },
-        {
-          "building": "Naval Outpost III",
-          "cost": 11000,
-          "total_incl_earlier_levels": 19800,
-          "what_it_does": "Increases the production rate of Tasalio Trawlers."
-        },
-        {
-          "building": "Fishing Village I",
-          "cost": "Free",
-          "total_incl_earlier_levels": 0,
-          "what_it_does": "Allows the recruitment of Spearfishers."
-        },
-        {
-          "building": "Fishing Village II",
-          "cost": 5000,
-          "total_incl_earlier_levels": 5000,
-          "what_it_does": "Increases the production rate of Spearfishers."
-        },
-        {
-          "building": "Fishing Village III",
-          "cost": 11800,
-          "total_incl_earlier_levels": 18800,
-          "what_it_does": "Allows Spearfishers to be imbued with Jade, upgrading them to Jade Spearwomen."
-        },
-        {
-          "building": "Pā Bulwark I",
-          "cost": 3600,
-          "total_incl_earlier_levels": 3600,
-          "what_it_does": "Allows the recruitment of Ancestral Warriors."
-        },
-        {
-          "building": "Pā Bulwark II",
-          "cost": 6800,
-          "total_incl_earlier_levels": 10400,
-          "what_it_does": "Increases the production rate of Ancestral Warriors."
-        },
-        {
-          "building": "Pā Bulwark III",
-          "cost": 16000,
-          "total_incl_earlier_levels": 26400,
-          "what_it_does": "Production upgrade for Ancestral Warriors, Karui Warriors and Ancestral Hornbearers (the datamined text is cut short)."
-        },
-        {
-          "building": "Pā Stronghold I",
-          "cost": 2000,
-          "total_incl_earlier_levels": 2000,
-          "what_it_does": "Allows the recruitment of Karui Warriors."
-        },
-        {
-          "building": "Pā Stronghold II",
-          "cost": 4000,
-          "total_incl_earlier_levels": 6000,
-          "what_it_does": "Allows the recruitment of Ancestral Hornbearers."
-        },
-        {
-          "building": "Pā Stronghold III",
-          "cost": 13200,
-          "total_incl_earlier_levels": 21200,
-          "what_it_does": "Allows Karui Warriors to be imbued with Jade, upgrading them to Jade Warriors."
-        },
-        {
-          "building": "Forest of Tawhoa",
-          "cost": 10000,
-          "total_incl_earlier_levels": 10000,
-          "what_it_does": "Allows the recruitment of Primal Spirits."
-        },
-        {
-          "building": "Volcano I",
-          "cost": 21600,
-          "total_incl_earlier_levels": 33600,
-          "what_it_does": "Allows Primal Spirits to be imbued with Jade, upgrading them to Ngamahu Ravagers."
-        },
-        {
-          "building": "Volcano II",
-          "cost": 31600,
-          "total_incl_earlier_levels": 55200,
-          "what_it_does": "Allows Ngamahu Ravagers to be imbued with Jade, upgrading them to Ngamahu Devastators."
-        },
-        {
-          "building": "Temple of Ngamahu",
-          "cost": 16800,
-          "total_incl_earlier_levels": 22400,
-          "what_it_does": "Allows Ancestral Warriors to be imbued with Jade, upgrading them to Blackbark Demolishers."
-        },
         {
           "building": "Ancestral Shrine I",
           "cost": 5600,
-          "total_incl_earlier_levels": 5600,
+          "requires": [],
           "what_it_does": "Allows the recruitment of Ancestral Channelers."
         },
         {
           "building": "Ancestral Shrine II",
           "cost": 21200,
-          "total_incl_earlier_levels": 26800,
+          "requires": [
+            "Ancestral Shrine I"
+          ],
           "what_it_does": "Increases the production rate of Ancestral Channelers."
+        },
+        {
+          "building": "Fishing Village I",
+          "cost": 0,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Spearfishers."
+        },
+        {
+          "building": "Fishing Village II",
+          "cost": 5000,
+          "requires": [
+            "Fishing Village I"
+          ],
+          "what_it_does": "Increases the production rate of Spearfishers."
+        },
+        {
+          "building": "Fishing Village III",
+          "cost": 11800,
+          "requires": [
+            "Fishing Village II"
+          ],
+          "what_it_does": "Allows Spearfishers to be imbued with Jade, upgrading them to Jade Spearwomen."
+        },
+        {
+          "building": "Forest of Tawhoa",
+          "cost": 10000,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Primal Spirits."
+        },
+        {
+          "building": "Jade Carver",
+          "cost": 16600,
+          "requires": [
+            "Jade Quarry I"
+          ],
+          "what_it_does": "The Jade you generate is blessed by the ancestors, reducing how much is needed to upgrade Troops."
+        },
+        {
+          "building": "Jade Quarry I",
+          "cost": 2000,
+          "requires": [],
+          "what_it_does": "Builds a Jade Quarry which generates Jade."
+        },
+        {
+          "building": "Jade Quarry II",
+          "cost": 11200,
+          "requires": [
+            "Jade Quarry I"
+          ],
+          "what_it_does": "Descend deeper into the earth, increasing how much Jade your quarry generates."
+        },
+        {
+          "building": "Jade Quarry III",
+          "cost": 22400,
+          "requires": [
+            "Jade Quarry II",
+            "Volcano I"
+          ],
+          "what_it_does": "You have harnessed the might of the volcanos, increasing how much Jade your quarry generates."
+        },
+        {
+          "building": "Naval Outpost I",
+          "cost": 1600,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Tasalio Trawlers."
+        },
+        {
+          "building": "Naval Outpost II",
+          "cost": 7200,
+          "requires": [
+            "Naval Outpost I"
+          ],
+          "what_it_does": "Allows Tasalio Trawlers to be imbued with Jade, upgrading them to Honoured Warmasters."
+        },
+        {
+          "building": "Naval Outpost III",
+          "cost": 11000,
+          "requires": [
+            "Naval Outpost II"
+          ],
+          "what_it_does": "Increases the production rate of Tasalio Trawlers."
+        },
+        {
+          "building": "Pā Bulwark I",
+          "cost": 3600,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Ancestral Warriors."
+        },
+        {
+          "building": "Pā Bulwark II",
+          "cost": 6800,
+          "requires": [
+            "Pā Bulwark I"
+          ],
+          "what_it_does": "Increases the production rate of Ancestral Warriors."
+        },
+        {
+          "building": "Pā Bulwark III",
+          "cost": 16000,
+          "requires": [
+            "Pā Bulwark II"
+          ],
+          "what_it_does": "Increases the production rate of Ancestral Warriors, Karui Warriors and Ancestral Hornbearers."
+        },
+        {
+          "building": "Pā Stronghold I",
+          "cost": 2000,
+          "requires": [],
+          "what_it_does": "Allows the recruitment of Karui Warriors."
+        },
+        {
+          "building": "Pā Stronghold II",
+          "cost": 4000,
+          "requires": [
+            "Pā Stronghold I"
+          ],
+          "what_it_does": "Allows the recruitment of Ancestral Hornbearers."
+        },
+        {
+          "building": "Pā Stronghold III",
+          "cost": 13200,
+          "requires": [
+            "Pā Stronghold II"
+          ],
+          "what_it_does": "Allows Karui Warriors to be imbued with Jade, upgrading them to Jade Warriors."
         },
         {
           "building": "Sanctum of Hinekora",
           "cost": 16800,
-          "total_incl_earlier_levels": 24400,
+          "requires": [
+            "Ancestral Shrine I"
+          ],
           "what_it_does": "Allows Ancestral Channelers to be imbued with Jade, upgrading them to Ancestral Guides."
+        },
+        {
+          "building": "Temple of Ngamahu",
+          "cost": 16800,
+          "requires": [
+            "Volcano II"
+          ],
+          "what_it_does": "Allows Ancestral Warriors to be imbued with Jade, upgrading them to Blackbark Demolishers."
+        },
+        {
+          "building": "Volcano I",
+          "cost": 21600,
+          "requires": [
+            "Forest of Tawhoa"
+          ],
+          "what_it_does": "Allows Primal Spirits to be imbued with Jade, upgrading them to Ngamahu Ravagers."
+        },
+        {
+          "building": "Volcano II",
+          "cost": 31600,
+          "requires": [
+            "Volcano I"
+          ],
+          "what_it_does": "Allows Ngamahu Ravagers to be imbued with Jade, upgrading them to Ngamahu Devastators."
+        }
+      ],
+      "troop_unlocks": [
+        {
+          "troop_id": "ancestral-channeler",
+          "troop": "Ancestral Channeler",
+          "power": 8,
+          "recruited_in": "Ancestral Shrine I",
+          "trained_from": null,
+          "price": 82,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ancestral-guide",
+          "troop": "Ancestral Guide",
+          "power": 14,
+          "recruited_in": "Sanctum of Hinekora",
+          "trained_from": "Ancestral Channeler",
+          "price": 30,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "ancestral-hornbearer",
+          "troop": "Ancestral Hornbearer",
+          "power": 7,
+          "recruited_in": "Pā Stronghold II",
+          "trained_from": null,
+          "price": 72,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ancestral-warrior",
+          "troop": "Ancestral Warrior",
+          "power": 9,
+          "recruited_in": "Pā Bulwark I",
+          "trained_from": null,
+          "price": 91,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "blackbark-demolisher",
+          "troop": "Blackbark Demolisher",
+          "power": 16,
+          "recruited_in": "Temple of Ngamahu",
+          "trained_from": "Ancestral Warrior",
+          "price": 25,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "honoured-warmaster",
+          "troop": "Honoured Warmaster",
+          "power": 13,
+          "recruited_in": "Naval Outpost II",
+          "trained_from": "Tasalio Trawler",
+          "price": 30,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "jade-spearwoman",
+          "troop": "Jade Spearwoman",
+          "power": 15,
+          "recruited_in": "Fishing Village III",
+          "trained_from": "Spearfisher",
+          "price": 40,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "jade-warrior",
+          "troop": "Jade Warrior",
+          "power": 11,
+          "recruited_in": "Pā Stronghold III",
+          "trained_from": "Karui Warrior",
+          "price": 25,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "karui-warrior",
+          "troop": "Karui Warrior",
+          "power": 6,
+          "recruited_in": "Pā Stronghold I",
+          "trained_from": null,
+          "price": 60,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "ngamahu-devastator",
+          "troop": "Ngamahu Devastator",
+          "power": 26,
+          "recruited_in": "Volcano II",
+          "trained_from": "Ngamahu Ravager",
+          "price": 50,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "ngamahu-ravager",
+          "troop": "Ngamahu Ravager",
+          "power": 16,
+          "recruited_in": "Volcano I",
+          "trained_from": "Primal Spirit",
+          "price": 30,
+          "currency": "Jade"
+        },
+        {
+          "troop_id": "primal-spirit",
+          "troop": "Primal Spirit",
+          "power": 10,
+          "recruited_in": "Forest of Tawhoa",
+          "trained_from": null,
+          "price": 99,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "spearfisher",
+          "troop": "Spearfisher",
+          "power": 7,
+          "recruited_in": "Fishing Village I",
+          "trained_from": null,
+          "price": 71,
+          "currency": "Gold"
+        },
+        {
+          "troop_id": "tasalio-trawler",
+          "troop": "Tasalio Trawler",
+          "power": 7,
+          "recruited_in": "Naval Outpost I",
+          "trained_from": null,
+          "price": 69,
+          "currency": "Gold"
         }
       ]
     }

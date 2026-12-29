@@ -45,6 +45,8 @@ Practical, data-backed advisor for **PoE 2 (1.0) Conquerors of Wraeclast**: Stro
    - Your Army + scrolled Reserve (deduplicates overlapping rows and writes `user/character/army.json`): `py .agents/skills/conquerors/scripts/identify_troops.py --merge "<army1.png>" "<army2.png>" --write`
    - If a screenshot misses portraits or misreads counts (`--write` exits 1 on unreadable counts): add `<name>.png` + `<name>.json` to `fixtures/`, calibrate/override in `icons/local/`, run `py .agents/skills/conquerors/scripts/identify_troops.py --test`, and **only run `--write` once `--test` exits 0**.
    - **Supplies caching:** whenever any screenshot (Stronghold/Bastion, War Map, or Mission) shows the user's current **Supplies** balance, save `"supplies": <int>` and `"supplies_updated_at": "<ISO>"` (plus `"faction"` if shown) into `user/character/army.json` (`identify_troops.py --write` preserves these fields automatically).
+   - **Built buildings:** a Stronghold screenshot or a purchase the user reports → save `"built": ["<building>", ...]` in `user/character/army.json` (top level of each chain is enough). `counter_pick.py` then counts only what is left to pay. Take every chain and total from its output, never add costs by hand.
+   - **Recruit rate** (single source, [topmeta](https://topmeta.gg/en/poe2/factions/)): Cathedral 5 Seraphs per hour, Tavern I 10 Cleavers per hour; other buildings are listed there.
    - **Done when:** all enemy/army/reserve slots are recognized with verified counts (and `user/character/army.json` is written cleanly if Army/Reserve screenshots were provided, with `supplies` cached whenever visible).
 
 3. **Compute exact costs, unlocks, and counters:**

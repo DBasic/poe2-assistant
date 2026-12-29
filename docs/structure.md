@@ -32,7 +32,7 @@ PoE2/
 │  ├─ SKILL.md                      режими (Stronghold / Battle / Commanders / War), правила та пастки
 │  ├─ conquerors_template.html      дизайн картки Conquerors: render_conquerors.py бере з нього стилі, тіло — зразок
 │  ├─ data/, icons/, fixtures/      локальна база 77 загонів, будівель 3 фракцій, портрети та фікстури
-│  └─ scripts/                      fetch_conquerors.py, identify_troops.py (--merge, --write), counter_pick.py, render_conquerors.py
+│  └─ scripts/                      fetch_conquerors.py, identify_troops.py (--merge, --write), counter_pick.py, stronghold.py (ланцюжки й ціни будівель), render_conquerors.py
 ├─ .agents/skills/craft/           скіл craft: безпечний покроковий крафт, Well of Souls, анойнти, фінішери
 │  └─ SKILL.md                      пастки 1.0, режими, перевірка в poe2brain і гейт перед незворотним кліком
 ├─ .agents/skills/market/          скіл market: пошук і оцінка апгрейдів на трейді
