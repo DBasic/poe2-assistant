@@ -161,7 +161,7 @@ def load_tree_lookup() -> dict[str, Any]:
 def anoint_name(slug: str) -> str:
     """Mobalytics gives only `anointment-<passive id>`; poe.ninja downloads hold `Allocates [<passive id>|<name>]`."""
     pid = slug.removeprefix("anointment-")
-    for path in sorted((ROOT / "raw" / "poeninja").rglob("*.json")):
+    for path in sorted([*(ROOT / "raw" / "poeninja").glob("*.json"), *(ROOT / "user" / "builds").glob("*/peers/*.json")]):
         if m := re.search(rf"Allocates \[{re.escape(pid)}\|([^\]]+)\]", path.read_text(encoding="utf-8")):
             return m[1]
     return f"{pid} (назву не знайдено)"

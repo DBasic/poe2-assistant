@@ -49,7 +49,7 @@ PoE2/
 │  ├─ config.json                   профіль poe.ninja, акаунт для трейду, тека гри, досвід гравця, активний і наступний білд (поля: `scripts/config.py`)
 │  ├─ my-build.md                   сторінка білда для Obsidian: усі файли білдів, фільтри, Vendor Regex, дати оновлень
 │  ├─ character/                    snapshot, stash, прогрес, чекліст кампанії, останні картки скілів
-│  ├─ builds/<білд>/                build.json (етапи, головні скіли, правила; поля: `scripts/build_info.py`), гайд, етапи, planner/, filters/
+│  ├─ builds/<білд>/                build.json (етапи, головні скіли, правила; поля: `scripts/build_info.py`), гайд, етапи, planner/, filters/, peers/ (профілі гравців цього білда з poe.ninja, не в git)
 │  └─ hideouts/                     власні експорти хайдауту
 ├─ mechanics/
 │  ├─ core-concepts.md              базові механіки PoE 2 для новачка
