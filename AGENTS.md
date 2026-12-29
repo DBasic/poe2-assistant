@@ -51,7 +51,8 @@ Scripts of a skill are described in its `SKILL.md`; upkeep of data, icons and th
 | `... wiki gem\|base\|unique\|augment\|atlas\|milestones\|tablet\|search ...` | Game data and mechanics |
 | `... wiki base "<base>" --ilvl N` | Base stats and the best tier of each affix at that ilvl: use it, never hand-made tier tables |
 | `... craft next\|odds\|omens\|orb-value\|plan-v2\|mods\|sweetspot ...` | Exact crafting odds, omen comparison, simulation, stop-loss |
-| `... econ price\|rates ...`, `... trade ...` | Live currency prices, trade/price check |
+| `py .agents/skills/market/scripts/exchange_price.py "<name>" ...` | What a Currency Exchange item sells for and in which currency: the only source for any price or «sell / drop it» advice |
+| `... econ rates ...`, `... trade ...` | Currency rates, trade/price check. Never `econ price` for a sale: its daily average can be 10× too low |
 </important>
 
 <important if="a hook reports the snapshot is STALE, or the user writes `онови`">
