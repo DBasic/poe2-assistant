@@ -21,7 +21,7 @@ advice.json schema:
   Section = {"title": str, "note"?: str, "steps": [Step]}
   Step    = {"status"?: "do|wait|no", "label"?: str, "text": str, "why"?: str,
              "gain"?: str, "gain_note"?: str, "odds"?: [{"label": str, "pct": number}],
-             "tags"?: ["plan" | "popular N/M" | "find" | "far"], "pick"?: true}
+             "tags"?: ["plan" | "popular N/M" | "find"], "pick"?: true}
             or {"use": id, ...}: a draft step of advice_facts.py (raw/advice-draft.json). Fields given here replace the
             draft's, "why_add" is appended to its why. The render writes the full step into advice.json, and refuses
             drafts made from another snapshot or stash.
@@ -58,7 +58,7 @@ TABS = (("gems", "Gems"), ("loadout", "Loadout"), ("passives", "Passive Skills")
 REQUIRED_TABS = ("gems", "loadout", "passives")
 TRIGGERS = ("snapshot", "stash", "manual")
 STATUS = {"do": "", "wait": "Чекає", "no": "Не робити"}
-TAG_RE = re.compile(r"plan|popular \d+/\d+|find|far")
+TAG_RE = re.compile(r"plan|popular \d+/\d+|find")
 KINDS = ("gem", "cur", "rare", "uniq", "node", "icon")
 NAME_RE = re.compile(r"\[(\w+):([^\]]+)\]")
 RES_COLOR = {"Fire": "#b86152", "Cold": "#6994b8", "Lightning": "#c4b362", "Chaos": "#9e6aa8"}
@@ -151,7 +151,7 @@ def validate(a: dict) -> list[str]:
                 if st.get("status", "do") not in STATUS:
                     errs.append(f"{q}.status must be one of {list(STATUS)}")
                 if bad := [t for t in st.get("tags") or [] if not TAG_RE.fullmatch(t)]:
-                    errs.append(f"{q}.tags: unknown {bad}, use plan, popular N/M, find, far")
+                    errs.append(f"{q}.tags: unknown {bad}, use plan, popular N/M, find")
                 if {"plan", "find"} <= set(st.get("tags") or []):
                     errs.append(f"{q}.tags: find means not in the plan")
                 if sum(o.get("pct", 0) for o in st.get("odds") or []) > 100.5:

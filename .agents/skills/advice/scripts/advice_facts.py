@@ -37,22 +37,13 @@ import fetch_gems
 import passives
 import pob_calc
 import poe2_status
+import xp_pace
 from config import progress
 
 ATLAS_ORDER = ROOT / "guides" / "atlas-fubgun.md"
 DRAFT = ROOT / "raw" / "advice-draft.json"  # raw/ is not in git
 OPTIONS = ROOT / "raw" / "passive-options.txt"
 PEERS = build_info.BUILD / "peers"  # poe.ninja characters of this very build, not in git
-# Level-based passive horizon: (min_level, near_pts, far_pts, label). Higher levels need far more XP per point,
-# so planning 8-10 points ahead becomes unrealistic; focus shifts to short 1-4 pt gains and respec/WS optimization.
-HORIZONS = (
-    (95, 2, 3, "дуже повільний набір XP: лише 1–3 очки й оптимізація/респек"),
-    (93, 2, 4, "повільний набір XP: пріоритет 1–4 очки й оптимізація поточного дерева"),
-    (91, 3, 5, "помітний XP на рівень: горизонт 3–5 очок"),
-    (88, 4, 6, "середній темп ендгейму: горизонт 4–6 очок"),
-    (81, 5, 7, "швидкий ендгейм: горизонт 5–7 очок"),
-    (1, 7, 9, "кампанія / ранні мапи: горизонт 7–9 очок"),
-)
 
 
 def map_tier() -> tuple[int, int | None, datetime | None]:
@@ -74,11 +65,6 @@ def map_tier() -> tuple[int, int | None, datetime | None]:
     return tier, log_level(name), datetime.fromtimestamp(CLIENT_LOG.stat().st_mtime)
 
 
-def passive_horizon(level: int) -> tuple[int, int, str]:
-    for min_lv, near, far, label in HORIZONS:
-        if level >= min_lv:
-            return near, far, label
-    return 7, 9, ""
 # Options about these are listed by name only: of no use to the build. No list = nothing is left out
 OFF_BUILD = re.compile("|".join(build_info.load().get("off_build") or [r"(?!)"]), re.I)
 POB_SLOTS = {"Helm": "Helmet", "BodyArmour": "Body Armour", "Ring": "Ring 1", "Ring2": "Ring 2", "Main Hand": "Weapon 1", "Off Hand": "Weapon 2"}
@@ -362,7 +348,7 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
 # --- passives ---------------------------------------------------------------------------------------------------------
 
 def passive_section(snap: dict, log: str, planner: build_info.Plan, level: int, cand: dict) -> list[str]:
-    near, far, h_note = passive_horizon(level)
+    points, hours, h_note = xp_pace.horizon(log, snap["character"]["name"], level)
     ids = passives.string_ids()
     lua = (passives.POB_TREE / "1_0" / "tree.lua").read_text(encoding="utf-8")
     cls = passives.base_class(lua, snap["character"]["class"])
@@ -377,7 +363,8 @@ def passive_section(snap: dict, log: str, planner: build_info.Plan, level: int, 
     taken = {ids[s] for s in passives.taken_from_log(log, snap["character"]["name"]) if s in ids} | shared
     unused = set(re.findall(r"unused-weapon-set:\s*(\d)", progress()))
     skipped = {int(s) for s in re.findall(r"skip-passive:\s*(\d+)", progress())}
-    out = [f"Horizon (lvl {level}): near <={near} pts, far <={far} pts ({h_note})"]
+    out = [f"Horizon (lvl {level}): {points} pts from levels, plus free points, {xp_pace.MAX_POINTS} at most; hours inside areas to each next level: "
+           + f"{', '.join(f'{h:.1f}' for h in hours) or '-'} ({h_note})"]
     plans = [planner] + [p for p in [build_info.plan(build_info.final())] if p != planner]
     switches = {s.get("needs_passive") for s in build_info.stages()}
     for plan in plans:
@@ -398,17 +385,17 @@ def passive_section(snap: dict, log: str, planner: build_info.Plan, level: int, 
             cand["nodes"].append((names[n].strip(), n, path, [names[x].strip() for x in path], ws))
             # a node listed for all sets and a set too is the ordinary-point root of that set's branch
             steps = [f"{names[x]}" + (" [all sets: ordinary point]" if None in sets.get(x, ()) and None not in sets[n] else "") + (f" ({stats_of(x)})" if names[x] != "Attribute" else "") for x in path[:-1]]
-            beyond = f" [BEYOND HORIZON >{far} pts]" if cost > far else ""
+            beyond = " [BEYOND HORIZON]" if cost > points else ""
             out.append(f"  {cost} pts [{ws}] {names[n]} (id {n}){beyond}: {stats_of(n)}"
                        + (f" | via {' > '.join(steps)}" if steps else "") + f" | from taken {names[prev[path[0]]]} (id {prev[path[0]]})")
         if left:
             break  # the next stage's plan matters only when this one is finished
     plan_ids = [{ids[p["id"]] for p in plan.passives if p["id"] in ids} for plan in plans]
     out += weapon_set_audit(graph, names, starts, {n for n in snap["passive_ids"]["main"] if n in graph}, plans[-1].passives, ids)
-    options = passive_options(lua, graph, names, notables, taken, shared, skipped, plan_ids, stats_of, near, far, cand)
+    options = passive_options(lua, graph, names, notables, taken, shared, skipped, plan_ids, stats_of, cand)
     OPTIONS.write_text("\n".join(options) + "\n", encoding="utf-8")
     out += [x for x in options if x.startswith("NOTE")]
-    out.append(f"ALL OPTIONS, plan or not, up to {far} pts: read {OPTIONS} whole ({len(options)} lines) before choosing passives")
+    out.append(f"ALL OPTIONS, plan or not, up to {xp_pace.MAX_POINTS} pts: read {OPTIONS} whole ({len(options)} lines) before choosing passives")
     out.append("Free points and Weapon Set points are not visible in the data: ask or read them from a screenshot. `passives.py --path \"<node>\"` for other nodes")
     return out
 
@@ -441,15 +428,15 @@ def weapon_set_audit(graph: dict, names: dict, starts: set, main: set, nodes: li
     return out
 
 
-def passive_options(lua: str, graph: dict, names: dict, notables: set, taken: set, shared: set, skipped: set, plan_ids: list[set], stats_of, near_pts: int, far_pts: int, cand: dict) -> list[str]:
-    """Every notable, keystone and jewel socket up to `far_pts` points away, in the plan or not. Nearest first, never ranked."""
+def passive_options(lua: str, graph: dict, names: dict, notables: set, taken: set, shared: set, skipped: set, plan_ids: list[set], stats_of, cand: dict) -> list[str]:
+    """Every notable, keystone and jewel socket up to MAX_POINTS points away, in the plan or not. Nearest first, never ranked."""
     keystones = {int(re.findall(r"\n\t\t\[(\d+)\]=\{", lua[max(0, m.start() - 5000):m.start()])[-1]) for m in re.finditer("isKeystone=true", lua)}
     peers = [load(f)["passive_ids"] for f in sorted(PEERS.glob("*.json")) if not f.name.startswith("_")]
     count = Counter(n for p in peers for n in {x for v in p.values() for x in v or []})
     prev = passives.shortest_paths(graph, taken, set().union(*plan_ids))
     # Jewel Sockets cannot hang off Weapon Set nodes: measure their distance from shared (ordinary) nodes only
     prev_shared = passives.shortest_paths(graph, shared, set().union(*plan_ids))
-    out = [f"Options up to {far_pts} pts by distance (not a ranking); N/{len(peers)} = similar players who took it"
+    out = [f"Options up to {xp_pace.MAX_POINTS} pts by distance (not a ranking); N/{len(peers)} = similar players who took it"
            if peers else f"NOTE: no players of this build saved in {PEERS.relative_to(ROOT).as_posix()}/: popularity unknown, use the plan and your own look"]
     left_out = []
     targets = [n for n in graph if n not in taken and n not in skipped
@@ -457,7 +444,7 @@ def passive_options(lua: str, graph: dict, names: dict, notables: set, taken: se
     def path_for(n: int) -> tuple[list[int], dict[int, int]]:
         return (passives.path_to(prev_shared, shared, n), prev_shared) if names[n] == "Jewel Socket" else (passives.path_to(prev, taken, n), prev)
     for cost, n in sorted((len(path_for(n)[0]), n) for n in targets):
-        if cost > far_pts:
+        if cost > xp_pace.MAX_POINTS:
             break
         name, stats = names[n].strip(), stats_of(n)
         marks = [m for m, on in (("plan", n in plan_ids[0]), ("final plan", n not in plan_ids[0] and n in plan_ids[-1]),
@@ -467,11 +454,11 @@ def passive_options(lua: str, graph: dict, names: dict, notables: set, taken: se
             continue
         path, p_map = path_for(n)
         root = p_map[path[0]]
-        if stats and cost <= far_pts and n not in {x[1] for x in cand["nodes"]} and (n in plan_ids[0] | plan_ids[-1] or count[n] >= 3):
+        if stats and n not in {x[1] for x in cand["nodes"]} and (n in plan_ids[0] | plan_ids[-1] or count[n] >= 3):
             cand["options"].append((name, path))
         if root not in plan_ids[-1] and "?" != names[root] and n not in plan_ids[-1]:
             marks.append(f"TEMPORARY: hangs on {names[root].strip()}, which the final plan drops")
-        via = [] if cost > near_pts else [names[x].strip() + (f" ({t})" if (t := stats_of(x)) and names[x] != "Attribute" else "") for x in path[:-1]]
+        via = [names[x].strip() + (f" ({t})" if (t := stats_of(x)) and names[x] != "Attribute" else "") for x in path[:-1]]
         near = f" at {names[root].strip()}" if names[n] == "Jewel Socket" else ""
         text = (f"  {cost}p {name}{near} (id {n})" + (f" [{', '.join(marks)}]" if marks else "") + f": {stats}"
                    + (f" | via {' > '.join(f'{k}x {v}' if k > 1 else v for v, k in Counter(via).items())}" if via else ""))

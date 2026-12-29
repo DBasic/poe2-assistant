@@ -27,6 +27,7 @@ PoE2/
 │  ├─ icons/                        ігрові іконки Атласу для вкладки Atlas ([icon:boss], [icon:nexus], [icon:waystone] тощо)
 │  └─ scripts/                      скрипти скіла advice (відносні шляхи, не прив'язані до розташування теки)
 │     ├─ advice_facts.py            усі факти для картки порад за один запуск (геми, слоти, пасивки, Атлас, стеш)
+│     ├─ xp_pace.py                 на скільки очок пасивок наперед радити: XP рівня і темп персонажа з Client.txt
 │     └─ render_advice.py           user/character/advice.json → advice.html (картка для html_render)
 ├─ .agents/skills/conquerors/      скіл conquerors: фортеця, розстановка військ, контри й облоги (1.0)
 │  ├─ SKILL.md                      режими (Stronghold / Battle / Commanders / War), правила та пастки
