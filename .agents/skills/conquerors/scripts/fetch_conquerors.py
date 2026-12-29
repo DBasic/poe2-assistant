@@ -25,6 +25,8 @@ DATA_DIR = SKILL_DIR / "data"
 ICON_DIR = SKILL_DIR / "icons"
 TROOPS_JSON = DATA_DIR / "troops.json"
 BUILDINGS_JSON = DATA_DIR / "buildings.json"
+# Prerequisites the site gets wrong, checked in game: building -> the one required right before it
+PREREQ_FIXES = {"Adventurer's Guild": "Tavern II"}
 
 
 def fetch_bytes(url: str, timeout: int = 20) -> bytes:
@@ -136,14 +138,17 @@ def parse_stronghold(faction: str, page_html: str) -> dict:
                     entry[key] = num if (num is not None and re.fullmatch(r"[\d,.\-]+", val)) else val
                 buildings.append(entry)
 
-    # Site error: in game Adventurer's Guild also needs Tavern II (Supplies left after the chain, 2026-12-29).
-    if faction.lower() == "ezomyte":
-        tavern2 = next(b["cost"] for b in buildings if b["building"] == "Tavern II")
+    by_name = {b["building"]: b for b in buildings}
+    for name, needs in PREREQ_FIXES.items():
+        if name not in by_name:
+            continue
+        total = by_name[needs]["total_incl_earlier_levels"] + by_name[name]["cost"]
+        by_name[name]["total_incl_earlier_levels"] = total
         for u in troop_unlocks:
-            if u["buildings"] == ["Tavern I", "Adventurer's Guild"]:
-                u["buildings"].insert(1, "Tavern II")
-                u["total_supplies"] += tavern2
-                next(b for b in buildings if b["building"] == "Adventurer's Guild")["total_incl_earlier_levels"] += tavern2
+            if u["buildings"][-1] == name:
+                if needs not in u["buildings"]:
+                    u["buildings"].insert(-1, needs)
+                u["total_supplies"] = total
 
     return {
         "faction": faction.capitalize(),
