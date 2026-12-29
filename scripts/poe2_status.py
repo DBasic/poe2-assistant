@@ -4,7 +4,8 @@ Usage:
   py scripts/poe2_status.py                         # plain text (SessionStart / manual)
   py scripts/poe2_status.py --if-stale              # plain text only when stale (Claude UserPromptSubmit);
                                                     #   also an item-advice reminder + Item facts (slots, tiers by ilvl
-                                                    #   vs equipped, blocked essences) if the prompt has "Item Class:"
+                                                    #   vs equipped, blocked essences) if the prompt has "Item Class:";
+                                                    #   pasted currency also gets its Currency Exchange price
   py scripts/poe2_status.py --antigravity           # JSON injectSteps (Antigravity SessionStart)
   py scripts/poe2_status.py --antigravity --if-stale  # JSON injectSteps only on invocationNum==0 & stale (Antigravity PreInvocation);
                                                       #   plus the same item reminder (prompt from "lastUserInput")
@@ -572,6 +573,8 @@ def format_item_facts(prompt: str) -> list[str]:
             "where is_live_poe2 = 1 and ? like '%' || name || '%' order by length(name) desc limit 1", " ".join(it["names"]))
     if not row or it["ilvl"] is None:
         con.close()
+        if it["rarity"] == "Currency":
+            return []  # format_exchange_prices covers it
         return [f"Item facts: base or ilvl not recognised for '{' / '.join(it['names'])}': look it up with poe2brain wiki base"]
     base, slug, maxp, maxs, _ = row[0]
 
@@ -644,6 +647,23 @@ def format_item_facts(prompt: str) -> list[str]:
     return lines
 
 
+def format_exchange_prices(prompt: str) -> str | None:
+    """Hourly Currency Exchange trades of the pasted currency, runes etc., so that a price never comes from a daily average."""
+    import subprocess
+
+    items = [it for x in split_pasted_items(prompt) if (it := parse_pasted_item(x)) and it["rarity"] == "Currency"]
+    names = list(dict.fromkeys(it["names"][0] for it in items))
+    if not names:
+        return None
+    script = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "market" / "scripts" / "exchange_price.py"
+    try:
+        res = subprocess.run([sys.executable, str(script), *names], capture_output=True, encoding="utf-8", timeout=9)
+        out = res.stdout.strip() or f"failed: {res.stderr.strip()[-200:]}"
+    except (OSError, subprocess.TimeoutExpired) as e:
+        out = f"failed ({type(e).__name__}): run exchange_price.py of skill `market` before stating a price"
+    return "Exchange price (the only price to quote; sell for the currency in the SELL line, never `econ price`):\n" + out
+
+
 def main() -> None:
     antigravity = "--antigravity" in sys.argv
     if_stale = "--if-stale" in sys.argv
@@ -676,6 +696,8 @@ def main() -> None:
         except Exception as e:  # hook must never block a session
             facts = [f"Item facts failed: {e}"]
         text = "\n".join(filter(None, [text, ITEM_REMINDER, next_line, *facts]))
+    if if_stale and "Item Class:" in prompt:
+        text = "\n".join(filter(None, [text, format_exchange_prices(prompt)]))
 
     if antigravity:
         if text:
