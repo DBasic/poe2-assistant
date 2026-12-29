@@ -41,6 +41,7 @@ The plan is a good default, not the limit: the user wants to see the alternative
    - `popular N/10`: 3 or more of the similar players have it (none saved → no such label). They are level 90+, so say when a node is too early.
    - `find`: your own, not in the plan and taken by fewer than 3. `why` says what it beats and why it suits this character. Nothing beats the plan → no `find`, say so in the tab `note`; never invent one.
    - `far`: more than 7 points away and worth walking to, in the plan or not.
+5. From level 93 a point takes days: «Взяти» holds only steps within the near horizon (`# Passives` → `Horizon`), even for plan nodes. Look for a taken node worth less and offer moving its points; measure both sides, EHP included.
 
 Done when all three sources (plan, popular, your own look) were weighed, and each step says what the node gives and what for.
 
