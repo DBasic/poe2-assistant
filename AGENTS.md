@@ -127,6 +127,7 @@ Files belong in `user/builds/<build>/filters/` and `planner/` (the user left the
 - File added, renamed or deleted → update the tree in `docs/structure.md` (and the Project map above, if it names the file) in the same change. A note in `user/` is linked from `user/my-build.md` instead. Shared notes never link to `user/` and hold nothing about one character or build.
 - Note header and table of contents: as in `mechanics/temple-of-atziri.md` (`Навігація:` of 3–4 links; numbered `> [!summary] Зміст` callout).
 - Task done: run `py scripts/check_docs.py`, fix what your change caused, then commit.
+- Commit only your own changes, here and in `user/`: `git status` first, then `git commit -- <your files>`, never `-a` or `add .` (another session may be editing the same repo). A file that also holds someone else's edits → tell the user.
 - The commit message ends where the message ends: no `Co-Authored-By`, no `Generated with …`, no tool attribution, no emoji.
 - Issues at session start that you did not cause: tell the user once and offer to fix; `progress.md` goals change only with the user.
 </important>
