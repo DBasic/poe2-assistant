@@ -1,11 +1,11 @@
 """Sale price of Currency Exchange items (runes, alloys, currency, essences...) from the exchange's own hourly data.
 
 poe.ninja and `econ price` give a daily average that lags behind a spike or a crash. This prints, per item and payment
-currency, the average of the last complete hours, so the trend is visible. The current hour is never published: the
+currency, the average of the last complete hours, so the trend is visible, and the currency to sell for. The current hour is never published: the
 in-game "Market Ratio" outranks this.
 
 Usage (relative to the market skill directory):
-  py scripts/exchange_price.py "Rune of Renown" "6x Armourer's Scrap" ...   # Nx = also the value of the whole stack
+  py scripts/exchange_price.py "Rune of Renown" "6x Armourer's Scrap" ...   # Nx = how many are sold at once
 Exit 1 = an unknown name or no data from the server.
 """
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import re
 import sqlite3
 import sys
@@ -26,6 +27,8 @@ from poe2_status import POE2BRAIN_DB, SNAPSHOT
 
 URL = "https://web.poecdn.com/api/currency-exchange/poe2/{}"
 HOURS = 4
+LIQUID = 0.2  # a currency with fewer sales than this share of the busiest one is too slow
+CLOSE = 0.9    # payouts this near the best one count as equal: the currency with more sales wins
 CUR = "Metadata/Items/Currency/"
 PAY = {"ex": CUR + "CurrencyAddModToRare", "chaos": CUR + "CurrencyRerollRare", "div": CUR + "CurrencyModValues"}
 
@@ -75,18 +78,29 @@ def main() -> int:
             failed = True
             continue
         print(f"\n{name}")
-        last = []
+        n = int(qty or 1)
+        offers, small = [], []
         for cur, pay in PAY.items():
             row = [next((t for i in ids if i != pay and (t := trades(m, i, pay))), None) for _, m in hours]
             if any(row):
                 print(f"  {cur:5} " + " | ".join(f"{h} " + (f"{t[0]:.3g} ({t[1]} sold)" if t else "-") for (h, _), t in zip(hours, row)))
             if row[-1] and rate[cur]:
-                last.append((row[-1][0] * rate[cur] * row[-1][1], row[-1][1]))
-        if last:
-            one = sum(v for v, _ in last) / sum(n for _, n in last)
-            print(f"  last hour, all pairs: ~{one:.3g} ex each" + (f", {qty} = ~{one * int(qty):.3g} ex" if qty else ""))
+                price, sold = row[-1]
+                orbs = int(price * n + 0.05)  # orders are in whole orbs
+                if orbs:
+                    offers.append((orbs * rate[cur], sold, orbs, cur))
+                else:
+                    small.append(f"{cur}: 1 orb needs {math.ceil(1 / price)} pcs")
+        if offers:
+            liquid = [o for o in offers if o[1] >= LIQUID * max(x[1] for x in offers)]
+            top = max(o[0] for o in liquid)
+            value, sold, orbs, cur = max((o for o in liquid if o[0] >= CLOSE * top), key=lambda o: o[1])
+            print(f"  SELL {n} pcs FOR {orbs} {cur} (~{value:.3g} ex, {sold} sold last hour)" + "".join(
+                f"; else {o[2]} {o[3]} (~{o[0]:.3g} ex, {o[1]} sold)" for o in offers if o[3] != cur))
         else:
-            print("  no trades in the last hour: price uncertain")
+            print("  no trades in the last hour for this amount: price uncertain")
+        if small:
+            print("  too few for " + ", ".join(small))
     return int(failed)
 
 
