@@ -295,14 +295,13 @@ def uncut(stash: dict, kind: str) -> dict[int, int]:
     return {int(m[1]): n for k, n in (stash.get("uncut_gems") or {}).items() if (m := re.fullmatch(rf"Uncut {kind} Gem \(Level (\d+)\)", k))}
 
 
-# sockets a skill gem has now -> orb that opens the next one
-SOCKET_ORBS = {2: "Lesser Jeweller's Orb", 3: "Greater Jeweller's Orb", 4: "Perfect Jeweller's Orb"}
+# orb -> sockets it SETS on a gem with fewer, whatever the gem has now: one Perfect takes 2 straight to 5 (https://poe2db.tw/us/Perfect_Jewellers_Orb)
+SOCKET_ORBS = {"Lesser Jeweller's Orb": 3, "Greater Jeweller's Orb": 4, "Perfect Jeweller's Orb": 5}
 
 
-def next_socket(skill: dict, stash: dict) -> tuple[str, int] | None:
-    """(orb that opens the next socket, how many are in stash); None at 5 sockets."""
-    orb = SOCKET_ORBS.get(int(skill.get("sockets") or 0))
-    return (orb, stash["currency"].get(orb, 0)) if orb else None
+def socket_orbs(skill: dict, stash: dict) -> list[tuple[str, int]]:
+    """[(orb that adds sockets to this gem, how many are in stash)], cheapest first; empty at 5 sockets."""
+    return [(o, stash["currency"].get(o, 0)) for o, n in SOCKET_ORBS.items() if n > int(skill.get("sockets") or 0)]
 
 
 def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, planner: build_info.Plan, level: int, cand: dict) -> list[str]:
@@ -315,7 +314,7 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
     names = {i.split("/")[-1]: (n, tier, c) for i, n, tier, c in con.execute("select id, name, uncut_gem_tier, color from gems where is_live_poe2 = 1")}
     final = {names.get(sk["id"].split("/")[-1], ("?",))[0] for sk in build_info.plan(build_info.final()).skills}
     peers = [{s["name"]: len(s.get("supports") or []) for s in load(f)["skills"]} for f in sorted(PEERS.glob("*.json")) if not f.name.startswith("_")]
-    out.append("Jeweller's Orbs in stash: " + ", ".join(f"{o} x{stash['currency'].get(o, 0)}" for o in SOCKET_ORBS.values())
+    out.append("Jeweller's Orbs in stash: " + ", ".join(f"{o} x{stash['currency'].get(o, 0)}" for o in SOCKET_ORBS)
                + ". A Greater or Perfect one with a skill below to use it is a step on the card")
     for s in snap["skills"]:
         name, lvl = s["name"], int(s.get("level") or 0)
@@ -325,9 +324,9 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
         if not row:
             out.append(head + ": granted by an item or the ascendancy, no uncut gem")
             continue
-        if orb := next_socket(s, stash):
+        if orbs := socket_orbs(s, stash):
             more = sum(p.get(name, 0) > int(s["sockets"]) for p in peers)
-            head += f", next socket: {orb[0]} ({orb[1]} in stash)" + (f", {more}/{len(peers)} similar players have more supports than its sockets" if peers else "")
+            head += ", more sockets by ONE of: " + ", ".join(f"{o} -> {SOCKET_ORBS[o]} ({k} in stash)" for o, k in orbs) + (f", {more}/{len(peers)} similar players have more supports than its sockets" if peers else "")
         if name not in tables:
             out.append(head + ": NO LEVEL TABLE, upgrade gain unknown")
             continue
@@ -508,7 +507,8 @@ def pob_section(snap: dict, stash: dict, cand: dict) -> tuple[list[str], dict[st
             edit = {"skill": name, "gem": out, "op": "replace_support", "support": new} if out else {"skill": name, "gem": new, "op": "add_support"}
             text = f"[gem:{name}]: замінити [gem:{out}] на [gem:{new}]" if out else f"[gem:{name}]: поставити [gem:{new}]" + ("" if free > 0 else " у новий сокет")
             draft = {"text": text, "why": why}
-            orb = None if out or free > 0 else next_socket(skills[name], stash)
+            orbs = [] if out or free > 0 else socket_orbs(skills[name], stash)
+            orb = next((x for x in orbs if x[1]), orbs[0] if orbs else None)
             if orb:
                 why += f" Сокет: 1 із {orb[1]} [cur:{orb[0]}]." if orb[1] else f" Сокет: бракує [cur:{orb[0]}]."
                 draft["why"] = why
