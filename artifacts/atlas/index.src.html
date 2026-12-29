@@ -250,7 +250,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-
 <section id="tree" data-title="Дерево Атласу">
  <h2>Дерево Атласу</h2>
  <p class="sum"><code>Ctrl + U</code>. Основне дерево Generic: 81 вузол, 75 очок. Плюс 6 сабдерев ліг-механік.</p>
- <p class="wr">Вкладені очки не респекаються. Перемикати можна лише варіанти в <span class="t" tabindex="0" data-tip="Choice-вузол — вузол із кількома варіантами. Вибір можна змінювати, очко — ні.">choice-вузлах</span>.</p>
+ <p class="wr">Вкладені очки не респекаються. Перемикати можна лише варіанти в <span class="t" tabindex="0" data-tip="Choice-вузол — вузол із кількома варіантами. Вибір можна змінювати, очко — ні.">choice-вузлах</span>. У сабдеревах ліг-механік очки теж не респекаються, але їх вистачить на все дерево.</p>
 
  <h3>Перші 22 очки (T1–T5), по порядку</h3>
  <p>Порядок Fubgun: спершу Shrines → Strongboxes і Essence → Rogue Exiles, Summoning Circles і Spirits в останню чергу. Вузли — з дерева Starter, шлях від старту перевірено в poe2brain. Кожен вузол бери в тому порядку, як написано.</p>
@@ -449,7 +449,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-
    <thead><tr><th>Сабдерево</th><th>Вибори</th></tr></thead>
    <tbody>
     <tr><td>Abyss</td><td>Balance of Power: Amanamu · Vile Treasures: Omens · Lord of the Pit: Proliferation <span class="nv">(фракція = тип скринь: Amanamu — Armour, Ulaman — Currency, Kurgal — Weapons. В 1.0 омени Amanamu падають лише з шансом)</span></td></tr>
-    <tr><td>Breach</td><td>Breeding Program: Lavish Fruit · Shape the Chains: Empower Rares · Tear Open the Rift: Major Breach · Sole Purpose: Versatility</td></tr>
+    <tr><td>Breach</td><td>Breeding Program: Lavish Fruit · Shape the Chains: Empower Rares <span class="nv">(+30% Effectiveness рідкісних Breach-монстрів; інші варіанти: −20% Pack Size і +20% Effectiveness усіх Breach-монстрів або +15% Pack Size)</span> · Tear Open the Rift: Major Breach · Sole Purpose: Versatility</td></tr>
     <tr><td>Delirium</td><td>Recurring Nightmares: Always the Same</td></tr>
     <tr><td>Ritual</td><td>Traveller's Woe: Tainted · Invigorated Sacrifices: Contrition</td></tr>
     <tr><td>Expedition</td><td>Cultivate the Sea: Forest (найпростіше; Grass дає лише 20%) · Expanding Territory: Remnants · Calculated Investment: Quantity · Steady Development: Remnants · Strategic Advantage: Speed · Double or Nothing: Double</td></tr>
@@ -492,11 +492,11 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-
 
 <section id="masters" data-title="Майстри Атласу">
  <h2>Майстри Атласу</h2>
- <p class="sum">Окремі гілки бонусів до всіх мап. Робити останніми.</p>
+ <p class="sum">Окремі гілки бонусів до всіх мап. Робити останніми. Активний лише один майстер, вибори кожного зберігаються. Майстра й вибори можна безкоштовно міняти перед кожною мапою.</p>
  <div class="scroll"><table class="stack">
   <thead><tr><th>Майстер</th><th>Як відкрити й прокачати</th></tr></thead>
   <tbody>
-   <tr><td><b>Hilda</b><br><span class="nv">найшвидша</span></td><td>Hilda's Campsite біля старту → 4 Great Beast на мапах, які вона позначить: 1-й без вимог, далі Waystone T5+, T10+, T15+. Вибори для більшості страт: <code>Breeding Season</code> (більше рарів), <code>Mighty Prey</code> (25% на Powerful Map Boss), <code>Ancient Inscriptions</code> (+8% ефекту таблеток за кожен різний тип). Міняти вибори можна безкоштовно.</td></tr>
+   <tr><td><b>Hilda</b><br><span class="nv">найшвидша</span></td><td>Hilda's Campsite біля старту → 4 Great Beast на мапах, які вона позначить: 1-й без вимог, далі Waystone T5+, T10+, T15+. Вибори для більшості страт: <code>Breeding Season</code> (більше рарів), <code>Mighty Prey</code> (25% на Powerful Map Boss), <code>Ancient Inscriptions</code> (+8% ефекту таблеток за кожен різний тип).</td></tr>
    <tr><td><b>Doryani</b><br><span class="nv">3–4 очки швидко</span></td><td>+1 очко за кожен Corrupted Nexus (перші 3 зазвичай біля старту); 4-те — The Immured Fury у Cleansed-мапі.</td></tr>
    <tr><td><b>Jado</b></td><td>Anomaly-мапа Sealed Vault біля Ancient Gateway → решта Anomaly-мап. 4 боси Anomaly = повна гілка.</td></tr>
   </tbody></table></div>
@@ -533,7 +533,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-
    <li>Мапа йде в реальному часі, ~30–60 хв плюс дорога, зокрема офлайн.</li>
   </ol><ul>
    <li><b>Лут</b> відповідає Waystone і таблеткам, але без золота, Forgemarks і Bloodvials.</li>
-   <li><b>Втрати</b> приблизно дорівнюють Power, який вимагає мапа. Після 1.0.1 база T15 — 1 219; Waystone додає свій Waystone Drop Chance (з +90% — близько 2 316), таблет — близько 10% бази за мод (<a href="https://poexile.com/factions/guide/commanders/">poexile</a>). Замір у грі: мапа T15 з одним таблетом забрала 2 749 із 19 585 Power, по 12–17% бійців із кожного стека.</li>
+   <li><b>Втрати</b> приблизно дорівнюють Power, який вимагає мапа. Після 1.0.1 база T15 — 1 219; Waystone додає свій Waystone Drop Chance (з +90% — близько 2 316), таблет — близько 10% бази за мод (<a href="https://poexile.com/factions/guide/commanders/">poexile</a>). Заміри в грі: три мапи T15 з одним таблетом забрали по 2 645–2 749 Power, близько 14% армії командира; окремі стеки втратили 9–20% бійців.</li>
    <li><b>Таблетки:</b> гравці кажуть, що стабільно працює лише перший слот, тож починай з однієї дешевої. Expedition приносить Verisium Alloys.</li>
    <li><b>Захист замку:</b> <code>Station a Commander</code> → <code>Dispatch</code>, коштує Supplies.</li>
    <li><b>Зникли квадрати, а Waystone лишився на курсорі (баг):</b> поверни його в інвентар і відкрий Атлас заново.</li>
