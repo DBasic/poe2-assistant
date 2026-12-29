@@ -150,6 +150,9 @@ updated: "2026-12-25"
 | 3 | `Call of the Spirits`: Possessed Unique 0,5% за empowerment випускає духів · `Ancient Inscriptions`: +8% ефекту explicit-модів Tablets за кожен різний тип · `Lethal Adaptation`: +40% Effectiveness Unique Monsters з модами |
 | 4 | `Patient Battue`: 25%, що 1 Rare стане Map Boss, 5% — ще 3 · `Gutting and Skinning`: 5% на додатковий Unique з Pinnacle Boss, 1% з Unique Monsters · `Claimed Territories`: 45%, що `Overlord's Influence` і `Overlord's Domain` додадуть удвічі більше контенту |
 
+- `Claimed Territories` діє лише через вузли `Overlord's Influence` (+1 Strongbox, Shrine або Azmeri Spirit) і `Overlord's Domain`, а вони працюють тільки на мапах із Powerful Map Boss, area level 70+ ([poe2db](https://poe2db.tw/us/Overlords_Influence)).
+- Баг, через який шанс `Mighty Prey` і `Patient Battue` не спрацьовував, виправлено в 0.5.4b ([патчноут](https://patchbot.io/games/path-of-exile-2/articles/726-054b-patch-notes), 02.07.2026).
+
 ---
 
 ## 6. Орієнтири виживаності та DPS по етапах (`poe2brain` `wiki milestones`, 1.0)
