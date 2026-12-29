@@ -30,7 +30,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 | **Sell check** | Item(s) pasted to learn the sale value («на продаж», «скільки вартує», or several items without words) | Only the «Sell check» section | Table with one verdict per item |
 | **My lots** | «перевір мої лоти», «що зі старими лотами», what to reprice or take down | Only the «My lots» section | Table with one verdict per lot older than 2 days |
 | **Resources** | Buy/compare essences, runes, orbs, omens, uncut gems, catalysts | 1 → 3 (Resources) | Concise plain text (all tiers + alternatives) |
-| **Reward choice** | Runeshape Combinations screenshot, or which reward / rune to take and sell | Only `scripts/exchange_price.py` on every reward shown; what each does: `mechanics/runes-and-verisium.md` §5 | One pick per remnant with its price, the currency to sell it for and the order in whole orbs (rank by the `SELL` lines); update the prices in §5 |
+| **Reward choice** | Runeshape Combinations screenshot, or which reward / rune to take and sell | Only `scripts/exchange_price.py` on every reward shown; what a rune does: `poe2 wiki augment`; skills and supports are not on the exchange: Trade2 prices in `mechanics/runes-and-verisium.md` §5 | One pick per remnant with its price, the currency to sell it for and the order in whole orbs (rank by the `SELL` lines). Prices are not written to any note: `mechanics/runeshapes.md` is generated |
 | **Post-purchase** | User just bought or equipped an item | 1 (refresh snapshot) → 7 | Reconcile numbers before next advice |
 
 ## Sell check
