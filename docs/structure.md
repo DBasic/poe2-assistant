@@ -62,6 +62,7 @@ PoE2/
 │  ├─ delirium.md                  Delirium: хід події в мапі, смуга, осколки, боси, Grand Mirror
 │  ├─ temple-of-atziri.md          Temple of Atziri: кристали, консоль Xipocado, Restricted Rooms і медальйони
 │  ├─ runes-and-verisium.md         звідки руни (тири за рівнем локації), Verisium Remnants, Runeforging
+│  ├─ runeshapes.md                 [auto] усі Runeshape Combinations за категоріями з орієнтовною ціною (build_runeshapes.py)
 │  └─ atlas-and-maps.md             Атлас 1.0 (Generic + 6 піддерев), Waystones, Precursor Fortress, орієнтири T1–T15
 ├─ user/character/
 │  ├─ snapshot.json                 [auto] живий персонаж із poe.ninja (update_snapshot.py)
@@ -102,6 +103,7 @@ PoE2/
 │  ├─ extract_build.py              raw/mobalytics/*.json → user/builds/<build>/*.md (аргумент — тека білда; без нього активний)
 │  ├─ fetch_modifiers.py            poe2db.tw → crafting/modifiers.md + crafting/modifiers/*.md
 │  ├─ build_anoints.py              база poe2brain → crafting/anoints-all.md
+│  ├─ build_runeshapes.py           poe2db.tw + ціни Currency Exchange → mechanics/runeshapes.md
 │  ├─ pob_calc.py                   паралельні розрахунки PoB із кешем (стартує у фоні після снепшота й стеша)
 │  ├─ fetch_gems.py                 poe2db.tw → raw/gem-levels.json (сам оновлюється з advice_facts.py)
 │  ├─ ninja_fetch.js                знімає персонажа з poe.ninja у браузері → ninja-*.json
@@ -134,6 +136,7 @@ PoE2/
 |---|---|
 | `py scripts/fetch_modifiers.py` | перебудовує `crafting/modifiers.md` і `crafting/modifiers/` з poe2db.tw |
 | `py scripts/build_anoints.py` | перебудовує `crafting/anoints-all.md` з бази poe2brain |
+| `py scripts/build_runeshapes.py` | перебудовує `mechanics/runeshapes.md`: комбінації з poe2db.tw, ціни з Currency Exchange за добу |
 | `py scripts/fetch_gems.py` | перебудовує `raw/gem-levels.json`; `advice_facts.py` запускає його сам для нового скіла або після `last_patch` у `patches/1.0.md` |
 | `py scripts/build_atlas_page.py` | `artifacts/atlas/index.src.html` → `index.html` (не в git). Правити лише `index.src.html`: іконки — плейсхолдери, білди Genesis Tree — масив `builds`, граф — `genesis.json`. Після збірки оновити опубліковану копію, якщо вона є в `user/my-build.md` |
 | `py scripts/identify_stash.py --test` | перевіряє розпізнавання на `data/stash-icons/fixtures/` |
