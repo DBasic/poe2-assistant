@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T01:24:10+00:00",
+  "fetched_at": "2026-12-29T02:57:36+00:00",
   "source": "https://poe2conquerors.com/stronghold/",
   "factions": {
     "ezomyte": {
@@ -94,9 +94,10 @@
           "troop_id": "adventurer",
           "troop": "Adventurer",
           "power": 9,
-          "total_supplies": 15200,
+          "total_supplies": 20700,
           "buildings": [
             "Tavern I",
+            "Tavern II",
             "Adventurer's Guild"
           ],
           "gold_per_unit": 34
@@ -239,7 +240,7 @@
         {
           "building": "Adventurer's Guild",
           "cost": 12200,
-          "total_incl_earlier_levels": 15200,
+          "total_incl_earlier_levels": 20700,
           "what_it_does": "Those who seek glory gather here. Allows Ezomyte Cleavers to be trained into Adventurers."
         },
         {

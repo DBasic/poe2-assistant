@@ -136,6 +136,15 @@ def parse_stronghold(faction: str, page_html: str) -> dict:
                     entry[key] = num if (num is not None and re.fullmatch(r"[\d,.\-]+", val)) else val
                 buildings.append(entry)
 
+    # Site error: in game Adventurer's Guild also needs Tavern II (Supplies left after the chain, 2026-12-29).
+    if faction.lower() == "ezomyte":
+        tavern2 = next(b["cost"] for b in buildings if b["building"] == "Tavern II")
+        for u in troop_unlocks:
+            if u["buildings"] == ["Tavern I", "Adventurer's Guild"]:
+                u["buildings"].insert(1, "Tavern II")
+                u["total_supplies"] += tavern2
+                next(b for b in buildings if b["building"] == "Adventurer's Guild")["total_incl_earlier_levels"] += tavern2
+
     return {
         "faction": faction.capitalize(),
         "troop_unlocks": troop_unlocks,
