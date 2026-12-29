@@ -587,6 +587,16 @@ def atlas_section(con: sqlite3.Connection, stash: dict, log: str) -> list[str]:
     for n in todo[:5]:
         nid, stats, tree, conn = next((x for x in by_name[n] if x[2] == "Generic"), by_name[n][0])
         out.append(f"  {n} [{tree}{', adjacent to a taken node' if taken_ids & set(conn) else ''}]: {'; '.join(stats)}".replace("\n", " "))
+    # The log names a node without its tree id: of same-name nodes nobody can tell which are taken, so they are counted
+    sure = {x[0] for n in set(taken) for x in by_name[n] if taken.count(n) >= len(by_name[n])}
+    out.append("Open Atlas nodes (next to a taken one; the game may still ask for a boss or a quest):")
+    for n, same in sorted(by_name.items(), key=lambda kv: (kv[1][0][2], kv[0])):
+        free = [x for x in same if x[1] and x[0] not in sure and sure & set(x[3])]
+        if free:
+            twins = f", {taken.count(n)} of {len(same)} with this name taken" if len(same) > 1 else ""
+            out.append(f"  {n} [{free[0][2]}{twins}]: {'; '.join(free[0][1])}".replace("\n", " "))
+    empty = sorted({x[2] for v in by_name.values() for x in v} - {x[2] for n in taken for x in by_name[n]})
+    out.append(f"Subtrees with nothing taken: {', '.join(empty) or '-'}")
     out.append("Not visible in the data: completed fortress maps, free Atlas points, map layout (needs a screenshot)")
     return out
 
