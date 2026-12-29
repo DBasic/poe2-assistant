@@ -143,7 +143,7 @@ updated: "2026-12-25"
 
 **Hilda's Hunting, вибори** ([poe2db](https://poe2db.tw/us/Hildas_Hunting)). Очко дає кожен із 4 Great Beast: 1-й без вимог, далі Waystone T5+, T10+, T15+ ([poe2wiki](https://www.poe2wiki.net/wiki/Hilda)). Очко відкриває наступний ряд, але його можна витратити й у вже відкритому; міняти майстра та вибори можна безкоштовно ([ConquestCapped, 27.12](https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/)).
 
-| Ряд | Вибори зліва направо |
+| Ряд | Вибори (порядок іконок у грі інший: у 2-му ряду ліва — `Soul Eaters`; шукати за назвою) |
 |---|---|
 | 1 | `Breeding Season`: +15% Rare Monsters, +25% шанс модів на них · `Mighty Prey`: 25%, що Map Boss стане Powerful · `Contagious Carrion`: 25%, що Essence перейде на Unique Monster |
 | 2 | `Dangerous Game`: Rogue Exile з шансом 20% тікає на сусідню мапу й покращує спорядження · `Soul Eaters`: +2% Effectiveness боса за 100 Power убитих монстрів · `Will of the Draíocht`: Azmeri Spirits не вселяються в Rare |
