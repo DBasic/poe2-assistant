@@ -1,6 +1,6 @@
 ---
 name: market
-description: "Use when the user asks about the trade market (маркет, трейд): an upgrade or price check, a pasted trade link or listing, an item they just bought on trade, their own trade listings (мої лоти, старі лоти, що не продається), or dropped items pasted to check for sale (продати, скільки вартує)."
+description: "Use when the user asks about the trade market (маркет, трейд): an upgrade or price check, a pasted trade link or listing, an item they just bought on trade, their own trade listings (мої лоти, старі лоти, що не продається), dropped items pasted to check for sale (продати, скільки вартує), or a choice between rewards by price (Runeshape Combinations screenshot)."
 ---
 
 # market
@@ -13,7 +13,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 - **DEX/Accuracy inflates PoB campaign DPS** — Dexterity gives only +6 Accuracy (no damage), evaluated by PoB against a level 82 enemy. Remove what the build does not scale (session-start `Build` line) before ranking damage, DEX/Accuracy too unless the build turns them into damage; list hit chance separately.
 - **Currency Exchange items return 0 on `--securable`** — use `--status available` or exchange rates; never recommend a craft route with an unpriced essence without flagging it.
 - **Trade2 `price_asc` without `--currency` can sort 1 Chaos ahead of 1 Exalted** (stale internal ratios) — whenever default `price_asc` starts in Chaos, also check `--currency exalted`.
-- **Currency Exchange average ≠ what the user gets:** poe.ninja / poe2db values average instant buys and instant sells. To price a sale, read the last hours of `https://web.poecdn.com/api/currency-exchange/poe2/<unix hour>` per pair: `volume_traded`, `lowest_ratio` (instant-sell floor), and stock on both sides. Little payment stock = no buyers: give an own-order price in whole orbs and say it may wait. An in-game «Market Ratio» from the user outranks any site.
+- **Currency Exchange average ≠ what the user gets:** never price a sale or a reward choice from `econ price` or poe.ninja (daily average). Run `py scripts/exchange_price.py "<name>" "6x <name>" ...`: hourly trades per currency. Name the currency where most units sell, say if the price is falling, and call it an average: an instant sale pays less. An in-game «Market Ratio» from the user outranks any site: ask for it before advising to list or hold a lot. Few or no sales = price uncertain: give an own-order price in whole orbs and say it may wait.
 - ⛔ **Hard rule (`--fetch-sample`):** never build a card solely from `--fetch-sample` JSON — it omits live gold fees and real sockets/weapon props (read them via `preview_evaluate` in step 4).
 - ⛔ **Hard rule (buying & user tabs):** never buy (the user clicks; «Travel to Hideout» is a session-token button, not a link), and never touch a browser tab the user controls.
 - ⛔ **Hard rule (rate limit):** on a GGG rate limit, stop and report immediately; never retry in a loop.
@@ -30,6 +30,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 | **Sell check** | Item(s) pasted to learn the sale value («на продаж», «скільки вартує», or several items without words) | Only the «Sell check» section | Table with one verdict per item |
 | **My lots** | «перевір мої лоти», «що зі старими лотами», what to reprice or take down | Only the «My lots» section | Table with one verdict per lot older than 2 days |
 | **Resources** | Buy/compare essences, runes, orbs, omens, uncut gems, catalysts | 1 → 3 (Resources) | Concise plain text (all tiers + alternatives) |
+| **Reward choice** | Runeshape Combinations screenshot, or which reward / rune to take and sell | Only `scripts/exchange_price.py` on every reward shown; what each does: `mechanics/runes-and-verisium.md` §5 | One pick per remnant with its price; update the prices in §5 |
 | **Post-purchase** | User just bought or equipped an item | 1 (refresh snapshot) → 7 | Reconcile numbers before next advice |
 
 ## Sell check

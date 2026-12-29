@@ -42,6 +42,7 @@ PoE2/
 │     ├─ render_market.py           user/character/market.json → market.html (картка для html_render)
 │     ├─ market_budget.py           ліквідний бюджет зі stash.json за живим курсом + валюти пошуку
 │     ├─ sell_check.py              ціна швидкого продажу вставлених предметів
+│     ├─ exchange_price.py          погодинні ціни Currency Exchange (руни, Alloy, валюта)
 │     └─ my_lots.js                 власні лоти, старші за 2 дні, з трейду в браузері → my-lots.txt для sell_check.py
 ├─ .agents/skills/setup/SKILL.md   скіл setup: профіль, перший снепшот, білд, новий персонаж
 ├─ user/                            особисте: не в цьому репо (.gitignore), власна історія git лише на цьому ПК

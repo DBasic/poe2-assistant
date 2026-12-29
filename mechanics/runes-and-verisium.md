@@ -57,15 +57,15 @@ updated: "2026-12-29"
 
 ## 5. Runeshape-комбінації (цінність нагород)
 
-Живий довідник нагород із Verisium Remnants (поповнюється в міру зустрічей). Ціни — орієнтир ліги **Conquerors of Wraeclast (1.0)**; для продажу на Currency Exchange важлива й ліквідність (наявність ордерів покупців).
+Живий довідник нагород із Verisium Remnants (поповнюється в міру зустрічей). Ціни — орієнтир ліги **Conquerors of Wraeclast (1.0)**; для продажу на Currency Exchange важлива й ліквідність (наявність ордерів покупців). Рядки з датою 29.12 — середнє за останню годину торгів за всіма валютами.
 
 | Нагорода | Категорія / довжина | Що це | Ціна на продаж (26.12) | Пріоритет вибору |
 |---|---|---|---|---|
 | **1× Uhtred's Saga** | Saga / Omen (6 рун) | Omen в інвентарі: наступний Logbook гарантує боса Uhtred | **11 c** | **Брати** (дорожче за 3× Greater Chaos) |
-| **1× Rune of Renown** | Ancient-руни (4 руни) | Рукавиці: +50% Glory generation | **5,7 c** (29.12, падає після стрибка; миттєво 50 ex) | **Брати** (дорожче за Foundations) |
+| **1× Rune of Renown** | Ancient-руни (4 руни) | Рукавиці: +50% Glory generation | **110 ex** (29.12, падає; миттєво 50 ex) | **Брати** (дорожче за Foundations) |
 | **3× Greater Chaos Orb** | Валюта (6 рун) | Крафт-валюта (по 3 c за шт.) | **9 c** (за 3 шт.) | Брати, якщо немає Uhtred's Saga чи дорожчого |
 | **1× Perfect Orb of Augmentation** | Валюта (5 рун) | Крафт-орб (високий тир моду на Magic) | **5 c** | **Брати** (топ пулу, дорожче за 3× Chaos) |
-| **1× Rune of Foundations** | Ancient-руни (4 руни) | Броня: +30 Armour / +30 Evasion / +10 ES | **4,8 c** (89 ex, 29.12) | **Брати**, якщо немає Renown |
+| **1× Rune of Foundations** | Ancient-руни (4 руни) | Броня: +30 Armour / +30 Evasion / +10 ES | **77 ex** (29.12) | **Брати**, якщо немає Renown |
 | **3× Chaos Orb** | Валюта (5 рун) | Базова валюта | **3 c** | Запасний (слабше за Perfect Aug) |
 | **2× Runic Alloy** | Валюта / Alloy (3 руни) | 2× Rare: -1 мод, +1 Runic-мод (по ~15 ex / шт.) | **3 c** (за 2 шт.) | **Брати** (топ пулу Alloy, ще й 3 руни) |
 | **1× Rune of the Hunt** | Ancient-руни (4 руни) | Чоботи: +8% Movement Speed у спринті; Sceptre: +30% шкоди Companions | **28 ex** (28.12) | **Брати** (краще за Liberation / Accumulation / Control) |
@@ -76,27 +76,27 @@ updated: "2026-12-29"
 | **1× Courtesan Mannan's Rune of Cruelty** | Унікальні руни (5 рун) | Рукавиці: +20% Magnitude of Damaging Ailments | **2 c** (або 10 ex) | **Брати** (краще за Lady Hestra) |
 | **1× Perfect Orb of Transmutation** | Валюта (5 рун) | Крафт-орб (високий тир моду на Normal) | **1 c** (або 18 ex) | Слабше за Perfect Aug / 3× Chaos |
 | **1× Rune of Liberation** (до 1.0 Rune of Acrobatics) | Ancient-руни (4 руни) | Зброя: +1 Charm Slot; чоботи: +0.3 м до перекату | **17 ex** (28.12) | Слабше за Hunt |
-| **1× Rune of Reach** | Ancient-руни (4 руни) | Шолом/Wand/Staff: Remnants effect/range | **30 ex** (29.12) | Пропускати, якщо є Foundations / Renown |
+| **1× Rune of Reach** | Ancient-руни (4 руни) | Шолом/Wand/Staff: Remnants effect/range | **22 ex** (29.12) | Пропускати, якщо є Foundations / Renown |
 | **1× Mystic Alloy** | Валюта / Alloy (5 рун) | Rare: -1 мод, +1 гарантований Mystic-мод | **1 c** (або 8 ex) | Слабше за Perfect Aug / 3× Chaos |
 | **1× Rune of Accumulation** | Ancient-руни (4 руни) | Рукавиці: +3 Life і +1 Mana за влучання атакою; Crossbow/Bow/Spear: Cold dmg | **8 ex** (28.12) | Слабше за Hunt / Liberation |
-| **1× Expansive Alloy** | Валюта / Alloy (3 руни) | Rare: -1 мод, +1 гарантований Expansive-мод | **8,5 ex** (29.12) | Нарівні з 3× Bauble, але на руну коротше |
+| **1× Expansive Alloy** | Валюта / Alloy (3 руни) | Rare: -1 мод, +1 гарантований Expansive-мод | **15 ex** (29.12) | **Брати** у пулі з Cyclonic Alloy / Baubles |
 | **1× Adaptive Alloy** | Валюта / Alloy (3 руни) | Rare: -1 мод, +1 гарантований Adaptive-мод | **7 ex** | Слабше за 2× Runic / Protective / Prismatic |
 | **1× Chaos Orb** | Валюта (3 руни) | Базова валюта | **1 c** | Брати, якщо немає дорожчого Alloy/руни |
-| **6× Armourer's Scrap** | Валюта (3 руни) | +Quality на броню | **14 ex** (за 6 шт., 29.12) | **Брати** у пулі з Blossom / Splinters / Vitality |
-| **1× Rune of the Blossom** | Ancient-руни (4 руни) | Нагрудник: +50 Spirit, −1 Spirit за кожні 2 рівні | **11 ex** (29.12, мало торгів) | Слабше за 6× Scrap |
-| **1× Ancient Rune of Splinters** | Ancient-руни (4 руни) | Bow: +50% Surpassing-шанс на додатковий снаряд | **11 ex** (29.12, мало торгів) | Слабше за 6× Scrap |
+| **6× Armourer's Scrap** | Валюта (3 руни) | +Quality на броню | **14 ex** (за 6 шт., 29.12) | Коротший і ліквідніший за Blossom, але трохи дешевший |
+| **1× Rune of the Blossom** | Ancient-руни (4 руни) | Нагрудник: +50 Spirit, −1 Spirit за кожні 2 рівні | **20 ex** (29.12) | **Брати** у пулі зі Scrap / Splinters / Vitality |
+| **1× Ancient Rune of Splinters** | Ancient-руни (4 руни) | Bow: +50% Surpassing-шанс на додатковий снаряд | **9 ex** (29.12) | Слабше за 6× Scrap |
 | **4× Armourer's Scrap** | Валюта (2 руни) | +Quality на броню | **9 ex** (за 4 шт., 29.12) | Коротший запасний до 6× Scrap |
-| **1× Rune of Vitality** | Ancient-руни (4 руни) | Зброя: +80 Life; щит: 15 Life за блок | **6 ex** (29.12, майже без торгів) | Слабше за Scrap |
-| **1× Rune of Culmination** | Ancient-руни (4 руни) | Рукавиці: 50% шанс на додаткове Combo | **1,6 ex** (29.12, майже без торгів) | Пропускати |
-| **1× Ancient Rune of Witchcraft** | Ancient-руни (4 руни) | Focus: +40% Curse AoE | **10 ex** (29.12, мало торгів) | Слабше за Foundations / Renown (довго продавати) |
+| **1× Rune of Vitality** | Ancient-руни (4 руни) | Зброя: +80 Life; щит: 15 Life за блок | **8 ex** (29.12) | Слабше за Scrap |
+| **1× Rune of Culmination** | Ancient-руни (4 руни) | Рукавиці: 50% шанс на додаткове Combo | **11 ex** (29.12) | Слабше за 6× Scrap |
+| **1× Ancient Rune of Witchcraft** | Ancient-руни (4 руни) | Focus: +40% Curse AoE | **16 ex** (29.12) | Слабше за Foundations / Renown |
 | **6× Blacksmith's Whetstone** | Валюта (3 руни) | +Quality на бойову зброю | **9 ex** (за 6 шт.) | Слабше за 1 Chaos / Protective Alloy |
 | **Skill L20: Voltaic Barrier** | Runic-скіл L20 (6 рун) | Активний скіл Runic Ward (Lightning wall) | **10 ex** (Trade2) | Лише якщо в Remnant немає Saqawal's Sky / Alloy |
 | **Skill L20: Explosive Transmutation** | Runic-скіл L20 (6 рун) | Активний скіл Runic Ward | **9 ex** (Trade2) | Слабше за Saqawal's Sky |
 | **1× Saqawal's Rune of Erosion** | Saqawal-руни (5 рун) | Шолом: +25% Exposure Effect | **7 ex** | Запасний, якщо немає Sky |
-| **3× Glassblower's Bauble** | Валюта (4 руни) | +Quality на фласки | **9 ex** (за 3 шт., 29.12) | Нарівні з Expansive Alloy |
+| **3× Glassblower's Bauble** | Валюта (4 руни) | +Quality на фласки | **9 ex** (за 3 шт., 29.12) | Слабше за Expansive Alloy |
 | **1× Ancient Rune of Control** | Ancient-руни (4 руни) | Quarterstaff: +50% Immobilisation Buildup | **6 ex** (28.12, майже без торгів) | Слабше за Hunt / Liberation |
 | **1× Swift Alloy** | Валюта / Alloy (4 руни) | Rare: -1 мод, +1 гарантований Swift-мод | **6 ex** | Слабше за 2× Runic / Protective / Prismatic |
-| **1× Cyclonic Alloy** | Валюта / Alloy (4 руни) | Rare: -1 мод, +1 гарантований Cyclonic-мод | **7,7 ex** (29.12) | Слабше за Expansive Alloy (і довше: 4 руни) |
+| **1× Cyclonic Alloy** | Валюта / Alloy (4 руни) | Rare: -1 мод, +1 гарантований Cyclonic-мод | **6 ex** (29.12) | Слабше за Expansive Alloy (і довше: 4 руни) |
 | **1× Saqawal's Rune of Memory** | Saqawal-руни (5 рун) | Шолом: +2% Experience gain | **4 ex** (слабкий попит) | Пропускати |
 | **3× Alchemy / 3× Regal / 2× Exalted / 1× Artificer's Orb** | Дрібна валюта (2–4 руни) | Базова валюта | **1–3 ex** | Пропускати, якщо є Alloy або руни |
 | **1× Warding Rune of Bodyguards / Equinox / Armature / Hollowing / Obsession** | Warding-руни (5 рун) | Руни під Runic Ward | **1–3 ex** (0 покупців) | Пропускати (якщо треба обрати — Bodyguards) |

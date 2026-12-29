@@ -10,7 +10,7 @@ Session-start lines say who plays, on which build and with what: apply every one
 
 | When | Skill |
 |---|---|
-| Trade market (upgrades, lots, prices, gold fees, items just bought); pasted items to price for sale → `Sell check` (market value only; session-start and gear-comparison rules do not apply) | `market` |
+| Trade market (upgrades, lots, prices, gold fees, items just bought); choice between rewards by price (Runeshape Combinations); pasted items to price for sale → `Sell check` (market value only; session-start and gear-comparison rules do not apply) | `market` |
 | Crafting (orbs, omens, abyssal bones, runes, essences, alloys, sockets, quality, forgemarks, bloodvials, anoints, finishing a base, Well of Souls reveals) | `craft` |
 | Next-step action card (`/advice`) | `advice` |
 | First setup of the project, a new build or character; «онови проєкт» | `setup` |
