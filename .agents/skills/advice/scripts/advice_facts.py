@@ -295,6 +295,16 @@ def uncut(stash: dict, kind: str) -> dict[int, int]:
     return {int(m[1]): n for k, n in (stash.get("uncut_gems") or {}).items() if (m := re.fullmatch(rf"Uncut {kind} Gem \(Level (\d+)\)", k))}
 
 
+# sockets a skill gem has now -> orb that opens the next one
+SOCKET_ORBS = {2: "Lesser Jeweller's Orb", 3: "Greater Jeweller's Orb", 4: "Perfect Jeweller's Orb"}
+
+
+def next_socket(skill: dict, stash: dict) -> tuple[str, int] | None:
+    """(orb that opens the next socket, how many are in stash); None at 5 sockets."""
+    orb = SOCKET_ORBS.get(int(skill.get("sockets") or 0))
+    return (orb, stash["currency"].get(orb, 0)) if orb else None
+
+
 def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, planner: build_info.Plan, level: int, cand: dict) -> list[str]:
     have = snap["stats"]["attributes"]
     gear = [*snap["gear"].values(), *(snap.get("weapon_set_1") or {}).values()]
@@ -304,6 +314,9 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
         "Gear bonus: " + (", ".join(f"+{n} {t or 'all'}" for n, t in bonus) or "none") + " (numbers below are the gem's own level, as its in-game tooltip shows them, without this bonus)"]
     names = {i.split("/")[-1]: (n, tier, c) for i, n, tier, c in con.execute("select id, name, uncut_gem_tier, color from gems where is_live_poe2 = 1")}
     final = {names.get(sk["id"].split("/")[-1], ("?",))[0] for sk in build_info.plan(build_info.final()).skills}
+    peers = [{s["name"]: len(s.get("supports") or []) for s in load(f)["skills"]} for f in sorted(PEERS.glob("*.json")) if not f.name.startswith("_")]
+    out.append("Jeweller's Orbs in stash: " + ", ".join(f"{o} x{stash['currency'].get(o, 0)}" for o in SOCKET_ORBS.values())
+               + ". A Greater or Perfect one with a skill below to use it is a step on the card")
     for s in snap["skills"]:
         name, lvl = s["name"], int(s.get("level") or 0)
         row = con.execute("select gem_kind from gems where name = ? and is_live_poe2 = 1 and gem_kind in ('active', 'spirit')", (name,)).fetchone()
@@ -312,6 +325,9 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
         if not row:
             out.append(head + ": granted by an item or the ascendancy, no uncut gem")
             continue
+        if orb := next_socket(s, stash):
+            more = sum(p.get(name, 0) > int(s["sockets"]) for p in peers)
+            head += f", next socket: {orb[0]} ({orb[1]} in stash)" + (f", {more}/{len(peers)} similar players have more supports than its sockets" if peers else "")
         if name not in tables:
             out.append(head + ": NO LEVEL TABLE, upgrade gain unknown")
             continue
@@ -492,8 +508,12 @@ def pob_section(snap: dict, stash: dict, cand: dict) -> tuple[list[str], dict[st
             edit = {"skill": name, "gem": out, "op": "replace_support", "support": new} if out else {"skill": name, "gem": new, "op": "add_support"}
             text = f"[gem:{name}]: замінити [gem:{out}] на [gem:{new}]" if out else f"[gem:{name}]: поставити [gem:{new}]" + ("" if free > 0 else " у новий сокет")
             draft = {"text": text, "why": why}
-            if not lv or (not out and free <= 0):
-                draft = {"status": "wait", "text": text, "why": why + ("" if out or free > 0 else " Потрібен ще один сокет.")}
+            orb = None if out or free > 0 else next_socket(skills[name], stash)
+            if orb:
+                why += f" Сокет: 1 із {orb[1]} [cur:{orb[0]}]." if orb[1] else f" Сокет: бракує [cur:{orb[0]}]."
+                draft["why"] = why
+            if not lv or (orb and not orb[1]):
+                draft = {"status": "wait", "text": text, "why": why}
             jobs.append((f"sup:{name}+{new}" + (f"-{out}" if out else ""), f"{name}: {f'{out} -> ' if out else '+ '}{new}"
                          + ("" if out or free > 0 else " (NO FREE SOCKET)"), {"skill": name, "gem_edits": [edit]}, draft))
     taken = {n for v in snap["passive_ids"].values() for n in v or []}
@@ -601,7 +621,7 @@ def main() -> None:
     snap, stash_file = load(poe2_status.SNAPSHOT), load(poe2_status.STASH)
     if "resistances_ingame_est" not in snap["stats"]:
         sys.exit("ERROR: the snapshot has no in-game resistances: Client.txt held no combat zone yet. Enter one, then refresh the snapshot")
-    stash = stash_file.get("stash") or {}
+    stash = {**(stash_file.get("stash") or {}), "currency": (stash_file.get("currency") or {}).get("items") or {}}
     log = poe2_status.CLIENT_LOG.read_text(encoding="utf-8", errors="replace")
     con = sqlite3.connect(poe2_status.POE2BRAIN_DB)
     state = poe2_status.parse_state()
@@ -624,7 +644,6 @@ def main() -> None:
     if state["endgame"]:
         print("\n# Atlas\n" + "\n".join(atlas_section(con, stash, log)))
     print("\n# Stash")
-    print("currency: " + (", ".join(f"{k} {n}" for k, n in ((stash_file.get("currency") or {}).get("items") or {}).items()) or "none in stash.json"))
     for k, v in stash.items():
         if isinstance(v, dict) and k not in ("uncut_gems", "waystones", "tablets"):
             print(f"{k}: " + ", ".join(f"{n} {c}" for n, c in v.items()))
