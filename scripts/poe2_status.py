@@ -573,7 +573,7 @@ def format_item_facts(prompt: str) -> list[str]:
             "where is_live_poe2 = 1 and ? like '%' || name || '%' order by length(name) desc limit 1", " ".join(it["names"]))
     if not row or it["ilvl"] is None:
         con.close()
-        if it["rarity"] == "Currency":
+        if it["rarity"] in ("Currency", "Gem"):
             return []  # format_exchange_prices covers it
         return [f"Item facts: base or ilvl not recognised for '{' / '.join(it['names'])}': look it up with poe2brain wiki base"]
     base, slug, maxp, maxs, _ = row[0]
@@ -651,7 +651,9 @@ def format_exchange_prices(prompt: str) -> str | None:
     """Hourly Currency Exchange trades of the pasted currency, runes etc., so that a price never comes from a daily average."""
     import subprocess
 
-    items = [it for x in split_pasted_items(prompt) if (it := parse_pasted_item(x)) and it["rarity"] == "Currency"]
+    # Lineage supports are the only gems traded there
+    items = [it for x in split_pasted_items(prompt) if (it := parse_pasted_item(x))
+             and (it["rarity"] == "Currency" or it["rarity"] == "Gem" and re.search(r"\bLineage\b", x))]
     names = list(dict.fromkeys(it["names"][0] for it in items))
     if not names:
         return None
