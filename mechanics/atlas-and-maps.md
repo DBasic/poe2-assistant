@@ -142,7 +142,7 @@ updated: "2026-12-25"
 | **Hilda** | Hilda's Hunting | Hilda's Campsite біля старту → вбити 4 Great Beast на мапах, які вона позначить (вибори — нижче) |
 | **Jado** | Jado's Spycraft | Anomaly-мапа **Sealed Vault** біля Ancient Gateway → далі він веде до решти Anomaly-мап; усі 4 боси Anomaly = повна гілка |
 
-**Hilda's Hunting, вибори** ([poe2db](https://poe2db.tw/us/Hildas_Hunting)). Очко дає кожен із 4 Great Beast: 1-й без вимог, далі Waystone T5+, T10+, T15+ ([poe2wiki](https://www.poe2wiki.net/wiki/Hilda)). Очко відкриває наступний ряд, але його можна витратити й у вже відкритому; міняти майстра та вибори можна безкоштовно ([ConquestCapped, 27.12](https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/)).
+**Hilda's Hunting, вибори** ([poe2db](https://poe2db.tw/us/Hildas_Hunting)). Очко дає кожен із 4 Great Beast: 1-й без вимог, далі Waystone T5+, T10+, T15+ ([poe2wiki](https://www.poe2wiki.net/wiki/Hilda)). Очко відкриває наступний ряд, але його можна витратити й у вже відкритому; активний лише один майстер, вибори кожного зберігаються, міняти майстра та вибори можна безкоштовно перед кожною мапою ([ConquestCapped, 27.12](https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/)).
 
 | Ряд | Вибори (порядок іконок у грі інший: у 2-му ряду ліва — `Soul Eaters`; шукати за назвою) |
 |---|---|
