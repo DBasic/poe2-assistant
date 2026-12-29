@@ -50,7 +50,7 @@ updated: "2026-12-29"
 Кожна гілка коштує 2 очки: малий вузол + вибір одного варіанта ([poe2db](https://poe2db.tw/us/Master_at_Arms), дерево 1.0 у PoB2).
 
 - **Defensive Styles** (малий вузол: 15% increased Armour and Evasion):
-  - **Abundance:** Life Leech переливається понад max Life; 80% less Leech на повному Life.
+  - **Abundance:** Life Leech переливається понад max Life; 80% less Leech на повному Life. Межа — близько 1,5 × max Life ([Definitiv](https://www.youtube.com/watch?v=ioi-Mf0GPaw), до релізу); у грі, 1.0: до ~5000 при 3355 max Life (зі слів гравця).
   - **Restraint:** 0,5% Life Loss від ударів за кожну одиницю Rage (до 50%) втрачається не одразу, а за 4 с; 30% less effects of Rage.
   - **Bait and Switch:** Deflect удару (−40% шкоди), якщо нещодавно не було Deflect; такий Deflect дає Frenzy Charge.
 - **Traditions of Combat** (малий вузол: 15% increased Attack Damage):
