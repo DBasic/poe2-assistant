@@ -52,10 +52,15 @@ updated: "2026-12-29"
 
 ## 2. Спільна підготовка
 
-1. **Основне дерево Атласу** важливіше за гілку механіки: порядок очок — [[atlas-fubgun#3. Дерево основного Атласу: його вибори|за Fubgun]].
-2. **Гілка механіки:** квест і хаб — [[atlas-and-maps#5. Квестові лінії ліг-механік і майстри Атласу|таблиця механік]]. Очки не можна перерозподілити, але з часом вистачить на всю гілку. Тож порядок нижче — це що взяти раніше, а варіанти у вузлах із вибором можна перемикати.
-3. **Waystone T15 на 6 модів** відкриває 3 слоти таблетів, але лишає 0 відроджень. Якщо гинеш, бери менше модів ([[tablet-combos#1. Правила 1.0, які впливають на вибір|правила слотів]]).
-4. **Майстер Атласу** змінюється безкоштовно. Де відкрити — [[atlas-and-maps#5. Квестові лінії ліг-механік і майстри Атласу|там само]].
+| Що | Вимога | Деталі |
+|---|---|---|
+| **Основне дерево Атласу** | прокачати першим: важливіше за гілку механіки | [[atlas-fubgun#3. Дерево основного Атласу: його вибори\|порядок за Fubgun]] |
+| **Гілка механіки** | квест механіки, потім вузли за таблицями нижче | Очки не можна перерозподілити, але з часом вистачить на всю гілку. Варіанти у вузлах із вибором можна перемикати. [[atlas-and-maps#5. Квестові лінії ліг-механік і майстри Атласу\|Квести й хаби]] |
+| **Waystone** | T15, 6 модів | 3 слоти таблетів, але 0 відроджень. Якщо гинеш, бери менше модів: [[tablet-combos#1. Правила 1.0, які впливають на вибір\|правила слотів]] |
+| **Майстер Атласу** | той, що в таблиці фарму | Змінюється безкоштовно. [[atlas-and-maps#5. Квестові лінії ліг-механік і майстри Атласу\|Де відкрити]] |
+
+> [!tip] Таблиці «Що купити»
+> Назва таблета чи Waystone відкриває пошук на трейді, найдешевші лоти зверху. Числа в колонці «Фільтр» уже вставлені в пошук. Де джерело не дає точного числа, стоїть нижня межа ролу або помірний поріг: дорожче не завжди краще. У лоті таблета перевір, скільки зарядів лишилось. У Waystone перевір моди, з якими твій білд не впорається.
 
 | Вузол основного дерева | Легше | Більше луту |
 |---|---|---|
@@ -91,12 +96,22 @@ updated: "2026-12-29"
 | | Рідкісні монстри [1] | Wombgifts і Hiveblood [7] |
 |---|---|---|
 | **Для кого** | сильний швидкий білд | будь-який |
-| **Таблети** | `Wraeclast Besieged` (рол 5 Rares) + Breach (`2 additional Rares when Stabilised` + Effectiveness) + Delirium | 3× Breach: Wombgifts ~55% + Hiveblood ~30%; якщо Hiveblood вистачає — лише Wombgifts |
-| **Waystone** | Effectiveness, Rarity | Pack Size 25–30%, далі Monster Rarity |
 | **Де** | міста, Cleansed-зони, Stronghold | Breach Stronghold |
 | **Майстер** | Jado (`Partial Translations`) або Doryani | Doryani |
 
-Без Delirium перший варіант дешевший і безпечніший. **Для слабкого білда:** мапи T1 на 6 модів із трьома таблетами на Wombgifts і продаж плодів, ~11 Div/год [1].
+### Що купити
+
+| Варіант | Предмет | Фільтр | Порада |
+|---|---|---|---|
+| Рідкісні монстри | 1× [Wraeclast Besieged](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3762913035%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1210760818%22%2C%22value%22%3A%7B%22min%22%3A0%7D%7D%5D%7D%5D%2C%22name%22%3A%22Wraeclast%20Besieged%22%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 5 Rares, Pack Size не від'ємний | унікальний таблет, основа варіанта |
+| | 1× [Breach: Rares + Effectiveness](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3762913035%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | +2 Rares when Stabilised, Effectiveness 10%+ | — |
+| | 1× [Delirium + Effectiveness](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Delirium%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Effectiveness 10%+ | без нього дешевше й безпечніше |
+| | [Waystone T15: Effectiveness + Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_magic_monsters%22%3A%7B%22min%22%3A20%7D%2C%22map_rare_monsters%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Effectiveness 20%+, Monster Rarity 20%+ | — |
+| Wombgifts | 3× [Breach: Wombgifts + Hiveblood](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2778285247%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+, Hiveblood 30%+ | — |
+| | або 3× [Breach: лише Wombgifts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+ | якщо Hiveblood вистачає |
+| | [Waystone T15: Pack Size](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_packsize%22%3A%7B%22min%22%3A25%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Pack Size 25%+ | далі за важливістю Monster Rarity |
+| Слабкий білд | 3× [Breach: лише Wombgifts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+ | продавай плоди, ~11 Div/год [1] |
+| | [Waystone T1 на 6 модів](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A1%2C%22max%22%3A1%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | T1, 6 модів | — |
 
 ### Як бігати
 1. Торкнись фіолетової руки й бийся вздовж **внутрішнього** краю кола: монстрів за межами вдарити не можна.
@@ -141,13 +156,21 @@ updated: "2026-12-29"
 
 ### Що купити
 
-| | Скрині | Ланцюг |
-|---|---|---|
-| **Таблети** | 1× Irradiated, будь-який | 3× Irradiated: Effectiveness + Monster Rarity |
-| **Waystone** | T15 (працює від T6), за змоги Item Rarity | T15, 6 модів: Effectiveness, Monster Rarity, Item Rarity |
-| **Майстер** | Doryani: `Stitch the Flesh`, `Improved Calibration` | те саме + `Evolutionary Pressure` |
+| Варіант | Предмет | Фільтр | Порада |
+|---|---|---|---|
+| Скрині | 1× [Irradiated](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22Irradiated%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | будь-який | бери найдешевший |
+| | [Waystone T15: Item Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_iir%22%3A%7B%22min%22%3A40%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Item Rarity 40%+ | Item Rarity бажана, не обов'язкова; фарм працює від T6 |
+| Ланцюг | 3× [Irradiated: Effectiveness + Monster Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4142653832%22%2C%22value%22%3A%7B%22min%22%3A15%7D%7D%5D%7D%5D%2C%22type%22%3A%22Irradiated%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Effectiveness 10%+, Monster Rarity 15%+ | — |
+| | [Waystone T15: Effectiveness + обидві Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_magic_monsters%22%3A%7B%22min%22%3A20%7D%2C%22map_rare_monsters%22%3A%7B%22min%22%3A20%7D%2C%22map_iir%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Effectiveness, Monster Rarity та Item Rarity по 20%+ | — |
 
-Expedition Tablets у Grand Expedition **не діють**. Таблети з `1 additional random Modifier` у парі з топ-модами 24.12 просили по 14 Div: доказів, що вони окуповуються, немає [2].
+| Майстер | Вузли |
+|---|---|
+| Doryani, скрині | `Stitch the Flesh`, `Improved Calibration` |
+| Doryani, ланцюг | те саме + `Evolutionary Pressure` |
+
+> [!warning] Не купуй для Grand Expedition
+> - Expedition Tablets: там вони **не діють**.
+> - Таблети з [`1 additional random Modifier`](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_588512487%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) у парі з топ-модами: 24.12 за них просили по 14 Div, а доказів, що вони окуповуються, немає [2].
 
 ### Як бігати
 
@@ -191,11 +214,20 @@ Expedition Tablets у Grand Expedition **не діють**. Таблети з `1
 **Основне дерево:** `The Journey Ahead` → Pack Size, `Evolving Throngs` → Swarm.
 
 ### Що купити
-- **Head of the King** — вхід у Rite.
-- **Таблети:** `Freedom of Faith` (подвоює рероли) + 2× Ritual: одна з Omen chance і дешевшими реролами, друга з Omen chance і Tribute. Перевір кількість зарядів у лоті.
-- **Таблети з +2–3 rerolls** — лише для двох останніх мап і лише якщо там лишається Tribute, а реролів уже немає.
-- **Waystone:** T15–16, 6 модів, Pack Size від 20%. Item Rarity на Favours не впливає.
-- **Майстер:** Jado (`Partial Translations`); Doryani, якщо гинеш дорогою до боса.
+
+| Предмет | Фільтр | Порада |
+|---|---|---|
+| Head of the King | — | вхід у Rite; орієнтовна ціна — в [[#1. Порівняння\|розділі 1]] |
+| 1× [Freedom of Faith](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22Freedom%20of%20Faith%22%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | унікальний Ritual-таблет | подвоює рероли |
+| 1× [Ritual: Omens + дешеві рероли](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_4219853180%22%2C%22value%22%3A%7B%22min%22%3A35%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2282052746%22%2C%22value%22%3A%7B%22max%22%3A-20%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Omen chance 35%+, рерол дешевший на 20%+ | — |
+| 1× [Ritual: Omens + Tribute](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_4219853180%22%2C%22value%22%3A%7B%22min%22%3A35%7D%7D%2C%7B%22id%22%3A%22explicit.stat_159726667%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Omen chance 35%+, Tribute 18%+ | — |
+| [Ritual: додаткові рероли](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_120737942%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | +2 рероли або більше | лише для двох останніх мап, якщо Tribute лишається, а реролів уже немає |
+| [Waystone T15+: Pack Size](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_packsize%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Pack Size 20%+ | Item Rarity на Favours не впливає |
+
+| Майстер | Коли |
+|---|---|
+| Jado (`Partial Translations`) | зазвичай |
+| Doryani | якщо гинеш дорогою до боса |
 
 ### Як бігати
 1. Прикріпи Head у Caer Tarth. Обери мапи з цінним `Foretold Bounty` або корисним `Foretold Proliferation` (бонус іншим мапам) і почни з найкращого Proliferation.
@@ -233,10 +265,22 @@ Expedition Tablets у Grand Expedition **не діють**. Таблети з `1
 За Omen of Light різниці між ними не видно: 6 за 113 мап проти 10 за 200 [4].
 
 ### Що купити
-- **Без Delirium:** 3× Abyss, досить моду на шанс Depths.
-- **З Delirium:** 2× Abyss + 1× Delirium. Один Delirium-таблет приніс ~27 Div за 71 мапу [4]. Щоб із монстрів падали Simulacrum Splinters, потрібен вузол `Is this about me... or you?` (6 очок гілки Delirium, area level 75+).
-- **Waystone** важливіший за таблети: T15 з Monster Effectiveness від 20% або Monster Rarity від 30%.
-- **Майстер:** Doryani (`Improved Calibration`), бо посилює Waystone. Jado — для дорогих таблетів.
+
+Waystone тут важливіший за таблети [4].
+
+| Варіант | Предмет | Фільтр | Порада |
+|---|---|---|---|
+| Обидва | [Waystone T15: Effectiveness](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_magic_monsters%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Effectiveness 20%+ | один із двох Waystones на вибір |
+| | або [Waystone T15: Monster Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_rare_monsters%22%3A%7B%22min%22%3A30%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Rarity 30%+ | — |
+| Без Delirium | 3× [Abyss: шанс Depths](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2722831300%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Abyss%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Depths 10%+ | інші моди не обов'язкові |
+| З Delirium | 2× [Abyss: шанс Depths](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2722831300%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Abyss%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Depths 10%+ | — |
+| | 1× [Delirium: Splinters](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3836551197%22%2C%22value%22%3A%7B%22min%22%3A15%7D%7D%5D%7D%5D%2C%22type%22%3A%22Delirium%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Simulacrum Splinters 15%+ | один таблет Delirium приніс ~27 Div за 71 мапу [4] |
+
+| Інша вимога | Навіщо |
+|---|---|
+| Вузол `Is this about me... or you?`: 6 очок гілки Delirium, area level 75+ | без нього Simulacrum Splinters із монстрів не падають |
+| Майстер Doryani (`Improved Calibration`) | посилює Waystone |
+| або майстер Jado | для дорогих таблетів |
 
 ### Як бігати
 1. Убивай **рідкісних** монстрів біля тріщин: яма повертає їх посиленими.
@@ -258,10 +302,16 @@ Expedition Tablets у Grand Expedition **не діють**. Таблети з `1
 | Звичайні мечі | приблизно в половині боїв | 3 слоти |
 
 ### Що потрібно
-- **Waystone T15+:** з 1.0.1 на нижчих тірах Beckon Warlord не працює.
-- **~21 000 Supplies** на коло: 3 бої + 3 замки. Збирай на мапах зі значком War Supplies.
-- **Армія 3 000–4 000 Power** і облогова зброя. Ворог росте разом із твоєю армією, тож не роздувай її.
-- **Майстер:** Doryani (`Hidden Patterns`, `Improved Calibration`, `Stitch the Flesh`). Окремої гілки Атласу немає.
+
+| Вимога | Скільки | Порада |
+|---|---|---|
+| [Waystone T15](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | T15+, 6 модів | з 1.0.1 на нижчих тірах Beckon Warlord не працює |
+| [Waystone T15: Drop Chance](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_bonus%22%3A%7B%22min%22%3A100%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Waystone Drop Chance 100%+ | для мап, де збираєш Supplies |
+| [Irradiated: Waystones](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2777224821%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%5D%7D%5D%2C%22type%22%3A%22Irradiated%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 3×, Waystones 30%+ | для мап зі звичайними мечами; [з Effectiveness 10%+](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2777224821%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Irradiated%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) дорожче |
+| Supplies | ~21 000 на коло: 3 бої + 3 замки | збирай на мапах зі значком War Supplies |
+| Армія | 3 000–4 000 Power і облогова зброя | ворог росте разом із твоєю армією, тож не роздувай її |
+| Майстер | Doryani | `Hidden Patterns`, `Improved Calibration`, `Stitch the Flesh` |
+| Гілка Атласу | не потрібна | — |
 
 ### Як бігати
 1. Виграй три бої, починаючи з палаючих мечів. Після кожного відкрий скрині й натисни `Beckon Warlord`.
@@ -286,16 +336,20 @@ Expedition Tablets у Grand Expedition **не діють**. Таблети з `1
 | Замки | Signets | [[#7. Замки (Signets)\|розділ 7]] | — |
 
 ### Що потрібно
-- **Основне дерево:** `Eons of Domination`, `Patriarch's Power`, `Matriarch's Power` [6]. Окрема гілка механіки не потрібна.
-- **Waystone для Citadel і Halls:** `Waystone Drop Chance` від 130%, щоб мати шанс на другий фрагмент [6]. Мод таблета `increased Waystones found` на фрагменти в 1.0 **не впливає** [8].
-- **Таблети на проміжні мапи:** 3× дешеві Irradiated із Waystones. У Copper Citadel таблети не вставляються [9].
-- **Майстер:** Doryani. `Head of the Snake` дає 5% шанс, що Powerful Map Boss покаже Citadel [9].
+
+| Вимога | Фільтр або вузли | Порада |
+|---|---|---|
+| [Waystone для Citadel і Halls](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_bonus%22%3A%7B%22min%22%3A130%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | T15+, 6 модів, Waystone Drop Chance 130%+ | дає шанс на другий фрагмент [6] |
+| [Waystone для незнайомого боса](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22min%22%3A2%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | T15+, від 2 відроджень | менше модів, зате є запасні спроби; у Halls не допоможе |
+| 3× [Irradiated: Waystones](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2777224821%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%5D%7D%5D%2C%22type%22%3A%22Irradiated%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Waystones 30%+ | лише для проміжних мап: на фрагменти цей мод у 1.0 **не впливає** [8]; у Copper Citadel таблети не вставляються [9] |
+| Основне дерево | `Eons of Domination`, `Patriarch's Power`, `Matriarch's Power` | гілка механіки не потрібна [6] |
+| Майстер Doryani | `Head of the Snake` | 5% шанс, що Powerful Map Boss покаже Citadel [9] |
 
 ### Як бігати
 1. Тримай Audience і Breachstone **в інвентарі**, а не в скрині: лише тоді Атлас показує, де їх використати [8].
 2. Проходь кожну Precursor Tower на шляху: вона відкриває огляд.
 3. Citadel шукай за променем світла над містом: Iron — синій, Copper — помаранчевий, Stone — червоний [10].
-4. На проміжній мапі — одразу до боса. Незнайомого боса пробуй на Waystone з 2–4 модами, щоб мати відродження (у Halls вони не допоможуть).
+4. На проміжній мапі — одразу до боса. Незнайомого боса пробуй на Waystone з відродженнями.
 
 ---
 
