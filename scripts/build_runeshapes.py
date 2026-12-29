@@ -1,4 +1,4 @@
-"""Build mechanics/runeshapes.md: every Runeshape Combination (poe2db) with an approximate price.
+"""Build mechanics/runeshapes.md: every Runeshape Combination reward (poe2db) with an approximate price.
 
 Prices: the median hourly price on the Currency Exchange over 24 hours in the character's league. A guide to what may be worth
 selling; the exact price of a few items comes from exchange_price.py of the market skill.
@@ -135,26 +135,26 @@ def main() -> None:
     count = {t: len(rows) for t, rows in tabs.items()}
     lines = [
         "---",
-        'title: "Runeshape Combinations: усі комбінації й нагороди"',
+        'title: "Runeshape Combinations: усі нагороди"',
         "tags: [poe2, mechanics, runes, verisium, expedition, auto-generated]",
         "patch: 1.0",
         f'updated: "{date.today()}"',
         "---",
         "",
-        "# Runeshape Combinations: усі комбінації й нагороди",
+        "# Runeshape Combinations: усі нагороди",
         "",
         "Навігація: [[runes-and-verisium|Руни й Verisium Remnants]] · [[map-encounters|Події на мапах]] · [[crafting-guide|Крафт-гайд]]",
         "",
         "> [!summary] Зміст",
         *(f"> {i}. [[#{i}. {title}|{title}]] — {count[t]}" for i, (t, title) in enumerate(TABS.items(), 1)),
         "",
-        f"Комбінації: [poe2db]({URL}). Файл створює `scripts/build_runeshapes.py`; перезапуск оновлює ціни.",
+        f"Список: [poe2db]({URL}). Файл створює `scripts/build_runeshapes.py`; перезапуск оновлює ціни.",
         "",
         f"- **≈ Ціна** — за всю нагороду, медіана погодинних цін Currency Exchange за добу до {time.strftime('%d.%m.%Y %H:00')}: "
         f"1 div ≈ {rate['div'] / rate['chaos']:.0f} c (Chaos), 1 c ≈ {rate['chaos']:.0f} ex (Exalted). Лише орієнтир, що може бути дорожчим: "
         "перед вибором дорогої нагороди перевір актуальну.",
         f"- **?** — мало торгів, ціна непевна. **—** — на біржі не торгується або продажів не було.",
-        "- **Комбінація** — руни на камені зліва направо. Одна руна на Remnant уже стоїть: доступні лише комбінації, де вона на тому ж місці.",
+        "- **Рун** — довжина комбінації: довша дає більше хвиль монстрів.",
         "- **Рівень від** — найменший рівень локації за poe2db. Верхні межі poe2db (16, 74) не наведено: комбінації з межею 74 трапляються й на мапах 80 рівня (у грі, 1.0).",
         "- У кожній таблиці найдорожче — зверху. Пошук: `Ctrl+F` за назвою.",
     ]
@@ -166,10 +166,10 @@ def main() -> None:
         lines += ["", f"## {i}. {title}", ""]
         if tab == "Uniques":
             lines += ["Випадковий унікальний предмет указаного типу, тому ціни немає.", ""]
-        lines += ["| Нагорода | ≈ Ціна | Рун | Комбінація | Рівень від |", "|---|---|---|---|---|"]
+        lines += ["| Нагорода | ≈ Ціна | Рун | Рівень від |", "|---|---|---|---|"]
         for v, r in priced:
             qty = f"{r['qty']}× " if r["qty"] > 1 else ""
-            lines.append(f"| **{qty}{r.get('label', r['name'])}** | {show(v)} | {len(r['runes'])} | {' → '.join(r['runes'])} | {r['level']} |")
+            lines.append(f"| **{qty}{r.get('label', r['name'])}** | {show(v)} | {len(r['runes'])} | {r['level']} |")
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {OUT.relative_to(ROOT)}: {count}, sum {sum(count.values())}")
     print("No price:", ", ".join(unpriced))
