@@ -42,7 +42,7 @@ from config import progress
 ATLAS_ORDER = ROOT / "guides" / "atlas-fubgun.md"
 DRAFT = ROOT / "raw" / "advice-draft.json"  # raw/ is not in git
 OPTIONS = ROOT / "raw" / "passive-options.txt"
-PEERS = ROOT / "raw" / "poeninja" / "peers"  # similar poe.ninja characters (peer-findings.md), not in git
+PEERS = ROOT / "raw" / "poeninja" / "peers" / build_info.BUILD.name  # poe.ninja characters of this very build, not in git
 # Level-based passive horizon: (min_level, near_pts, far_pts, label). Higher levels need far more XP per point,
 # so planning 8-10 points ahead becomes unrealistic; focus shifts to short 1-4 pt gains and respec/WS optimization.
 HORIZONS = (
@@ -450,7 +450,7 @@ def passive_options(lua: str, graph: dict, names: dict, notables: set, taken: se
     # Jewel Sockets cannot hang off Weapon Set nodes: measure their distance from shared (ordinary) nodes only
     prev_shared = passives.shortest_paths(graph, shared, set().union(*plan_ids))
     out = [f"Options up to {far_pts} pts by distance (not a ranking); N/{len(peers)} = similar players who took it"
-           if peers else "NOTE: no similar players saved in raw/poeninja/peers/: popularity unknown, use the plan and your own look"]
+           if peers else f"NOTE: no players of this build saved in raw/poeninja/peers/{PEERS.name}/: popularity unknown, use the plan and your own look"]
     left_out = []
     targets = [n for n in graph if n not in taken and n not in skipped
                and ((names[n] == "Jewel Socket" and n in prev_shared) or (names[n] != "Jewel Socket" and n in prev and (n in notables or n in keystones)))]
