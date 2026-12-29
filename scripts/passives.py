@@ -20,6 +20,7 @@ import os
 import re
 import sqlite3
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import build_info
@@ -161,9 +162,11 @@ def string_ids() -> dict[str, int]:
     return ids
 
 
-def refunded_from_log(log: str, char: str, ids: dict[str, int]) -> set[int]:
-    """Nodes refunded and not taken again: an older snapshot still lists them."""
-    gone = {m for m in re.findall(r"Successfully unallocated passive skill id: ([^,]+),", log)}
+def refunded_from_log(log: str, char: str, ids: dict[str, int], fetched_at: str) -> set[int]:
+    """Nodes refunded after the snapshot and not taken again: it still lists them. An earlier refund says nothing:
+    the log can miss the allocation that followed it, the snapshot does not."""
+    since = datetime.fromisoformat(fetched_at).astimezone().strftime("%Y/%m/%d %H:%M:%S")
+    gone = {s for t, s in re.findall(r"^(\S+ \S+) .*Successfully unallocated passive skill id: ([^,]+),", log, re.M) if t > since}
     return {ids[s] for s in gone - set(taken_from_log(log, char)) if s in ids}
 
 
@@ -258,7 +261,7 @@ def main() -> None:
         print(f"  {'ok ' if sid in guide else 'OFF'} {describe(sid, is_taken=True)}")
     graph, names, starts, notables = build_graph(lua, cls)
     snap_main = set((snap.get("passive_ids") or {}).get("main") or [])
-    taken_skills = {id_to_skill[s] for s in taken if s in id_to_skill} | (snap_main - refunded_from_log(log, char, id_to_skill)) | starts
+    taken_skills = {id_to_skill[s] for s in taken if s in id_to_skill} | (snap_main - refunded_from_log(log, char, id_to_skill, snap["fetched_at"])) | starts
     # Travel check spans this act's and the next act's plans in campaign; in endgame, only the active plan.
     plan_ids = set(guide)
     if not plan_arg and stage.get("acts"):

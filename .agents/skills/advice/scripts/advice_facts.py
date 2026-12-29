@@ -372,7 +372,7 @@ def passive_section(snap: dict, log: str, planner: build_info.Plan, level: int, 
     def stats_of(n: int) -> str:
         return "; ".join(passives.node_info(lua, n, cls)[1]).replace("\\n", " ")
 
-    refunded = passives.refunded_from_log(log, snap["character"]["name"], ids)
+    refunded = passives.refunded_from_log(log, snap["character"]["name"], ids, snap["fetched_at"])
     shared = (set(snap["passive_ids"]["main"]) - refunded) | starts
     taken = {ids[s] for s in passives.taken_from_log(log, snap["character"]["name"]) if s in ids} | shared
     unused = set(re.findall(r"unused-weapon-set:\s*(\d)", progress()))

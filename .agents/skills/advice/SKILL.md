@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Turns fresh character data into a tabbed **action card** (Gems / Loadout / Passive Skills / Atlas): `user/character/advice.json` → `scripts/render_advice.py` → `user/character/cards/advice.html` shown in chat. Scripts (`scripts/`) and design (`advice_template.html`) live in this skill folder. The card replaces long advice text; the chat reply carries only what the card cannot.
 
-**Time limit: 3–4 minutes** from the call to the shown card. One command for the facts, one round of parallel reads, at most one jobs file, one round of price lookups, then write. Never look up what the facts output already says. Long chat → tell the user that `/advice` is faster in a new one.
+**Time limit: 3–4 minutes** from the call to the shown card. One command for the facts, one round of parallel reads, at most one jobs file, one round of price lookups, then write. Never look up what the facts output already says. **Never search trade listings** (`poe2 trade …`, trade links): prices come only from `poe2 econ price`; for gear or a jewel to buy, the step names the mods to look for and skill `market` finds it. Free Atlas points in an unknown tree → ask which one, never plan several. Long chat → tell the user that `/advice` is faster in a new one.
 
 ## Steps
 
