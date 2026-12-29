@@ -49,8 +49,8 @@ FIXTURES = DIR / "fixtures"
 STASH_JSON = ROOT / "user" / "character" / "stash.json"
 MIN_SCORE = 0.78
 NEAR_MISS = 0.60  # with a 0.10 lead: a catalog icon that missed acceptance (non-catalog items lead by <= 0.07)
-CLOSE_CALL = 0.03  # candidates this close on shape are decided by colour
-CLOSE_CALL_ESSENCE = 0.05  # essences of one tier share the crystal shape: Lesser Seeking beat the true Enhancement by 0.04
+RIVALS = 0.20  # candidates this close on shape are decided by colour_error()
+MIN_COLOUR_LEAD = 1.2  # the right icon beats the next one by >= 1.49 times in all fixtures; less = UNSURE
 OCCUPIED_V50 = 20  # median brightness: highlighted (occupied) cell 28+, empty cell 5-11
 MIN_BRIGHTNESS_RATIO = 0.55  # cell p97 brightness / icon p97: dimmed empty Currency Tab slots ~0.3, dark real icons ~0.85+
 ICON_TO_PITCH = 0.97  # icon size / measured cell pitch on a stash tab
@@ -553,6 +553,17 @@ def resolve_name(item: dict) -> str:
 
 # ---------- detection ----------
 
+def colour_error(crop: np.ndarray, ref: dict, box: tuple[int, int, int]) -> float:
+    """Share of the cell's pixels the icon does not explain: 0 = the same picture, only darker or brighter."""
+    x, y, z = box
+    icon = cv2.resize(ref["bgr"], (z, z), interpolation=cv2.INTER_AREA)
+    mask = cv2.resize(ref["mask"], (z, z), interpolation=cv2.INTER_NEAREST)
+    inner = cv2.erode(mask, np.ones((3, 3), np.uint8))  # without the rim blended with the cell; thin charms have no inside
+    keep = (inner if cv2.countNonZero(inner) >= 0.3 * cv2.countNonZero(mask) else mask) > 0
+    a, b = (cv2.GaussianBlur(im.astype(np.float32), (5, 5), 0)[keep].ravel() for im in (crop[y:y + z, x:x + z], icon))
+    return 1.0 - float(a @ b) ** 2 / max(float(a @ a) * float(b @ b), 1e-9)
+
+
 def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None = None,
            glyphs: dict | None = None) -> tuple[list[dict], int, int, list[tuple[int, int]]]:
     """Return (items, cells_checked, icon_size, unknown). Coordinates are in the original screenshot; unknown =
@@ -669,22 +680,16 @@ def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None =
                         best_box = (loc[0], loc[1], z)
                 scores[idx] = (best_sc, i, best_box)
             scores.sort(reverse=True, key=lambda s: s[0])
-        # Close call (essences: same crystal shape, different tint): the shape score cannot separate them,
-        # so pick by mean colour under the icon mask, then keep the shape score of the chosen one.
-        margin = CLOSE_CALL_ESSENCE if refs[scores[0][1]]["group"] == "Essences" else CLOSE_CALL
-        close = [s for s in scores[:4] if s[2] is not None and scores[0][0] - s[0] < margin]
-        if len(close) > 1:
-            def colour_dist(s):
-                bx, by, bz = s[2]
-                patch = crop[by : by + bz, bx : bx + bz].reshape(-1, 3).astype(np.float32)
-                ref = cv2.resize(refs[s[1]]["bgr"], (bz, bz), interpolation=cv2.INTER_AREA).reshape(-1, 3).astype(np.float32)
-                m = cv2.resize(refs[s[1]]["mask"], (bz, bz), interpolation=cv2.INTER_NEAREST).reshape(-1) > 0
-                return float(np.linalg.norm(patch[m].mean(axis=0) - ref[m].mean(axis=0))) if m.any() else 1e9
-            best = min(close, key=colour_dist)
-            scores.remove(best)
-            scores.insert(0, best)
+        # Shape only shortlists: essences of one tier share it and differ in tint, which the shape score discards.
+        rivals = [c for c in scores if c[2] is not None and scores[0][0] - c[0] < RIVALS]
+        colour_lead = 99.0
+        if len(rivals) > 1:
+            errors = sorted((colour_error(crop, refs[c[1]], c[2]), k) for k, c in enumerate(rivals))
+            colour_lead = errors[1][0] / max(errors[0][0], 1e-6)
+            ranked = [rivals[k] for _, k in errors]
+            scores = ranked + [c for c in scores if c not in ranked]
         top_sc, top_i, top_box = scores[0]
-        sec_sc = scores[1][0] if len(scores) > 1 else 0.0
+        sec_sc = max((c[0] for c in scores[1:]), default=0.0)
         # A clear winner (gap >= 0.15) is accepted from 0.62: thin charm icons score 0.65 on a highlighted cell.
         sure = top_sc >= MIN_SCORE or (top_sc >= 0.62 and top_sc - sec_sc >= 0.15)
         # Near miss on an occupied (highlighted) cell: keep it as UNSURE so --write refuses instead of dropping it.
@@ -702,7 +707,8 @@ def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None =
                     "score": top_sc,
                     "ref": top_i,
                     "second": (scores[1][0], scores[1][1]),
-                    "unsure": near,
+                    "unsure": near or colour_lead < MIN_COLOUR_LEAD,
+                    "colour_lead": colour_lead,
                 })
 
     found.sort(key=lambda f: f["score"], reverse=True)
@@ -719,6 +725,7 @@ def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None =
         r1, r2 = refs[f["ref"]], refs[f["second"][1]]
         item = {"group": r1["group"], "names": r1["names"], "score": round(f["score"], 3),
                 "cx": f["cx"], "cy": f["cy"], "z": icon_z,
+                "colour_lead": round(f["colour_lead"], 2),
                 "runner_up": short_name(r2["names"]), "runner_up_score": round(f["second"][0], 3)}
         read_text(text_chan, item, glyphs)
         item["name"] = ("UNSURE " if f["unsure"] else "") + resolve_name(item)

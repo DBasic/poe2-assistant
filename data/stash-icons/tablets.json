@@ -46,5 +46,65 @@
     "id": "temple-tablet",
     "text": "Temple Tablet",
     "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletIncursion.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "wraeclast-besieged",
+    "text": "Wraeclast Besieged",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletBreachUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "clear-skies",
+    "text": "Clear Skies",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletDeliriumUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "freedom-of-faith",
+    "text": "Freedom of Faith",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletRitualUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "the-grand-project",
+    "text": "The Grand Project",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletGenericUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "visions-of-paradise",
+    "text": "Visions of Paradise",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletGenericUnique3.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "mastered-domain",
+    "text": "Mastered Domain",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletMasteredDomain.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "anoint-in-blood",
+    "text": "Anoint in Blood",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletVampireUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "season-of-the-hunt",
+    "text": "Season of the Hunt",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletOverseerUnique1.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "cruel-hegemony",
+    "text": "Cruel Hegemony",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletOverseerUnique2.webp"
+  },
+  {
+    "group": "Tablets",
+    "id": "unforeseen-consequences",
+    "text": "Unforeseen Consequences",
+    "url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletAbyssUnique1.webp"
   }
 ]
