@@ -71,7 +71,9 @@ updated: "2026-12-29"
 | **1× Rune of the Hunt** | Ancient-руни (4 руни) | Чоботи: +8% Movement Speed у спринті; Sceptre: +30% шкоди Companions | **28 ex** (28.12) | **Брати** (краще за Liberation / Accumulation / Control) |
 | **1× Runic Alloy** | Валюта / Alloy (2 руни) | Rare: -1 мод, +1 гарантований Runic-мод | **15 ex** (або 2 c) | **Топ серед 2-рунних** |
 | **1× Protective Alloy** | Валюта / Alloy (3 руни) | Rare: -1 мод, +1 гарантований мод на Runic Ward | **2 c** | **Брати** (краще за 1 Chaos і 6 Whetstone) |
-| **1× Prismatic Alloy** | Валюта / Alloy (5 рун) | Rare: -1 мод, +1 гарантований Prismatic-мод | **2 c** | Слабше за 2× Runic Alloy (і довше: 5 рун) |
+| **1× Prismatic Alloy** | Валюта / Alloy (5 рун) | Rare: -1 мод, +1 гарантований Prismatic-мод | **1 c** (29.12; за ex лише 11) | Слабше за 2× Runic Alloy (і довше: 5 рун) |
+| **Rare Unique Item** | Uniques (5 рун) | Випадковий унікальний предмет; які саме входять у пул — **[?]** ([рецепт](https://wikily.gg/path-of-exile-2/expedition/unique-runeshapes)) | немає ринкової ціни | Лотерея: може бути дорожче або дешевше за 1 c |
+| **3× Greater Orb of Transmutation / Augmentation** | Валюта (5 рун) | Крафт-орби для Magic | **менше 1 ex** (за 3 шт., 29.12) | Пропускати |
 | **1× Saqawal's Rune of the Sky** | Saqawal-руни (5 рун) | Зброя: +5% (Wand/Staff: +7%) Extra all Elements | **2 c** (або 15 ex) | **Брати** (найкраща в пулі) |
 | **1× Courtesan Mannan's Rune of Cruelty** | Унікальні руни (5 рун) | Рукавиці: +20% Magnitude of Damaging Ailments | **2 c** (або 10 ex) | **Брати** (краще за Lady Hestra) |
 | **1× Perfect Orb of Transmutation** | Валюта (5 рун) | Крафт-орб (високий тир моду на Normal) | **1 c** (або 18 ex) | Слабше за Perfect Aug / 3× Chaos |
