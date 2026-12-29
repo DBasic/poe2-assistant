@@ -138,8 +138,17 @@ updated: "2026-12-25"
 | Майстер | Гілка | Як відкрити й прокачати |
 |---|---|---|
 | **Doryani** | Doryani's Science | Пройти Corrupted Nexus (+1 очко за кожен, перші 3 зазвичай поруч зі стартом); 4-те очко — вбити **The Immured Fury** в Cleansed-мапі |
-| **Hilda** | Hilda's Hunting | Hilda's Campsite біля старту → вбити 3 Great Beast на мапах, які вона позначить (випадкові; далі — на вищих тірах) |
+| **Hilda** | Hilda's Hunting | Hilda's Campsite біля старту → вбити 4 Great Beast на мапах, які вона позначить (вибори — нижче) |
 | **Jado** | Jado's Spycraft | Anomaly-мапа **Sealed Vault** біля Ancient Gateway → далі він веде до решти Anomaly-мап; усі 4 боси Anomaly = повна гілка |
+
+**Hilda's Hunting, вибори** ([poe2db](https://poe2db.tw/us/Hildas_Hunting)). Очко дає кожен із 4 Great Beast: 1-й без вимог, далі Waystone T5+, T10+, T15+ ([poe2wiki](https://www.poe2wiki.net/wiki/Hilda)). Очко відкриває наступний ряд, але його можна витратити й у вже відкритому; міняти майстра та вибори можна безкоштовно ([ConquestCapped, 27.12](https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/)).
+
+| Ряд | Вибори зліва направо |
+|---|---|
+| 1 | `Breeding Season`: +15% Rare Monsters, +25% шанс модів на них · `Mighty Prey`: 25%, що Map Boss стане Powerful · `Contagious Carrion`: 25%, що Essence перейде на Unique Monster |
+| 2 | `Dangerous Game`: Rogue Exile з шансом 20% тікає на сусідню мапу й покращує спорядження · `Soul Eaters`: +2% Effectiveness боса за 100 Power убитих монстрів · `Will of the Draíocht`: Azmeri Spirits не вселяються в Rare |
+| 3 | `Call of the Spirits`: Possessed Unique 0,5% за empowerment випускає духів · `Ancient Inscriptions`: +8% ефекту explicit-модів Tablets за кожен різний тип · `Lethal Adaptation`: +40% Effectiveness Unique Monsters з модами |
+| 4 | `Patient Battue`: 25%, що 1 Rare стане Map Boss, 5% — ще 3 · `Gutting and Skinning`: 5% на додатковий Unique з Pinnacle Boss, 1% з Unique Monsters · `Claimed Territories`: 45%, що `Overlord's Influence` і `Overlord's Domain` додадуть удвічі більше контенту |
 
 ---
 
