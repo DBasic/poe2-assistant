@@ -101,9 +101,16 @@ updated: "2026-12-29"
 | **1× Cyclonic Alloy** | Валюта / Alloy (4 руни) | Rare: -1 мод, +1 гарантований Cyclonic-мод | **4 ex** (29.12; 3 шт. = 1 c) | Слабше за Expansive Alloy (і довше: 4 руни) |
 | **1× Saqawal's Rune of Memory** | Saqawal-руни (5 рун) | Шолом: +2% Experience gain | **4 ex** (слабкий попит) | Пропускати |
 | **3× Alchemy / 3× Regal / 2× Exalted / 1× Artificer's Orb** | Дрібна валюта (2–4 руни) | Базова валюта | **1–3 ex** | Пропускати, якщо є Alloy або руни |
+| **1× Warding Rune of Annihilation** | Warding-руни (4 руни) | Бойова зброя: атаки витрачають 5% макс. Runic Ward і додають стільки ж Physical | **2 c** (29.12, мало торгів; за ex лише 3) | **Брати** (топ серед Warding-рун) |
+| **1× Warding Rune of Salvaging / Symbiosis** | Warding-руни (4 руни) | Sceptre: 3% Runic Ward за смерть Reviving Minion / чоботи: Energy Shield Recharge Rate від Runic Ward | **1 c** (29.12, 2–3 продажі за годину) | Запасні до Annihilation |
+| **1× Warding Rune of Heart** | Warding-руни (4 руни) | Нагрудник: 5% макс. Life як додатковий Runic Ward | **7 ex** (29.12, ліквідна; 2 шт. = 1 c) | Слабше за Annihilation; продається швидко |
+| **1× Warding Rune of Reinforcement** | Warding-руни (3 руни) | Броня: +20% Runic Ward | **5 ex** (29.12, ліквідна; 2 шт. = 1 c) | Найкраща з 3-рунних Warding |
+| **1× Greater Ward Rune / Greater Charging Rune** | Руни (3 руни) | Броня: +25 Runic Ward / +16% Runic Ward Regeneration Rate | **4 ex / 3 ex** (29.12; 2 шт. = 1 c) | Слабше за Reinforcement |
+| **1× Warding Rune of Glancing / Stability** | Warding-руни (4 руни) | Нагрудник: Deflection / щит: Stun Threshold від Runic Ward | **1 c** (29.12, 1 продаж за годину: ціна непевна) | Пропускати |
+| **1× Warding Rune of Courage** | Warding-руни (3 руни) | Шолом: +25% Armour і Evasion на Low Runic Ward | **1 ex** (29.12, майже без торгів) | Пропускати |
 | **1× Warding Rune of Bodyguards / Equinox / Armature / Hollowing / Obsession** | Warding-руни (5 рун) | Руни під Runic Ward | **1–3 ex** (0 покупців) | Пропускати (якщо треба обрати — Bodyguards) |
 | **Skill L20: Rain of Blades / Wardbound Minions / Hollow Shell / Animus Splinters** | Runic-скіл L20 (6 рун) | Активні скіли Runic Ward | **1 ex** (Trade2) | Пропускати |
 | **Support: Runic Infusion / Runic Extraction / Fist Of Kalguur** | Runic-сапорт (3 руни) | Сапорти під Runic Ward | **1–3 ex** (Trade2) | Пропускати |
 | **1× Lady Hestra's Rune of Winter** | Унікальні руни (5 рун) | Зброя: +19–28 Cold dmg по Chilled | **1 ex** (0 покупців) | Пропускати |
-| **1× Thaumaturgic Flux (Level 18)** | Expedition (3 руни) | Flux 18 рівня | **1 ex** (28.12, майже без торгів) | Пропускати |
+| **1× Thaumaturgic Flux (Level 18)** | Expedition (3 руни) | Flux 18 рівня | **1 ex** (29.12) | Пропускати |
 | **Skill (звичайний, не L20) / Verisium Pile** | Базовий пул (3 руни) | Звичайний Runic-скіл або купа Verisium | **1–2 ex** | Пропускати, якщо є будь-що вище |
