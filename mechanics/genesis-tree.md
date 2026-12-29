@@ -22,7 +22,8 @@ updated: "2026-12-25"
 ## Breach Splinters → Breachstone
 - 300 Splinters складаються в Revelatory Wombgift лише в інвентарі; у вкладці стешу стос росте понад 300 ([Game Rant](https://gamerant.com/path-of-exile-2-how-to-combine-breach-splinters-poe2/), 0.5; [Exile Codex, 24.12.2026](https://exile.codex-wiki.com/learn/breach-farming/)).
 - Ціна вирощування залежить від рівня: 80-й ≈ 3 000–3 400 Hiveblood, 65-й ≈ 400. Щоб отримати 65-й: виставити 300 Splinters на Currency Exchange за ціною, якої ніхто не дасть, скасувати й забрати (Exile Codex, там само).
-- Breachstone відкриває Breach Stronghold на Атласі, частина потребує двох (Game Rant). Перший, для Stronghold біля Monastery, дає Ailith після 5 Breach ([PoE Source](https://poe2source.com/learn/poe2/endgame/breach-monastery-genesis)).
+- Один Breachstone відкриває на Атласі весь Breach Stronghold (групу мап); на самі мапи він не потрібен ([poe2wiki](https://www.poe2wiki.net/wiki/Breach)), вхід — звичайний Waystone ([Exile Codex](https://exile.codex-wiki.com/learn/breach-farming/)). Перший, для Stronghold біля Monastery, дає Ailith після 5 Breach ([PoE Source](https://poe2source.com/learn/poe2/endgame/breach-monastery-genesis)).
+- Другий Breachstone необов'язковий: вузол Атласу Tear Open the Rift (відкривається після Xesht) витрачає його, якщо є, і додає модифікатори на відкриті мапи ([poe2wiki](https://www.poe2wiki.net/wiki/Breach), Exile Codex).
 
 ## Вузли й очки
 - **Вузли відкриває вирощування:** кожне відкриває 3–5 вузлів своєї гілки, вся гілка ≈ 10 вирощувань. Рівень Wombgift для цього не важить, а низький коштує значно менше Hiveblood ([poe2wiki](https://www.poe2wiki.net/wiki/The_Genesis_Tree), [гайд 1.0](https://conquestcapped.com/guides/path-of-exile-2/genesis-tree/)).
