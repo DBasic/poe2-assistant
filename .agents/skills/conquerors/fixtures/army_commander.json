@@ -1,5 +1,6 @@
 {
   "mode": "merge",
+  "reserve_cut": true,
   "images": ["army_commander.png"],
   "expected_army": [
     ["Gargoyle Demon", 115],
