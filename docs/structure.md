@@ -2,7 +2,7 @@
 title: "Як влаштовано проєкт"
 tags: [poe2, meta]
 patch: 1.0
-updated: "2026-12-28"
+updated: "2026-12-30"
 ---
 
 # Як влаштовано проєкт
@@ -15,7 +15,7 @@ updated: "2026-12-28"
 PoE2/
 ├─ AGENTS.md                        інструкція для AI-агентів (карта бази та правила відповідей)
 ├─ README.md                        для людини: можливості, перший запуск, профіль, проблеми
-├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; img/ — скриншоти для README.md
+├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; trade-filters.md — фільтри, бал і сортування Trade2; img/ — скриншоти для README.md
 ├─ .obsidian/app.json               ховає теки без нотаток із пошуку та графа Obsidian (snippets/ — зі списку файлів)
 ├─ setup.ps1                        готує проєкт на новому ПК: програми, poe2brain, user/, скіли; повторний запуск безпечний
 ├─ templates/                       user/ — порожні особисті файли для setup.ps1; build/ — приклад build.json і документа етапу
