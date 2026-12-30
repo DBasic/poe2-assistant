@@ -227,25 +227,16 @@ def show_commander(troops: list[dict]) -> int:
         cmd_power = c_obj.get("power") or sum(x.get("stack_power") or 0 for x in cmd)
         print(f"\n=== {c_obj['name']}'s Army (updated {cache.get('updated_at', '?')}, Power={cmd_power}, {len(cmd)}/8 slots) ===")
         issues: list[str] = []
-        vampiric_slots = []
         for item in cmd:
             t = by_id.get(item["id"])
             if not t:
                 continue
-            pref_row, roles = classify_role(t)
+            _, roles = classify_role(t)
             sp = item.get("stack_power") or 0
             rk = f" [R{item['rank']}]" if item.get("rank") else ""
             print(f"  [{item['row']}-{item['col']}] x{item['count']:<4} {t['name'] + rk:<24} (StackP={sp:<4}) | {', '.join(roles)}")
-            if "Vampiric" in roles:
-                vampiric_slots.append(t["name"])
-            if item["row"] == "I" and pref_row == "II" and "Shield" not in roles:
-                issues.append(f"Row I has backline/support unit: {t['name']} (x{item['count']})")
-            if item["row"] == "II" and "Shield" in roles:
-                issues.append(f"Row II has Shield tank: {t['name']} (x{item['count']})")
         if not cmd:
             issues.append("Empty army (0/8 slots) — assign troops from Reserve or split Stronghold stacks")
-        if len(vampiric_slots) == 1:
-            issues.append(f"Solo Vampiric unit ({vampiric_slots[0]}): +20% Vampiric synergy is inactive without another Vampiric stack")
         weak_cmd = [x for x in cmd if (x.get("stack_power") or 0) < 300]
         if weak_cmd and res_power >= 1000:
             names = ", ".join(f"{x['name']} (P{x.get('stack_power') or 0})" for x in weak_cmd)
@@ -255,27 +246,16 @@ def show_commander(troops: list[dict]) -> int:
             for iss in issues:
                 print(f"    - {iss}")
 
-    pool_front: list[tuple[int, str, dict, dict, list[str]]] = []
-    pool_back: list[tuple[int, str, dict, dict, list[str]]] = []
-    for item in res:
-        t = by_id.get(item["id"])
-        if not t:
-            continue
-        pref_row, roles = classify_role(t)
-        sp = item.get("stack_power") or 0
-        rec = (sp, "RES", item, t, roles)
-        (pool_front if pref_row == "I" else pool_back).append(rec)
-    pool_front.sort(key=lambda x: x[0], reverse=True)
-    pool_back.sort(key=lambda x: x[0], reverse=True)
-
-    print(f"\n=== Available Reserve Pool (Your Army untouched, total Power={res_power}) ===")
-    print("  Row I (Front - Shields / Melee / Endurance):")
-    for sp, _, item, t, roles in pool_front[:6]:
-        print(f"    x{item['count']:<4} {t['name']:<24} (StackP={sp:<4}) | {', '.join(roles)}")
-    print("  Row II (Back - Ranged / Healers / Buffers):")
-    for sp, _, item, t, roles in pool_back[:6]:
-        print(f"    x{item['count']:<4} {t['name']:<24} (StackP={sp:<4}) | {', '.join(roles)}")
-    print("\nNote: You can Shift+click huge Stronghold stacks (Champion/Royal Knight/Longbowman/Spriggans) to split across multiple Commanders.")
+    pool = sorted(
+        ((item.get("stack_power") or 0, item, by_id[item["id"]]) for item in res if item["id"] in by_id),
+        key=lambda x: x[0],
+        reverse=True,
+    )
+    print(f"\n=== Available Reserve Pool (by Power; total Power={res_power}) ===")
+    for sp, item, t in pool[:12]:
+        rk = f" [R{item['rank']}]" if item.get("rank") else ""
+        print(f"    x{item['count']:<4} {t['name'] + rk:<26} (StackP={sp:<4}) | Power {t['power']}")
+    print("\nNote: Commander losses scale with map Power, not row placement or synergies — optimize total Power and replacement cost.")
     return 0
 
 
