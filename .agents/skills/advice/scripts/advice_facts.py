@@ -589,7 +589,11 @@ def atlas_section(con: sqlite3.Connection, stash: dict, log: str) -> list[str]:
     for nid, name, stats, tree, conn in con.execute("select node_id, name, stats_json, subtree, connections_json from atlas_nodes"):
         by_name.setdefault(name, []).append((nid, json.loads(stats), tree, json.loads(conn)))
     held: dict[str, str] = {}
-    for un, sid, name in re.findall(r"Successfully (un)?allocated passive skill id: ([^,]+), name: ([^\r\n]+)", log):
+    # the user says a logged node is not taken: `atlas-not-taken: <id> <log time>` in progress.md hides log lines up to then
+    denied = dict(re.findall(r"atlas-not-taken:\s*(\S+) (\S+ \d\d:\d\d:\d\d)", progress()))
+    for at, un, sid, name in re.findall(r"^(\S+ \S+) .*Successfully (un)?allocated passive skill id: ([^,]+), name: ([^\r\n]+)", log, re.M):
+        if at <= denied.get(sid, ""):
+            continue
         if un:
             held.pop(sid, None)
         elif name.strip() in by_name and not sid.startswith("Ascendancy"):
@@ -621,6 +625,8 @@ def atlas_section(con: sqlite3.Connection, stash: dict, log: str) -> list[str]:
             twins = f", {taken.count(n)} of {len(same)} with this name taken" if len(same) > 1 else ""
             out.append(f"  {n} [{free[0][2]}{twins}]: {'; '.join(free[0][1])}".replace("\n", " "))
     empty = sorted({x[2] for v in by_name.values() for x in v} - {x[2] for n in taken for x in by_name[n]})
+    if denied:
+        out.append(f"Not taken by the user's word, unless logged again later (progress.md): {', '.join(denied)}")
     out.append(f"Subtrees with nothing taken: {', '.join(empty) or '-'}")
     out.append("Not visible in the data: completed fortress maps, free Atlas points, map layout (needs a screenshot)")
     return out
