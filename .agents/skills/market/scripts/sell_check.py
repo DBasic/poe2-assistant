@@ -130,7 +130,10 @@ def plan(text: str) -> dict:
 
     mods = explicit_mods(text)
     quality = re.search(r"^Quality[^:]*: \+(\d+)%", text, re.M)
-    q20 = max(1.0, 1.2 / (1 + int(quality[1] if quality else 0) / 100))  # the site shows physical DPS and defences at 20% quality
+    q_val = int(quality[1]) if quality else 0
+    if q_val > 20:
+        args += ["--min-quality", str(q_val)]  # Exceptional / over-quality base
+    q20 = max(1.0, 1.2 / (1 + q_val / 100))  # the site shows physical DPS and defences at 20% quality
     aps = prop(text, "Attacks per Second")
     if aps:
         pdps = (prop(text, "Physical Damage") or 0) * aps * q20
