@@ -70,6 +70,7 @@ PoE2/
 │  ├─ army.json                     кеш активної армії й резерву Conquerors (identify_troops.py --write)
 │  ├─ conquerors.json               остання картка бою / командирів / фортеці (скіл conquerors); cards/conquerors.html — рендер, не в git
 │  ├─ advice.json                   остання картка порад (скіл advice); cards/advice.html — її рендер, не в git
+│  ├─ cards/lots/                   тексти лотів від застосунку PoE2 Market для sell_check.py, не в git
 │  ├─ market.json                   остання картка апгрейдів (скіл market); cards/market.html — її рендер, не в git
 │  └─ progress.md                   цілі, нотатки й рішення (без живого стану)
 ├─ crafting/

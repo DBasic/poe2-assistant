@@ -1,6 +1,7 @@
 // Run in a trade2 tab opened on the user's own-lots link, via preview_evaluate (paste the whole file as the expression).
 // Repeats the search packed in the link, oldest lots first, and downloads the lots listed more than MIN_DAYS ago as my-lots.txt:
 // in-game item text plus "Note" (price) and "Listed" (time). Then run scripts/sell_check.py <downloaded path> (in this skill dir)
+// PoE2 Market holds a copy of `plain` and `itemText` (soft/poe2-market/src-tauri/src/shell/page/item_text.js); its tests fail when they differ.
 (async () => {
   const MIN_DAYS = 2;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

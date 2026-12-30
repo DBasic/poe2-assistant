@@ -39,6 +39,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 Market value only. Never mention the user's gear, resistances, attributes or build damage, and do not read the snapshot.
 
 1. Write the pasted items unchanged to one file in the scratchpad and run `py scripts/sell_check.py <file>` once, in the background for more than 3 items. Never run two trade searches at the same time: the site limits requests per IP. Exit 1 (rate limit) → report the priced items, name the rest and the wait; go on with `--from=N` after it. Price every distinct item/level/tier with its own search — never infer one item's price from another (higher level or tier does not always mean pricier).
+   App mode (the chat has the `[PoE2 Market app]` mark) with an attached `lot` that has a `file`: run the script on that `file` instead of a pasted item. The lot is for sale by someone else: reply with its realistic price against the asked `price`, not with a sell or vendor verdict.
 2. Check each suggested verdict against the printed lots: a lot with clearly better mods than the item does not support its price, one with equal or better mods at a lower price caps it. `UNCLEAR` or `NO PRICE` → decide from the lots, else one manual `trade link` with looser filters (same rarity), then say «ціна непевна».
 3. Verdict by the realistic quick-sale price, not the starting one:
    - **ПРОДАТИ**: `sell_min_ex` or more (Exalted, `user/config.json`, 5 by default; the script prints it in every verdict). Give the starting price and the price to drop to.
@@ -53,6 +54,7 @@ Market value only. Never mention the user's gear, resistances, attributes or bui
 The user's own lots listed more than 2 days ago: a new price or the vendor. Advice only: the user changes prices and takes items out.
 
 - **`Listed` is the time since the last change, not since the first listing.** Checked in game (1.0): the API field `listing.indexed` (UTC) is what the site shows as «listed … ago»; a new price or a move to another cell resets it within minutes, untouched lots in the same tab keep theirs, and some lots reset with neither price nor cell changed (cause unknown). So a lot can be older than shown: say so when the user has just rearranged the tab.
+- **App mode** (the chat has the `[PoE2 Market app]` mark): the app reads the lots, never open a tab for them. `ownLots` in the attached data → skip steps 1–2 and run step 3 on its `file` (nothing to copy or close); name `youngerThan2Days` and `notRead` in the reply when they are not 0. No `ownLots` → ask the user to press `My lots` in the app, and stop. The user gives an account name → save it as `trade_account` in `user/config.json` first.
 
 1. `py scripts/sell_check.py --my-lots-link` prints the link (`trade_account` in `user/config.json`; empty → ask the user for the account name with its #number). `preview_open` it with `reuseExistingTab=false`, `open=false` (allowed on the GGG trade site only: the link holds the account name).
    Title «Just a moment...» → wait a few seconds; still there → ask the user to pass the check.
