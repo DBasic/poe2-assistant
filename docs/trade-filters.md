@@ -117,6 +117,8 @@ Id = `<домен>.stat_<число>`; число спільне для доме
 
 Attack Speed на зброї; `implicit` — Fire Resistance на кільцях. Лоти, що збіглися в `rune` та `enchant`, мають ще й свій explicit. Рядок `crafted.`, `fractured.` або `desecrated.` потрібен, лише коли важливе саме походження мода.
 
+**Id з `|`** (`+# to Level of all Cyclone Skills` = `explicit.stat_448592698|252`) передавати цілим, з `value.min`. `poe2 trade link` розбиває його на id й `option`: сторінка показує «Unavailable Stat» і хибні 0 лотів. Такий запит складати вручну **[З]**.
+
 **Псевдостати**, усі з префіксом `pseudo.pseudo_`:
 - `total_elemental_resistance` (сума трьох, «to all» рахується тричі), `total_resistance`, `total_{fire,cold,lightning,chaos}_resistance`: explicit + implicit + **руни** **[З]**. Резист із руни зникне, якщо її замінити.
 - `total_life`: Life разом із Life від Strength [3]; кільця зі Strength без моду Life проходять **[З]**.
