@@ -4,8 +4,8 @@ For each item: search the same base, rarity and good mods at >= 90% of the rolls
 drop the weakest mod (at most half of them) and search again. A search is priced by its third cheapest lot (the cheapest ones are
 often bait). Fewer mods = worse lots too, so the true price lies between the searches: on different sides of `sell_min_ex` (user/config.json) -> UNCLEAR.
 A lot identical to the item is the user's own listing: shown, not counted.
-A text with a "Listed:" line comes from my_lots.js (the user's own lot, mode "My lots"): its price and age are printed too, and
-the lots keep the currency they are asked in.
+A text with a "Listed:" line comes from my_lots.js (the user's own lot, mode "My lots"): its price and age are printed too.
+Lots always keep the currency they are asked in, and live Divine/Chaos rates are printed on the first line.
 Searches run one by one on purpose: trade2 limits requests per IP, parallel runs only fail.
 
 Usage (relative to the market skill directory):
@@ -217,7 +217,7 @@ def tries(stats: list) -> list[list]:
 
 
 def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
-    """`rates` (exalted_rates): own lots, prices in the currency to list in."""
+    """`rates` (exalted_rates): live Divine/Chaos rates for showing lots and verdicts in listing currencies."""
     lines, asked = [], []
 
     def ask(x: dict) -> str:
@@ -281,7 +281,7 @@ def main() -> None:
         sys.exit("ERROR: no items found (needs in-game Ctrl+Alt+C text)")
     start = next((int(a[7:]) for a in sys.argv if a.startswith("--from=")), 1)
     rates = None
-    if not parse_only and any(p["own"] for p in plans):
+    if not parse_only:
         try:
             rates = exalted_rates()
         except RuntimeError as e:
@@ -295,7 +295,7 @@ def main() -> None:
             print(f"  {' '.join(p['args'])} | {p['stats']} | own: {p.get('lines')} | keep: {p['keep']}")
         else:
             try:
-                print("\n".join(price(p, rates if p["own"] else None)), flush=True)
+                print("\n".join(price(p, rates)), flush=True)
             except RuntimeError as e:
                 sys.exit(f"ERROR: {e}\nNot priced: {', '.join(x['name'] for x in plans[i:])}. Go on later with --from={i + 1}")
 
