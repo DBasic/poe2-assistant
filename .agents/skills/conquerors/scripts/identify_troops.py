@@ -39,6 +39,7 @@ FIXTURES_DIR = SKILL_DIR / "fixtures"
 TROOPS_JSON = DATA_DIR / "troops.json"
 DIGITS_JSON = DATA_DIR / "digits.json"
 BADGE_RANK1_PNG = DATA_DIR / "badge_rank1.png"
+BADGE_RANK2_PNG = DATA_DIR / "badge_rank2.png"
 BADGE_PLACED_PNG = DATA_DIR / "badge_placed.png"
 SIEGE_FRAME_PNG = DATA_DIR / "siege_frame.png"
 ARMY_JSON = REPO_ROOT / "user" / "character" / "army.json"
@@ -122,24 +123,50 @@ def load_badge(path: Path) -> np.ndarray | None:
     return imread(path)
 
 
-def detect_rank(cell_bgr: np.ndarray, badge_tmpl: np.ndarray | None, grid_name: str, ui_scale: float) -> int:
-    """Detect top-left gold rank/tier chevron badge on a troop card (1 = badged, 0 = standard)."""
+def load_rank_badges() -> list[tuple[int, np.ndarray]]:
+    out = []
+    for rank, path in ((2, BADGE_RANK2_PNG), (1, BADGE_RANK1_PNG)):
+        im = load_badge(path)
+        if im is not None:
+            out.append((rank, im))
+    return out
+
+
+def _gold_mask(bgr: np.ndarray, min_v: int = 140) -> np.ndarray:
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    return ((hsv[:, :, 2] > min_v) & (hsv[:, :, 1] > 35) & (hsv[:, :, 0] >= 10) & (hsv[:, :, 0] <= 35)).astype(np.uint8) * 255
+
+
+def detect_rank(cell_bgr: np.ndarray, badge_tmpl: list[tuple[int, np.ndarray]] | np.ndarray | None, grid_name: str, ui_scale: float) -> int:
+    """Detect top-left gold rank/tier chevron badge on a troop card (1 or 2 = badged, 0 = standard)."""
     if badge_tmpl is None:
         return 0
+    badges = [(1, badge_tmpl)] if isinstance(badge_tmpl, np.ndarray) else badge_tmpl
+    if not badges:
+        return 0
     h, w = cell_bgr.shape[:2]
-    roi = cell_bgr[0:int(h * 0.30), 0:int(w * 0.30)]
+    roi = cell_bgr[0:int(h * 0.35), 0:int(w * 0.32)]
     scale = ui_scale * (0.80 if grid_name == "mission" else 1.0)
-    tw = max(6, int(round(badge_tmpl.shape[1] * scale)))
-    th = max(6, int(round(badge_tmpl.shape[0] * scale)))
-    if roi.shape[0] < th or roi.shape[1] < tw:
-        return 0
-    rt = cv2.resize(badge_tmpl, (tw, th), interpolation=cv2.INTER_AREA)
-    sc = float(cv2.matchTemplate(roi, rt, cv2.TM_CCOEFF_NORMED).max())
-    if sc < 0.78:
-        return 0
-    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
-    gold = int(((hsv[:, :, 2] > 185) & (hsv[:, :, 1] > 35) & (hsv[:, :, 0] >= 10) & (hsv[:, :, 0] <= 35)).sum() / (scale * scale))
-    return 1 if gold >= 15 else 0
+    for rank, tmpl in badges:
+        tw = max(6, int(round(tmpl.shape[1] * scale)))
+        th = max(6, int(round(tmpl.shape[0] * scale)))
+        if roi.shape[0] < th or roi.shape[1] < tw:
+            continue
+        rt = cv2.resize(tmpl, (tw, th), interpolation=cv2.INTER_AREA)
+        mask = _gold_mask(rt, min_v=140)
+        mask_px = int((mask > 0).sum())
+        if mask_px < 10:
+            continue
+        res = cv2.matchTemplate(roi, rt, cv2.TM_CCOEFF_NORMED, mask=mask)
+        res = np.where(np.isfinite(res), res, 0.0)
+        _, sc, _, loc = cv2.minMaxLoc(res)
+        if sc < 0.72:
+            continue
+        mx, my = loc
+        patch_gold = _gold_mask(roi[my:my + th, mx:mx + tw], min_v=160)
+        if int(((patch_gold > 0) & (mask > 0)).sum()) >= mask_px * 0.55:
+            return rank
+    return 0
 
 
 def detect_placed(cell_bgr: np.ndarray, placed_tmpl: np.ndarray | None, grid_name: str, ui_scale: float) -> bool:
@@ -703,7 +730,7 @@ def check_missing_portrait(templates: list[Portrait], digits: dict) -> list[str]
     diffs = []
     for grid in ("army", "commander_1", "reserve"):
         img = FIXTURES_DIR / "army_3commanders.png"
-        for x in identify_grid(img, grid, templates, digits, load_badge(BADGE_RANK1_PNG)):
+        for x in identify_grid(img, grid, templates, digits, load_rank_badges()):
             rest = [p for p in templates if p.troop["id"] != x["id"]]
             wrong, score, lead = match_cell(x["cell"], rest, badge=x["rank"] > 0)
             if wrong:
@@ -713,7 +740,7 @@ def check_missing_portrait(templates: list[Portrait], digits: dict) -> list[str]
 
 def run_tests() -> int:
     templates, digits = load_templates(), load_digits()
-    marks = [load_badge(p) for p in (BADGE_RANK1_PNG, BADGE_PLACED_PNG, SIEGE_FRAME_PNG)]
+    marks = [load_rank_badges(), load_badge(BADGE_PLACED_PNG), load_badge(SIEGE_FRAME_PNG)]
     fixtures = sorted(FIXTURES_DIR.glob("*.json"))
     jobs = [(jf.name, lambda jf=jf: check_fixture(jf, templates, digits, *marks)) for jf in fixtures]
     jobs.append(("missing portrait -> UNKNOWN", lambda: check_missing_portrait(templates, digits)))
@@ -743,7 +770,7 @@ def main() -> int:
     force = "--force" in args
     templates = load_templates()
     digits = load_digits()
-    badge_tmpl = load_badge(BADGE_RANK1_PNG)
+    badge_tmpl = load_rank_badges()
     placed_tmpl = load_badge(BADGE_PLACED_PNG)
     siege_tmpl = load_badge(SIEGE_FRAME_PNG)
 
