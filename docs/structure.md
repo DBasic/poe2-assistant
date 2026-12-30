@@ -40,7 +40,7 @@ PoE2/
 │  ├─ SKILL.md                      правила пошуку, порівняння й гейти перед відповіддю
 │  ├─ market_template.html          дизайн картки маркету: render_market.py бере з нього стилі, тіло — зразок
 │  └─ scripts/                      скрипти скіла market (відносні шляхи, не прив'язані до розташування теки)
-│     ├─ render_market.py           user/character/market.json → market.html (картка для html_render)
+│     ├─ render_market.py           user/character/market.json → market.html (картка для html_render); --app → cards/app/<id>.json (картка для застосунку PoE2 Market)
 │     ├─ market_budget.py           ліквідний бюджет зі stash.json за живим курсом + валюти пошуку
 │     ├─ sell_check.py              ціна швидкого продажу вставлених предметів
 │     ├─ exchange_price.py          погодинні ціни Currency Exchange (руни, Alloy, валюта)

@@ -9,10 +9,14 @@ The meta line (character, level, act, gold left, Exalted/Chaos in stash) comes f
 and stash.json, never from market.json.
 
 Usage:
-  py scripts/render_market.py [path/to/market.json]  # relative to the market skill directory
+  py scripts/render_market.py [--app] [path/to/market.json]  # relative to the market skill directory
     # line 1: user/character/cards/market.html
     # line 2: temp copy with all visible tabs stacked, whose html_preview contentHeight = tallest tab
     # exit 1 + one line per schema/gate error
+    # --app (the chat is shown in the PoE2 Market app): instead of both files writes
+    #   user/character/cards/app/<id>.json {"version", "title", "html"}, never overwritten by another card
+    #   (id = hash of the content), and prints only its mark "[market-card:<id>]" for the reply.
+    #   The app reads this format (soft/poe2-market, src-tauri/src/agent/card.rs): change both together
 
 market.json schema:
   {"generated_at": ISO, "reloaded_at": ISO, "slot": str, "budget": str, "next_stage": str, "note"?: str,
@@ -56,6 +60,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 import re
 import sys
 import tempfile
@@ -70,6 +75,8 @@ sys.path.insert(0, str(ROOT / "scripts"))  # poe2_status
 MARKET = ROOT / "user" / "character" / "market.json"
 TEMPLATE = HERE.parent / "market_template.html"
 OUT = ROOT / "user" / "character" / "cards" / "market.html"
+APP_CARDS = OUT.parent / "app"
+APP_CARD_VERSION = 1
 SNAPSHOT = ROOT / "user" / "character" / "snapshot.json"
 STASH = ROOT / "user" / "character" / "stash.json"
 STATIC_ICONS = ROOT / "data" / "stash-icons" / "static.json"
@@ -618,9 +625,22 @@ def render(m: dict) -> str:
     return f'{head}<body><div class="card">{hdr}{cur_html}{body}</div></body></html>'
 
 
+def write_app_card(slot: str, html: str) -> str:
+    """Save the card for the PoE2 Market app and return the mark that names it in the reply."""
+    card = {"version": APP_CARD_VERSION, "title": NAME_RE.sub(r"\2", slot), "html": html}
+    data = json.dumps(card, ensure_ascii=False).encode("utf-8")
+    card_id = hashlib.sha256(data).hexdigest()[:16]
+    APP_CARDS.mkdir(parents=True, exist_ok=True)
+    part = APP_CARDS / f"{card_id}.{os.getpid()}.tmp"
+    part.write_bytes(data)
+    part.replace(APP_CARDS / f"{card_id}.json")  # the app never sees half a file
+    return f"[market-card:{card_id}]"
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else MARKET
+    args = [a for a in sys.argv[1:] if a != "--app"]
+    src = Path(args[0]) if args else MARKET
     try:
         data = json.loads(src.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
@@ -631,6 +651,9 @@ def main() -> None:
         print("\n".join(errs))
         sys.exit(1)
     html = render(data)
+    if "--app" in sys.argv[1:]:
+        print(write_app_card(data["slot"], html))
+        return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
     stack = ".panes{display:grid}.pane{display:block!important;grid-area:1/1;visibility:hidden}</style>"
