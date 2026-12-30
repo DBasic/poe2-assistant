@@ -14,7 +14,7 @@ Usage:
     # line 2: temp copy with all visible tabs stacked, whose html_preview contentHeight = tallest tab
     # exit 1 + one line per schema/gate error
     # --app (the chat is shown in the PoE2 Market app): instead of both files writes
-    #   user/character/cards/app/<id>.json {"version", "title", "html"}, never overwritten by another card
+    #   user/character/cards/app/<id>.json {"version", "title", "html", "lots"?}, never overwritten by another card
     #   (id = hash of the content), and prints only its mark "[market-card:<id>]" for the reply.
     #   The app reads this format (soft/poe2-market, src-tauri/src/agent/card.rs): change both together
 
@@ -26,6 +26,7 @@ market.json schema:
    "tabs": {"ready"?: [Lot], "attr_switch"?: [Lot], "craft"?: [Lot]}}
   Lot = {"badge"?: str, "badge_kind"?: "fav|attr|craft|default", "fav"?: bool,
          "name": str, "base"?: str, "tab": str, "row": int,
+         "search_url"?: str, "listing_id"?: str,
          "price": str, "gold_fee": int,
          "tooltip": {
            "rarity": "rare|magic|uniq|norm", "runeforged"?: bool,
@@ -68,6 +69,7 @@ from datetime import datetime
 from functools import lru_cache
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / "AGENTS.md").exists())
@@ -96,6 +98,8 @@ BADGE_KINDS = ("fav", "attr", "craft", "default")
 MARTIAL_WEAPON_WORDS = ("sword", "axe", "mace", "bow", "spear", "crossbow", "quarterstaff", "claw", "dagger", "flail")
 RES_CAP = 75
 SKILL_RE = re.compile(r"Grants Skill:?\s*(?:Level \d+\s+)?(.+)", re.I)
+LISTING_ID_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+TRADE_HOSTS = ("www.pathofexile.com", "pathofexile.com")
 CUR_ALIASES = {
     "ex": "Exalted Orb",
     "exalt": "Exalted Orb",
@@ -244,6 +248,19 @@ def _validate_risks(lot: dict, conditions: list[str], p: str, errs: list[str]) -
             errs.append(f"{p}.risks: no entry with condition '{c}' (Gate #7)")
 
 
+def _is_trade_search_url(raw: str) -> bool:
+    raw = raw.strip()
+    if not raw or len(raw) > 8192:
+        return False
+    u = urlsplit(raw)
+    if u.scheme != "https" or (u.hostname or "").lower() not in TRADE_HOSTS or u.port is not None or u.username or u.password:
+        return False
+    segs = [s for s in u.path.split("/") if s]
+    if len(segs) not in (4, 5) or segs[:3] != ["trade2", "search", "poe2"]:
+        return False
+    return len(segs) == 5 or any(p.startswith("q=") and len(p) > 2 for p in u.query.split("&"))
+
+
 def validate(m: dict) -> list[str]:
     errs: list[str] = []
     for f in ("generated_at", "reloaded_at", "slot", "budget", "next_stage"):
@@ -290,6 +307,15 @@ def validate(m: dict) -> list[str]:
                         errs.append(f"{p}.{f}: required non-empty string")
                 if not isinstance(lot.get("row"), int) or lot["row"] < 1:
                     errs.append(f"{p}.row: int >= 1 required")
+                search_url = lot.get("search_url")
+                if search_url is not None and (not isinstance(search_url, str) or not _is_trade_search_url(search_url)):
+                    errs.append(f"{p}.search_url: valid https://www.pathofexile.com/trade2/search/poe2/... URL required")
+                listing_id = lot.get("listing_id")
+                if listing_id is not None:
+                    if not isinstance(listing_id, str) or not LISTING_ID_RE.match(listing_id.strip()):
+                        errs.append(f"{p}.listing_id: 64 hex characters required")
+                    elif not search_url:
+                        errs.append(f"{p}.listing_id: requires search_url")
                 if not isinstance(lot.get("gold_fee"), int) or lot["gold_fee"] < 0:
                     errs.append(f"{p}.gold_fee: int >= 0 required (Gate #3)")
                 if lot.get("badge_kind", "default") not in BADGE_KINDS:
@@ -544,7 +570,7 @@ def render_risks(risks: list[dict]) -> str:
     return "".join(rows)
 
 
-def render_lot(lot: dict, gold: int, bonded: bool) -> str:
+def render_lot(lot: dict, gold: int, bonded: bool, lot_index: int | None = None) -> str:
     fav = bool(lot.get("fav") or lot.get("badge_kind") == "fav")
     cls = "lot fav" if fav else "lot"
     bkind = lot.get("badge_kind", "fav" if fav else "default")
@@ -586,10 +612,26 @@ def render_lot(lot: dict, gold: int, bonded: bool) -> str:
         f'<div class="side-top">{badge}{loc}</div>'
         f"{render_risks(lot['risks'])}{price_block}{res_block}{diff_block}{callouts}{why}</div>"
     )
-    return f'<div class="{cls}">{render_tooltip(lot, bonded)}{side}</div>'
+    attr = f' data-card-lot="{lot_index}"' if lot_index is not None else ""
+    return f'<div class="{cls}"{attr}>{render_tooltip(lot, bonded)}{side}</div>'
 
 
-def render(m: dict) -> str:
+def extract_card_lots(m: dict) -> list[dict[str, str]]:
+    """Collect optional trade search links per rendered lot in tab order for --app mode."""
+    tabs_data = m.get("tabs") or {}
+    out: list[dict[str, str]] = []
+    for key, _ in TABS:
+        for lot in tabs_data.get(key) or []:
+            entry: dict[str, str] = {}
+            if isinstance(lot.get("search_url"), str) and lot["search_url"].strip():
+                entry["search_url"] = lot["search_url"].strip()
+            if isinstance(lot.get("listing_id"), str) and lot["listing_id"].strip():
+                entry["listing_id"] = lot["listing_id"].strip().lower()
+            out.append(entry)
+    return out
+
+
+def render(m: dict, app_mode: bool = False) -> str:
     head = TEMPLATE.read_text(encoding="utf-8").split("<body>", 1)[0]
     st, gold, cur_str, stats = load_live()
     stage_lbl = f'Act {st["act"]}' if st.get("act") else "Ендгейм"
@@ -616,18 +658,25 @@ def render(m: dict) -> str:
             f'<label for="t{n}">{title}<span>{len(lots)}</span></label>'
             for n, (_, title, lots) in enumerate(active_tabs, 1)
         )
-        panes = "".join(
-            f'<div class="pane" id="p{n}">{"".join(render_lot(lot, gold, stats["bonded"]) for lot in lots)}</div>'
-            for n, (_, _, lots) in enumerate(active_tabs, 1)
-        )
+        lot_idx = 0
+        pane_htmls: list[str] = []
+        for n, (_, _, lots) in enumerate(active_tabs, 1):
+            lot_parts: list[str] = []
+            for lot in lots:
+                lot_parts.append(render_lot(lot, gold, stats["bonded"], lot_idx if app_mode else None))
+                lot_idx += 1
+            pane_htmls.append(f'<div class="pane" id="p{n}">{"".join(lot_parts)}</div>')
+        panes = "".join(pane_htmls)
         body = f'{radios}<div class="tabs">{labels}</div>{note_html}<div class="panes">{panes}</div>'
 
     return f'{head}<body><div class="card">{hdr}{cur_html}{body}</div></body></html>'
 
 
-def write_app_card(slot: str, html: str) -> str:
+def write_app_card(slot: str, html: str, lots: list[dict[str, str]] | None = None) -> str:
     """Save the card for the PoE2 Market app and return the mark that names it in the reply."""
-    card = {"version": APP_CARD_VERSION, "title": NAME_RE.sub(r"\2", slot), "html": html}
+    card: dict[str, object] = {"version": APP_CARD_VERSION, "title": NAME_RE.sub(r"\2", slot), "html": html}
+    if lots and any(lots):
+        card["lots"] = lots
     data = json.dumps(card, ensure_ascii=False).encode("utf-8")
     card_id = hashlib.sha256(data).hexdigest()[:16]
     APP_CARDS.mkdir(parents=True, exist_ok=True)
@@ -650,9 +699,10 @@ def main() -> None:
     if errs:
         print("\n".join(errs))
         sys.exit(1)
-    html = render(data)
-    if "--app" in sys.argv[1:]:
-        print(write_app_card(data["slot"], html))
+    app_mode = "--app" in sys.argv[1:]
+    html = render(data, app_mode=app_mode)
+    if app_mode:
+        print(write_app_card(data["slot"], html, extract_card_lots(data)))
         return
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(html, encoding="utf-8")
