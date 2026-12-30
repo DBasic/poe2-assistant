@@ -36,7 +36,7 @@ Never push the shared project repo unless the user asks for exactly that.
    - Loot filters the user has → `filters/`.
 4. **`build.json`.** Draft it from `templates/build/build.json` (example of another build: replace every value) by the field list in `scripts/build_info.py`:
    - `core_skills`: the skills that deal the damage, names exactly as in `snapshot.json`; `ascendancy` as in the game;
-   - `stages` in order, `planner` patterns matching real files, each endgame stage with a `doc`; the switch between endgame stages by `needs_passive` or `min_level`;
+   - `stages` in order, `planner` patterns matching real files, each endgame stage with a `doc` and, when the guide lists jewels, a `goal` (the author's document it leads to); the switch between endgame stages by `needs_passive` or `min_level`;
    - `rules`: only what a guide or the data proves and an agent would otherwise get wrong. `off_build`: words of passives this build cannot use; unsure → leave out;
    - `guide.variants`: endgame variants only; the names from step 3.
 

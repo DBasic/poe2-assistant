@@ -25,7 +25,8 @@ advice.json schema:
             or {"use": id, ...}: a draft step of advice_facts.py (raw/advice-draft.json). Fields given here replace the
             draft's, "why_add" is appended to its why. The render writes the full step into advice.json, and refuses
             drafts made from another snapshot or stash.
-            tags say where a passive option comes from; pick = the agent's own choice, one per tab.
+            tags say where the choice comes from, required on every do/wait step of Loadout, Passive Skills and Gems (but
+            «Рівні гемів»); pick = the agent's own choice, one per tab.
             status wait → label «Чекає», no → «Не робити» unless "label" is given ("" hides the label).
   Resists = {"title": str, "note"?: str, "rows": [{"name": "Fire|Cold|Lightning|Chaos", "now": int, "next": int}]}
             bar length = next / 75 (cap).
@@ -56,6 +57,7 @@ ICONS = HERE.parent / "icons"
 MEASURE = Path(tempfile.gettempdir()) / "advice_measure.html"
 TABS = (("gems", "Gems"), ("loadout", "Loadout"), ("passives", "Passive Skills"), ("atlas", "Atlas"))
 REQUIRED_TABS = ("gems", "loadout", "passives")
+LEVELS = "Рівні гемів"  # raising a gem already in use is not a choice between sources
 TRIGGERS = ("snapshot", "stash", "manual")
 STATUS = {"do": "", "wait": "Чекає", "no": "Не робити"}
 TAG_RE = re.compile(r"plan|popular \d+/\d+|find")
@@ -152,6 +154,9 @@ def validate(a: dict) -> list[str]:
                     errs.append(f"{q}.status must be one of {list(STATUS)}")
                 if bad := [t for t in st.get("tags") or [] if not TAG_RE.fullmatch(t)]:
                     errs.append(f"{q}.tags: unknown {bad}, use plan, popular N/M, find")
+                if (key in REQUIRED_TABS and "generated_at" not in tab and s.get("title") != LEVELS and st.get("status") != "no"
+                        and not st.get("tags")):  # generated_at = a tab carried over from an older card
+                    errs.append(f"{q}.tags missing: say where the choice comes from, plan, popular N/M or find")
                 if {"plan", "find"} <= set(st.get("tags") or []):
                     errs.append(f"{q}.tags: find means not in the plan")
                 if sum(o.get("pct", 0) for o in st.get("odds") or []) > 100.5:

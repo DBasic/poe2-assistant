@@ -11,6 +11,7 @@ Fields (all optional, the scripts say what they miss):
     planner       file in planner/, wildcards allowed
     acts          campaign acts it covers; a stage without `acts` is an endgame one
     doc           stage document with the «| Слот |» priority table
+    goal          the author's document this stage leads to: source of the planned jewels
     needs_passive, min_level   an endgame stage starts when this node is taken / this level is reached
   guide         settings of extract_build.py (Mobalytics guide -> markdown)
 """
@@ -87,6 +88,10 @@ def plan(st: dict) -> Plan:
         raise FileNotFoundError(f"build.json: no file {st['planner']} in {PLANNER}")
     data = json.loads(path.read_text(encoding="utf-8"))
     return Plan(path.name, data.get("passives") or [], data.get("skills") or [])
+
+
+def goal_doc(st: dict) -> Path | None:
+    return BUILD / st["goal"] if st.get("goal") else None
 
 
 def stage_doc(st: dict) -> Path | None:

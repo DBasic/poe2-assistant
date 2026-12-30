@@ -275,6 +275,24 @@ def gear_section(con: sqlite3.Connection, snap: dict, stash: dict, doc: Path | N
 
 # --- gems -------------------------------------------------------------------------------------------------------------
 
+def jewel_section(snap: dict, goal: Path | None) -> list[str]:
+    """Jewels worn, the ones in the author's goal document, and what similar players wear."""
+    key = lambda name: re.sub(r"[^a-z]", "", name.split("—")[0].lower())  # the guide writes names without apostrophes
+    out = [f"* {j['name']} [{j['rarity']}]: {'; '.join(j['mods'])}" for j in snap["jewels"]]
+    worn, sockets = {key(j["name"]) for j in snap["jewels"]}, set(snap["passive_ids"]["main"])
+    block = re.search(r"### Jewel Sockets.*?(?=\n#|\Z)", goal.read_text(encoding="utf-8"), re.S) if goal else None
+    out.append(f"Author's jewels, {goal.name} (tag `plan`):" if block else "NOTE: no author's jewel list: build.json stage has no `goal` with «### Jewel Sockets»")
+    for name, unique, node, mods in re.findall(r"- \*\*(.+?)\*\*( \*\(Unique\)\*)? \(`node-(\d+)`\)(?: — (.+))?", block[0] if block else ""):
+        out.append(f"  {name}" + (f": {mods}" if mods else "") + f" | socket {node} {'taken' if int(node) in sockets else 'NOT taken'}"
+                   + ((" | worn" if key(name) in worn else " | MISSING") if unique else ""))
+    peers = [load(f)["jewels"] for f in sorted(PEERS.glob("*.json")) if not f.name.startswith("_")]
+    if peers:
+        top = lambda names: ", ".join(f"{n} {c}/{len(peers)}" for n, c in Counter(names).most_common(8))
+        out.append("Similar players, uniques: " + top(n for p in peers for n in {j["name"].split(" — ")[0] for j in p if j["rarity"] == "Unique"}))
+        out.append("Similar players, rare jewel mods: " + top(m for p in peers for m in {m for j in p if j["rarity"] == "Rare" for m in j["mod_ids"]}))
+    return out
+
+
 def gem_requirements(snap: dict, tables: dict) -> dict[str, dict[str, int]]:
     out = {}
     for s in snap["skills"]:
@@ -506,20 +524,20 @@ def pob_section(snap: dict, stash: dict, cand: dict) -> tuple[list[str], dict[st
         for out in spare or [None]:
             edit = {"skill": name, "gem": out, "op": "replace_support", "support": new} if out else {"skill": name, "gem": new, "op": "add_support"}
             text = f"[gem:{name}]: замінити [gem:{out}] на [gem:{new}]" if out else f"[gem:{name}]: поставити [gem:{new}]" + ("" if free > 0 else " у новий сокет")
-            draft = {"text": text, "why": why}
+            draft = {"text": text, "why": why, "tags": ["plan"]}
             orbs = [] if out or free > 0 else socket_orbs(skills[name], stash)
             orb = next((x for x in orbs if x[1]), orbs[0] if orbs else None)
             if orb:
                 why += f" Сокет: 1 із {orb[1]} [cur:{orb[0]}]." if orb[1] else f" Сокет: бракує [cur:{orb[0]}]."
                 draft["why"] = why
             if not lv or (orb and not orb[1]):
-                draft = {"status": "wait", "text": text, "why": why}
+                draft |= {"status": "wait"}
             jobs.append((f"sup:{name}+{new}" + (f"-{out}" if out else ""), f"{name}: {f'{out} -> ' if out else '+ '}{new}"
                          + ("" if out or free > 0 else " (NO FREE SOCKET)"), {"skill": name, "gem_edits": [edit]}, draft))
     taken = {n for v in snap["passive_ids"].values() for n in v or []}
     for name, n, path, route, ws in cand["nodes"]:
         attrs = route.count("Attribute")
-        draft = {"text": f"Взяти [node:{name}] ({ws})", "why": f"{len(path)} очк.: {' → '.join(route)}." + (f" Attribute: {attrs}, обрати STR/DEX/INT." if attrs else "")}
+        draft = {"text": f"Взяти [node:{name}] ({ws})", "why": f"{len(path)} очк.: {' → '.join(route)}." + (f" Attribute: {attrs}, обрати STR/DEX/INT." if attrs else ""), "tags": ["plan"]}
         for s in core:
             jobs.append((f"node:{n}", f"{name} [{ws}], {len(path)} pts, on {s}", {"skill": s, "nodes": [x for x in path if x not in taken]}, draft))
     for name, path in cand["options"]:
@@ -635,6 +653,7 @@ def main() -> None:
     print("\n".join(gem_section(con, snap, stash, tables, planner, int(state["level"]), cand)))
     print("\n# Gear")
     print("\n".join(gear_section(con, snap, stash, build_info.stage_doc(stage), gem_requirements(snap, tables), support_requirements(con, snap), cand)))
+    print("\n# Jewels\n" + "\n".join(jewel_section(snap, build_info.goal_doc(stage))))
     print("\n# Passives\n" + "\n".join(passive_section(snap, log, planner, int(state["level"]), cand)))
     lines, drafts = pob_section(snap, stash, cand)
     if warm:
