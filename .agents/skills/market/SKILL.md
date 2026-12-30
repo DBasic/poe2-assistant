@@ -1,6 +1,6 @@
 ---
 name: market
-description: "Use when the user asks about the trade market (маркет, трейд): an upgrade or price check, a pasted trade link or listing, an item they just bought on trade, their own trade listings (мої лоти, старі лоти, що не продається), dropped items pasted to check for sale (продати, скільки вартує), or a choice between rewards by price (Runeshape Combinations screenshot)."
+description: "Use when the user asks about the trade market (маркет, трейд): an upgrade or price check, a search link to watch lots themselves (дай фільтр), a pasted trade link or listing, an item they just bought on trade, their own trade listings (мої лоти, старі лоти, що не продається), dropped items pasted to check for sale (продати, скільки вартує), or a choice between rewards by price (Runeshape Combinations screenshot)."
 ---
 
 # market
@@ -27,6 +27,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 | Mode | When | Steps | Output |
 |---|---|---|---|
 | **Upgrade search** | Slot upgrade, pasted listing, or follow-up filter (e.g. Attack Speed) | 1 → 2 → 3 → 4 → 5 → 6 | HTML card |
+| **Filter link** | «дай фільтр на …»: the user watches and picks lots themselves | Mods to want (author's docs, `user/my-build.md`; own ideas marked `find`) → 3 | Link(s) in plain text: required mods, lots found, lowest price, what not to overpay for |
 | **Sell check** | Item(s) pasted to learn the sale value («на продаж», «скільки вартує», or several items without words) | Only the «Sell check» section | Table with one verdict per item |
 | **My lots** | «перевір мої лоти», «що зі старими лотами», what to reprice or take down | Only the «My lots» section | Table with one verdict per lot older than 2 days |
 | **Resources** | Buy/compare essences, runes, orbs, omens, uncut gems, catalysts | 1 → 3 (Resources) | Concise plain text (all tiers + alternatives) |
@@ -73,13 +74,15 @@ The user's own lots listed more than 2 days ago: a new price or the vendor. Advi
    **Done when:** `snapshot.json`, `stash.json`, and `progress.md` are read (plus snapshot refreshed and replaced slot confirmed if post-purchase).
 2. **Budget and limits (Upgrade search).** Run `py scripts/market_budget.py` to get live exchange rates, total liquid balance (Div + Chaos + Ex converted), the ~70% soft ceiling, and which currencies fit the current budget. No budget named → use that ~70% total liquid ceiling as a **soft guide** (currencies are exchangeable, so a Chaos lot can exceed Chaos on hand if Divine covers it; a clearly better upgrade slightly above 70% can still be shown as an option with the exchange note). Rank by build value per price and state which price tier is worth buying vs overpaying so the user decides whether to tighten or raise the cap. User names caps (e.g. «до 10 ex або 2 chaos», «до 2 div») → override the defaults with one search per named currency up to its cap; load and read every lot in the browser; rank by value for the build within the cap, never by price alone. Every stat the user names (e.g. attack speed) is a required filter. Count gold fee apart from price and compare total cost (currency + gold fee vs `stash.json`).
    **Done when:** `market_budget.py` ran (or user-named currency caps are set), required stat filters, and currency/gold balance from `stash.json` are fixed.
-3. **Search** with `poe2 trade link` (poe2brain); own queries, weighted score, sort keys, JSON templates: `docs/trade-filters.md`:
+3. **Search** with `poe2 trade link` (poe2brain).
+   - **Upgrade search, Filter link:** before the first search read `docs/trade-filters.md` in full, not by grep: a wrong stat id gives 0 lots with no error, the CLI breaks ids with `|`, and the search limits are there.
+   - **0 lots** proves nothing until each required stat, searched alone, returns lots.
    - **Stat syntax (all modes):** `flat phys`, `#% total to Cold Resistance >= N` (pseudo totals include implicits); unknown name → `--search-stats "<text>"`.
    - **Flags (Upgrade search):** `--max-level <char level>` (+1 if the user says next level is near), `--securable`, `--currency <each active currency>`, `--max-price N` (from step 2 caps), `--sort price_asc` (or `price_desc` / stat sort for top upgrades), `--fetch-sample 10`.
    - **Implicit traps (Upgrade search):** before searching, check whether the slot relies on Augment (Rune) sockets (e.g. Iron Runes on a physical weapon) → pass `--exclude "Bejewelled"` (Jewel socket blocks rune sockets); do not exclude if the build wants a Jewel socket. Own `Trade2Client()` queries skip this flag: add `{"type":"not","filters":[{"id":"implicit.stat_3776010149"}]}` to `stats` in every query, card tabs included.
    - **Upgrade search — two routes:** search both finished rares and magic/rare crafting bases with wanted mods + an open prefix/suffix for a guaranteed essence (from `stash.json` or exchange; `--rarity magic` for the second route).
    - **Resources (essence, rune, orb, omen, uncut gem, catalyst):** price every tier/level (Lesser / normal / Greater / Perfect, gem level) and every alternative doing the same job (e.g. rune vs essence for a resistance) with its level requirement, then name the best value; never quote one option alone.
-   **Done when:** `poe2 trade link` returned URLs for every required currency/route/tier with no attribute filters and implicit traps checked.
+   **Done when:** `poe2 trade link` returned URLs for every required currency/route/tier with no attribute filters and implicit traps checked; every link given to the user returned lots, or its 0 was proved as above.
 4. **Browser (Upgrade search).** **Tabs:** one tab per active currency (the price filter takes one currency). Within a currency, use one search broad enough for all its card lots; add a tab only for a lot that search cannot show. Run helper searches and checks in an already open tab (`preview_navigate`). Before replying, leave open only tabs with card lots, each on its own search, and close the rest you opened. Claim a tab is open only after `preview_status` shows `visible:true`; verify each search rendered results (not 0 rows) in the same sort order as `tab`/`row`. Read every lot's gold fee, real sockets, weapon damage/APS, and row number via `preview_evaluate`.
    **Done when:** `preview_status` shows `visible:true` only for card-referenced tabs, each has >0 rows in matching sort order, and `preview_evaluate` captured fee, sockets, weapon props, and row for every candidate.
 5. **Judge every candidate (Upgrade search)** against what is equipped now and against the items it replaced:
