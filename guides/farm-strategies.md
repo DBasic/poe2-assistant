@@ -89,7 +89,7 @@ updated: "2026-12-29"
 | 4 | `Diverse Control` | — | 8 | +2 очки кожній гілці Genesis Tree |
 | 5 | `Growing Wealth` | — | 10 | +5 очок гілці Currency |
 | 6 | `Reactive Hiveseeding` | — | 14 | 10% шанс додати Hive на сусідню мапу; спершу відкрий Breach Stronghold |
-| 7 | `Tear Open the Rift` | додатковий Breachstone | 18 | моди на всі мапи Stronghold; лише після Xesht |
+| 7 | `Tear Open the Rift` | Major Breach (додатковий Breachstone) | 18 | моди на всі мапи Stronghold; Minor Breach — мод на одну мапу без другого каменя ([poe2db](https://poe2db.tw/us/Tear_Open_the_Rift)); лише після Xesht |
 
 ### Два варіанти
 
