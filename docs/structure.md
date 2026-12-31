@@ -75,6 +75,7 @@ PoE2/
 │  └─ progress.md                   цілі, нотатки й рішення (без живого стану)
 ├─ crafting/
 │  ├─ crafting-guide.md             крафт 1.0: ресурси, якість, salvage, корапт, що берегти
+│  ├─ valuable-bases.md             [ручний] дорогі бази (1.0): ціни, Exceptional, бази під Orb of Chance
 │  ├─ anoints.md                    [ручний] анойнт амулета: правила, емоції, де робити
 │  ├─ anoints-all.md                [auto] усі рецепти анойнтів (build_anoints.py)
 │  ├─ modifiers.md                  індекс модифікаторів по слотах (з poe2db)

@@ -229,17 +229,7 @@ checked: "2026-12-13"
 | Abyssal Echoes | Дозволяє **один раз** перекинути розкриття desecrated-мода |
 | Putrefaction | **Стирає всі моди речі** й дає замість них до 6 нерозкритих desecrated, **предмет коруптиться**. Лише на річ, модів якої не шкода (спершу підніми якість і додай сокети) |
 
-**Orb of Chance: що ловити.** Лише Normal база з ilvl не нижчим за drop level уніка; boss- і league-уніки не випадають ([poe2wiki](https://www.poe2wiki.net/wiki/Orb_of_Chance)). Шансів GGG не публікує.
-
-| Біла база | Унік | Відомі спроби |
-|---|---|---|
-| Utility Belt | [Mageblood](https://www.poe2wiki.net/wiki/Mageblood) | 0 із 3207 (з них 908 у 1.0) [T] |
-| Heavy Belt | Headhunter | 1 із 3492 (0.5.x); для 1.0 підрахунку немає [T] |
-| Tribal Mask | [The Vertex](https://www.poe2wiki.net/wiki/The_Vertex): 2 варіанти, ціна залежить від варіанта | немає |
-
-- **Не можна:** [The Fallen Formation](https://poe2wiki.net/wiki/The_Fallen_Formation) (лише з Eldra), [Rite of Passage](https://www.poe2wiki.net/wiki/Rite_of_Passage), Zerphi's Genesis, Ingenuity.
-- **Omen of Chance на поясах не працює на джекпот:** 266 із 266 спроб дали Cat O' Nine Tails [T].
-- [T] — [Timesaver, 28.12.2026](https://timesaver.gg/blog/poe2-orb-of-chance-guide): зібрані підрахунки гравців; сайт продає валюту. Список баз також у [Maxroll](https://maxroll.gg/poe2/meta/best-unique-items-to-chance).
+**Orb of Chance:** на які білі бази кидати, окупність і заборонені уніки — [[valuable-bases#6. Orb of Chance: на що кидати|Цінні бази]].
 
 Amanamu Void omens спрацьовують не завжди, а з певним шансом.
 Повний список — [poe2db: Omen](https://poe2db.tw/us/Omen).
