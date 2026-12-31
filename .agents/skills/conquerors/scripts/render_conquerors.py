@@ -44,7 +44,7 @@ conquerors.json schema:
 
   Slot = {"row": "I|II", "col": 1..4, "id": str, "count"?: int, "rank"?: int,
           "stack_power"?: int, "weak"?: bool, "focus"?: int,
-          "delta"?: str, "delta_kind"?: "up|swap|bad", "source"?: str, "replaces"?: str,
+          "source"?: str, "delta"?: str, "delta_kind"?: "up|swap|bad", "replaces"?: str,  # commander delta/replaces auto-computed from army.json if omitted
           "badges"?: [{"text": str, "kind": "insp|invig|endur|heal|shield|good|warn|neu"}]}
          or {"row": "II", "col": 1..4, "siege": true, "name"?: str, "badges"?: [Badge]}
   TroopRef = {"id": str, "count"?: int, "rank"?: int}
