@@ -2,7 +2,7 @@
 title: "Стратегії фарму (1.0): що прокачати, що купити, як бігати"
 tags: [poe2, guides, atlas, farming, endgame]
 patch: 1.0
-updated: "2026-12-29"
+updated: "2026-12-31"
 ---
 
 # Стратегії фарму (PoE 2 v1.0)
@@ -15,11 +15,12 @@ updated: "2026-12-29"
 > 3. [[#3. Breach і Genesis Tree|Breach і Genesis Tree]]
 > 4. [[#4. Grand Expedition|Grand Expedition]]
 > 5. [[#5. Ritual і Rite of the Nameless|Ritual і Rite of the Nameless]]
-> 6. [[#6. Abyss і Delirium|Abyss і Delirium]]
-> 7. [[#7. Замки (Signets)|Замки (Signets)]]
-> 8. [[#8. Boss rush|Boss rush]]
-> 9. [[#9. Інші фарми|Інші фарми]]
-> 10. [[#10. Джерела|Джерела]]
+> 6. [[#6. Abyss|Abyss]]
+> 7. [[#7. Delirium|Delirium]]
+> 8. [[#8. Замки (Signets)|Замки (Signets)]]
+> 9. [[#9. Boss rush|Boss rush]]
+> 10. [[#10. Інші фарми|Інші фарми]]
+> 11. [[#11. Джерела|Джерела]]
 
 ---
 
@@ -31,9 +32,10 @@ updated: "2026-12-29"
 | [[#4. Grand Expedition\|Grand Expedition]], скрині | 5–9 Div/год [2] | майже нуль | будь-який |
 | Grand Expedition, ланцюг Remnants | 25–45 Div/год, один гравець [6] | середній | сильний захист і шкода |
 | [[#5. Ritual і Rite of the Nameless\|Ritual]] | ~20 Div/год, оцінка; розкид 10–35 [3] | ~7–8 Div на перший Rite | вижити в колі, кілька босів одразу |
-| [[#6. Abyss і Delirium\|Abyss]] | 8–31 Div/год [4] | низький | швидкий клір |
-| [[#7. Замки (Signets)\|Замки]] | 13–20 Div/год зі збором Supplies [5] | золото, війська | T15 на 6 модів, швидкий біг |
-| [[#8. Boss rush\|Boss rush]] | ~24 Div/год (73 Div за 3 год) [6] | майже нуль | шкода по одній цілі, швидкість |
+| [[#6. Abyss\|Abyss]] | 8–31 Div/год [4] | низький | швидкий клір |
+| [[#7. Delirium\|Delirium]] | Deli Rush — A-tier [6]; Abyss + Delirium ~20–26 Div/год [6]; 200% банк — ~2 Div сирими за мапу [13] | середній: повне дерево гілки (31 очко) [12][13] | швидкий клір; у 200% рари б'ють боляче [13] |
+| [[#8. Замки (Signets)\|Замки]] | 13–20 Div/год зі збором Supplies [5] | золото, війська | T15 на 6 модів, швидкий біг |
+| [[#9. Boss rush\|Boss rush]] | ~24 Div/год (73 Div за 3 год) [6] | майже нуль | шкода по одній цілі, швидкість |
 
 Це звіти окремих гравців за 17–24 грудня, а не середній дохід. Час на продаж у них здебільшого не входить.
 
@@ -240,7 +242,7 @@ updated: "2026-12-29"
 
 ---
 
-## 6. Abyss і Delirium
+## 6. Abyss
 
 **Суть:** останній Abyss мапи може відкрити підземелля **Abyssal Depths**. Саме звідти падають Omen of Light та інші цінні Omens. Один Omen of Light випадав приблизно раз на 20–40 мап [4].
 
@@ -290,7 +292,62 @@ Waystone тут важливіший за таблети [4].
 
 ---
 
-## 7. Замки (Signets)
+## 7. Delirium
+
+**Суть:** два режими. **Простий:** один Delirium Tablet разом із таблетами іншої механіки (2× Breach або 2× Abyss; кілька таблеток Delirium підсилюють туман, але тоді інші механіки на мапі не з'являються). **Банк туману:** бос мапи, убитий у тумані, може відкрити Grand Mirror на сусідній мапі; Grand Mirror розкидає постійний туман на ~10 сусідніх мап, Deliriousness у тумані росте до 200%, а на 100% одна з мап стає безкоштовним Simulacrum. Головна валюта Delirium — **Simulacrum Splinters** (300 = Simulacrum), але з монстрів вони падають лише з вузлом `Is this about me... or you?` у мапах рівня 75+ [13]; без нього Splinters не падають узагалі [11].
+
+**Відкрити:** квест *Strange Reflection* (The Withered Willow). Очки гілки (усього 31): +1 за кожну мапу біля The Withered Willow з рядком «Area contains a Mirror of Delirium», де бос убитий у тумані, і +3 за кожне вбивство Tangmazu [11]. Стратегії 1.0 рахують на повне дерево (31 очко) [12][13].
+
+### Гілка Атласу
+
+| № | Вузол | Вибір | Разом | Навіщо |
+|---|---|---|---|---|
+| 1 | `Is this about me... or you?` | — | 6 | Simulacrum Splinters із монстрів у мапах 75+ і 10% шансу, що Megalomaniac Jewel дасть 3 нотатки; без нього Splinters не падають. Потрібне завершене Simulacrum. Дорогою: `There's nowhere to hide...` (туман завжди розходиться на всі мапи навколо Simulacrum) і `You thought you were free?` (25% шансу, що на 100% Deliriousness перетвориться додатковий Simulacrum; теж потрібне завершене Simulacrum) |
+| 2 | `The mirrors... the mirrors!` | — | 8 | +50% Fracturing Mirrors у тумані: більше паків, Splinters і Emotions [11] |
+| 3 | `Come on! Face me!` | — | 10 | +25% шансу додаткових Unique Boss Shards у тумані; убитий Unique Monster зупиняє таймер туману на 10 с |
+| 4 | `You can't scare me anymore!` | — | 12 | Unique-монстри в тумані з 5% шансом кидають Potent Emotion: Humanoids — Potent Liquid Melancholy, Beasts — Potent Liquid Ferocity, Constructs — Potent Liquid Contempt. Потрібне активоване Grand Mirror |
+| 5 | `Recurring Nightmares` | Always the Same: туман розходиться на +4 мапи · Always Different: +30% Deliriousness у тумані | 14 | ширший туман від Grand Mirror; Always the Same беруть Fubgun, Maxroll і exilesbase [12][13][14]. Потрібне вбите Delirium Pinnacle Boss |
+| 6 | `You can't just wake up from this one.` | — | 16 | туман розсіюється на 30% повільніше; Simulacrum між хвилями дає вибір одного з шардів: Escalating Threats, Apex Predators, Pure Emotions |
+| 7 | `I see your true nature now!` | — | 18 | туман може проявити шарди з додатковим босом на арені боса мапи або гарантованим Grand Mirror: найшвидший спосіб рознести туман [11]. Потрібне активоване Grand Mirror |
+| 8 | `Is that the best you've got?!` | — | 20 | +50% шансу додаткових Escalation Shards у тумані: важчі рари й Pure-паки, більше луту. Потрібне активоване Grand Mirror |
+| 9 | `Are you sure you want to do that?` | — | 22 | мапи з Grand Mirror також мають Delirium Mirror; 20% шансу, що шарди в Simulacrum дадуть кілька виборів. Потрібне активоване Grand Mirror |
+| 10 | `Get out of my head!` | — | 24 | Magic-монстри в тумані мають 25% шансу на додатковий Delirium-модифікатор: малий приріст луту, більша небезпека [11] |
+| 11 | `These demons are all your own...` | — | 26 | Rare-монстри в тумані завжди проявляють Delirium Demons: більше монстрів, більша небезпека [11] |
+| 12 | `I'm not alone anymore!` | — | 28 | Azmeri Spirits у тумані дають Fracturing Mirror кожні 10 с; допомагає, лише коли дух поруч [11] |
+| 13 | `I know your childhood fears...` | — | 30 | 25% більше Liquid Emotions і 20% шансу Ancient; останнім, бо Ancient-емоції продаються дешевше за звичайні [11] |
+| 14 | `Grand Mirror Chance` (решта малих вузлів) | — | 31 | +5% шансу Grand Mirror за кожен; заповнюються після нотаток [11] |
+
+### Що купити
+
+| Варіант | Предмет | Фільтр | Порада |
+|---|---|---|---|
+| Deli Rush | 3× [Delirium: Splinters](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3836551197%22%2C%22value%22%3A%7B%22min%22%3A15%7D%7D%5D%7D%5D%2C%22type%22%3A%22Delirium%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Splinters 15%+; `of Phobia` 15%+ (Unique Bosses) | можна просто alch [14]; головні моди — Simulacrum Splinters і Unique Bosses; `of Mirrors` (Fracturing Mirrors) — неясно, чи окупається [14] |
+| | Waystone T15 | 6 модів | будь-який: моди не важливі, потрібні лише 6 модів для 3 слотів таблетів; T16 кораптити й продавати [14] |
+| Дешеві Splinters | 2× Delirium: Unique Bosses · 1× Delirium: Splinters | `of Phobia` 15–30% ×2 · `of the Simulacrum` 15–30% | у місті 4-й слот — ще Splinters; рідкість монстрів — бонус [13] |
+| | Waystone T15 | Monster Rarity 45%+ | решта статів майже не важлива [13] |
+| Обидва | Delirium Tablet: інші моди | `of Mirrors` 15%+ · `of Persecution` 15%+ (Pack Size) · `of Shattering` 12%+ (Mirror Shards) | `of the Simulacrum` і `of Phobia` — головні; `of the Unending` і `of Eternity` — для повільного білду [11] |
+| Повільний білд | [Clear Skies](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22Clear%20Skies%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | унікальний Delirium-таблет | туман не розсіюється 10 мап [11] ([[tablet-combos#3. Унікальні таблети в комбінаціях (1.0)\|таблети]]) |
+
+| Майстер | Коли |
+|---|---|
+| Jado (`Partial Translations`, `Unexpected Missions`, `Unforeseen Threats`) | Deli Rush і дешеві Splinters: +40% ефекту таблетів [14][13] |
+| Doryani (`Evolutionary Pressure`, `Improved Calibration`, `Stitch the Flesh`) | мапи в банку туману на 200%: платить за кожен мод Waystone [11][13] |
+| Hilda (`Ancient Inscriptions`) | 1 Delirium Tablet + 2 таблети інших механік: +8% за кожен тип таблета [11] |
+
+### Як бігати
+
+**Deli Rush** [14]:
+1. Waystone T15 на 6 модів + 3 Delirium Tablet. Пройди крізь дзеркало на старті мапи.
+2. Йди до боса мапи, розбиваючи Fracturing Mirrors і закриваючи reward-плитки Delirium по дорозі; поза туманом понад ~5 с — подія кінчається ([[delirium]]).
+3. Убий боса в тумані (він завжди на 100% Deliriousness): туман і смуга після смерті боса лишаються. Лише після цього натискай `End Delirium`.
+
+**Дешеві Splinters** [13]: 2 таблети на Unique Bosses і 1 на Splinters; іди до боса, розбивай дзеркала по дорозі, вбивай те, що вилізло, убий боса — і виходь. Шарди поза маршрутом дають лише 1–3 Splinters, за ними не вертайся. Дохід нерівний (на одній мапі майже нічого, на іншій 60–80 Splinters) — суди після 20+ мап. Grand Mirror може відкритися і під час цих забігів.
+
+**Банк туману на 200%** [13][12]: після вбивства боса в тумані Grand Mirror може з'явитися на сусідній мапі (сіра іконка): зайди в неї, вбий боса і його відбиток, клікни дзеркало й вибери, куди розійдеться туман — накривай місто (City), до якого підготовлені Waystone; туман ляже на ~8–10 сусідніх мап. Спершу бігай мапи поза містом: убиті рари й уніки підіймають Deliriousness усьому банку до 200%. На 100% одна з мап банку стає безкоштовним Simulacrum (між хвилями бери помаранчевий шард з босом). На 200% заходь у місто з 4 таблетами (Unforeseen Consequences + 3× Abyss з +1 random mod) і кораптеним T15 на 8 модів. Потрібні повне дерево Delirium (31 очко), вузли основного дерева `Divine Power` і `Environment of the Exceptional` (+1 мод таблетам кожен) та `History of the Precursors` варіант 1 (4-й слот таблета в місті, всі моди на 25% слабші) і 3–4 міста, знайдені заздалегідь. Підготовка коштує 1–2 Div на мапу 200%, смерть забирає майже все, одне дзеркало дає ~5–6 хороших мап; один із найважчих фармів патча [13].
+
+---
+
+## 8. Замки (Signets)
 
 **Суть:** воєвода кожного з трьох сюжетних замків (Rathmire, Lazarin, Morukoa) майже завжди дає Sevira's Signet: 60 із 62 [5]. `Beckon Warlord` після бою повертає одного з них.
 
@@ -323,7 +380,7 @@ Waystone тут важливіший за таблети [4].
 
 ---
 
-## 8. Boss rush
+## 9. Boss rush
 
 **Суть:** рухатися Атласом в один бік, пропускати звичайних монстрів і вбивати лише босів, чий лут дорожчий за вхід.
 
@@ -333,7 +390,7 @@ Waystone тут важливіший за таблети [4].
 | Patriarch і Matriarch Halls | Origin Spark, Origin Cradle | T15+ | **мапа втрачена** |
 | Hive Colony | Breachlord Sac | Breachstone | — |
 | Crux of Nothingness (King in the Mists) | Head of the King, завжди | An Audience with the King | — |
-| Замки | Signets | [[#7. Замки (Signets)\|розділ 7]] | — |
+| Замки | Signets | [[#8. Замки (Signets)\|розділ 8]] | — |
 
 ### Що потрібно
 
@@ -353,20 +410,20 @@ Waystone тут важливіший за таблети [4].
 
 ---
 
-## 9. Інші фарми
+## 10. Інші фарми
 
 | Фарм | Де описано |
 |---|---|
 | Atziri's Temple (Snake Temple) | [[atlas-fubgun#4. Страти для фарму (Mobalytics)\|страта Fubgun]], [[temple-of-atziri\|механіка]] |
-| Deli Rush | [[atlas-fubgun#4. Страти для фарму (Mobalytics)\|страта Fubgun]], [[delirium\|механіка]] |
+| Deli Rush | [[#7. Delirium\|розділ 7]], [[delirium\|механіка]] |
 | Cleansed Maps, таблети, золото, досвід | [[tablet-combos#2. Найкращі комбінації таблетів за напрямками\|комбінації таблетів]] |
 | Trial of Chaos, Trial of the Sekhemas | [[ascension-trials\|випробування]] |
 
 ---
 
-## 10. Джерела
+## 11. Джерела
 
-Умови відкриття й варіанти вузлів звірено з [poe2db](https://poe2db.tw/us/Tear_Open_the_Rift) (сторінка кожного вузла), шляхи та вартість — з `poe2brain` (`wiki atlas`), ціни — з `econ price`.
+Умови відкриття й варіанти вузлів звірено з [poe2db](https://poe2db.tw/us/Tear_Open_the_Rift) (сторінка кожного вузла; Delirium — [poe2db: Delirium](https://poe2db.tw/us/Delirium)), шляхи та вартість — з `poe2brain` (`wiki atlas`), ціни — з `econ price`.
 
 - [1] [Exile Codex: Breach](https://exile.codex-wiki.com/learn/breach-farming/), 24.12.2026
 - [2] [Exile Codex: Expedition Logbooks](https://exile.codex-wiki.com/learn/expedition-logbook-farming/), 24.12.2026; варіанти для ланцюга — також [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/expedition-farming-atlas/)
@@ -378,4 +435,8 @@ Waystone тут важливіший за таблети [4].
 - [8] [PoExile: конспект boss rush Ronarray і патчноутів 1.0](https://poexile.com/news/2026-12-15-ronarray-boss-rush-farm/), 17.12.2026
 - [9] [RaidDex: Citadels](https://raiddex.com/en/path-of-exile-2/guides/citadels), 14.12.2026
 - [10] [pathofexile2wiki.wiki: Citadels](https://www.pathofexile2wiki.wiki/guide/poe2-citadels), 29.12.2026
+- [11] [ConquestCapped: Delirium Farming Guide (1.0)](https://conquestcapped.com/guides/path-of-exile-2/delirium-farming/), оновлено 29.12.2026
+- [12] [Maxroll: Delirium Boss Rush](https://maxroll.gg/poe2/currency/delirium-boss-rush), оновлено 31.12.2026
+- [13] [Exilesbase: Delirium farm in 1.0](https://exilesbase.com/blog/poe2-delirium-farm-1-0), 27.12.2026, оновлено 31.12.2026 (банк туману — Godrique, дешеві Splinters — Ronarray)
+- [14] [Mobalytics: Fubgun Atlas Tree and Strats for 1.0 — Deli Rush](https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats), оновлено 21.12.2026
 - Порівняння з іншими списками: [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/), 28.12.2026; [Kami Labs](https://kami-labs.fr/en/path-of-exile-2/meilleurs-farms-de-poe2-tier-list-1-0/), 20.12.2026
