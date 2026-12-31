@@ -45,10 +45,12 @@ market.json schema:
          "resists": [{"name": "Fire|Cold|Lightning|Chaos", "val": int, "delta"?: int}],
          "resists_note"?: str,
          "diff": [{"text": str, "val"?: str, "kind": "loss|gain|neu"}],
-         "risks": [{"text": str, "status": "verified|unverified", "source"?: str, "quote"?: str, "condition"?: str}],
+         "risks": [{"text": str, "status": "verified|unverified", "source"?: str, "quote"?: str, "condition"?: str, "met"?: bool}],
                               # drawbacks. Every granted skill needs an entry naming it; every top-level condition needs an entry
                               # with the same "condition" text. verified = source (URL or "у грі: ...") + quote, the exact words
                               # there about this item or its kind; a general rule is unverified. [] = no skills, conditions, drawbacks
+                              # met = the lot plainly satisfies the condition (verified only): checked, not drawn on the card.
+                              # The card draws only text; source and quote show on hover
          "attr_plan"?: str,   # required in tabs.attr_switch
          "craft_plan"?: str,  # required in tabs.craft
          "why"?: str}
@@ -233,6 +235,8 @@ def _validate_risks(lot: dict, conditions: list[str], p: str, errs: list[str]) -
         if r.get("status") == "verified":
             if not re.match(r"https?://|у грі:", str(r.get("source") or "")) or not str(r.get("quote") or "").strip():
                 errs.append(f"{p}.risks[{j}]: verified needs source (URL or 'у грі: ...') and quote; otherwise use unverified (Gate #7)")
+        if r.get("met") and not (r.get("status") == "verified" and r.get("condition")):
+            errs.append(f"{p}.risks[{j}]: met only on a verified entry with condition (Gate #7)")
     tip = lot.get("tooltip") if isinstance(lot.get("tooltip"), dict) else {}
     lines = [(s, True) for s in tip.get("skills") or []]
     lines += [(s, False) for s in tip.get("implicits") or []]
@@ -559,14 +563,12 @@ def render_tooltip(lot: dict, bonded: bool) -> str:
 def render_risks(risks: list[dict]) -> str:
     rows = []
     for r in sorted(risks, key=lambda x: x["status"] == "verified"):
+        if r.get("met"):
+            continue
         ok = r["status"] == "verified"
-        src = str(r.get("source") or "")
-        if src.startswith("http"):
-            src = f'<a href="{escape(src)}" target="_blank" rel="noopener">{escape(re.sub(r"^https?://(www[.])?", "", src).split("/")[0])}</a>'
-        else:
-            src = escape(src)
-        proof = f' <small>«{escape(str(r["quote"]))}» — {src}</small>' if ok else ""
-        rows.append(f'<div class="risk {r["status"]}"><b>{"Перевірено" if ok else "НЕ ПЕРЕВІРЕНО"}:</b> {fmt(r["text"])}{proof}</div>')
+        proof = f' title="{escape(f"«{r['quote']}» — {r['source']}")}"' if ok else ""
+        label = "" if ok else "<b>Не перевірено:</b> "
+        rows.append(f'<div class="risk {r["status"]}"{proof}>{label}{fmt(r["text"])}</div>')
     return "".join(rows)
 
 
