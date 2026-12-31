@@ -324,7 +324,7 @@ def render_unit(slot: dict | None, side: str, troops: dict[str, dict]) -> str:
     dk = slot.get("delta_kind") or ("swap" if slot.get("replaces") and not str(delta or "").startswith("+") else "")
     delta_html = f'<span class="u-delta {dk}">{escape(delta)}</span>' if delta else ""
     nums_html = f'<div class="u-nums"><span class="u-cnt">{cnt_txt}</span>{delta_html}</div>' if delta_html else f'<span class="u-cnt">{cnt_txt}</span>'
-    badges = slot.get("badges") if slot.get("badges") is not None else ([] if side == "cmd" else auto_badges(t))
+    badges = slot.get("badges") if slot.get("badges") is not None else ([] if side == "cmd-unit" else auto_badges(t))
     b_html = "".join(f'<span class="ab {b["kind"]}">{escape(b["text"])}</span>' for b in badges)
     badges_block = f'<div class="badges">{b_html}</div>' if b_html else ""
     src_html = f'<div class="u-src">{escape(slot["source"])}</div>' if slot.get("source") else ""
@@ -461,8 +461,8 @@ def render_commanders(c: dict, troops: dict[str, dict]) -> str:
         ]
         if slots:
             block.append('<div>')
-            block.append(render_row("I", slot_map, "cmd", troops))
-            block.append(render_row("II", slot_map, "cmd", troops))
+            block.append(render_row("I", slot_map, "cmd-unit", troops))
+            block.append(render_row("II", slot_map, "cmd-unit", troops))
             block.append("</div>")
         if findings := item.get("findings"):
             f_html = "".join(f'<div class="find">{fmt(f)}</div>' for f in findings)
