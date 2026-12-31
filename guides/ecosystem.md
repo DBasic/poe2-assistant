@@ -2,7 +2,7 @@
 title: "Інструменти, оверлеї та сайти для PoE 2 (1.0)"
 tags: [poe2, tools, overlays, filter]
 patch: 1.0
-updated: "2026-12-28"
+updated: "2026-12-31"
 ---
 
 # Інструменти, оверлеї та сайти для PoE 2 (1.0)
@@ -23,6 +23,15 @@ updated: "2026-12-28"
 - **[Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2/releases)** — найпопулярніший open-source price-checker (`Ctrl + D`). Качай **тільки** з офіційного GitHub (`Kvan7/Exiled-Exchange-2`).
 - **[Sidekick](https://github.com/Sidekick-Poe/Sidekick/releases)** — легкий open-source аналог (`Ctrl + D`), плюс перевірка небезпечних модів на картах/вейстоунах.
 - **[PoE Overlay II](https://www.overwolf.com/)** — візуальний комбайн через Overwolf (важчий, є реклама).
+
+### Runeshape (Expedition)
+- Оверлеї для панелі **Runeshape Combinations** (Verisium Remnant — у Expedition і на мапах): OCR читає екран (без читання пам'яті гри) і показує ціни з poe.ninja/poe2scout біля рядка нагороди. Потрібен Windowed Fullscreen. Шаблонні нагороди («Unique Helmet», нові геми) ціни не мають. Перевірено 31.12.2026.
+- **[RuneHelper](https://github.com/Denzeriko/RuneHelper/releases)** — open-source (MIT), Windows/Linux; OCR 9 мов (англ., рос. та ін.), ціни біля рядків, Expedition advisor — цінність комбінації на хвилю монстрів; підтримує Conquerors of Wraeclast (v2.1.0, 14.12.2026).
+- **[RuneshapePriceChecker](https://github.com/Barragek0/RuneshapePriceChecker/releases)** — найпопулярніший; Windows; джерело poe2scout або poe.ninja; вимагає UI Brightness > −0.8 (інакше текст не розпізнається).
+- **[Path of Expedition 2](https://github.com/iulicafarafrica/PathOfExpedition2/releases)** — open-source (MIT), Rust/Tauri; ціни poe.ninja поверх гри, суми за стопки, неанглійські клієнти (10 мов UI), планер 324 комбінацій рун; портативний exe або інсталятор для користувача.
+- **[ExileWorth](https://github.com/wild-butterfly/ExileWorth)** — загальний price-checker з режимом Expedition Runeshape (`Ctrl + Alt + E`); лише англійський клієнт.
+- **[POE2Radar](https://github.com/Sikaka/POE2Radar)** — не OCR: читає пам'ять процесу гри (у README попередження про ToS). Не рекомендую — ризик бану.
+- Поза GitHub: **ePOE Rune Scout** — безкоштовний оверлей у застосунку [ePOE](https://epoe.io/guides/rune-scout); **MaxDPS PoE2 Companion** — `F6` сканує Runeshape і Ritual, безкоштовний, закритий код ([maxdps.com](https://maxdps.com/poe2/companion)).
 
 ## 3. Сайти та бази знань
 - **[Офіційний Trade PoE 2](https://www.pathofexile.com/trade2)** — пошук спорядження.
