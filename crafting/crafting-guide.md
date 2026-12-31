@@ -2,7 +2,7 @@
 title: "Крафт у PoE 2 (1.0) — повний довідник"
 tags: [poe2, crafting, currency, guide]
 patch: 1.0
-updated: "2026-12-28"
+updated: "2026-12-31"
 checked: "2026-12-13"
 ---
 
@@ -260,7 +260,7 @@ Amanamu Void omens спрацьовують не завжди, а з певни�
 | **Preserved** | Будь-який рівень |
 | **Ancient** | Гарантує мін. рівень мода 40 |
 
-- На предмет можна накласти **тільки одну** десекрацію. Якщо предмет повний (3+3), **видаляється випадковий мод** — тому перед десекрацією краще лишати вільний слот потрібної сторони (наприклад, 2 префікси + 3 суфікси для гарантованого префікса). `Omen of Sinistral/Dextral Necromancy` активується ПКМ **до застосування кістки**, а `Omen of Abyssal Echoes` — **до розкриття** у Well of Souls.
+- На предмет можна накласти **тільки одну** десекрацію; невдалу можна зняти й повторити ([[#Повторна desecration через Forgemark|як]]). Якщо предмет повний (3+3), **видаляється випадковий мод** — тому перед десекрацією краще лишати вільний слот потрібної сторони (наприклад, 2 префікси + 3 суфікси для гарантованого префікса). `Omen of Sinistral/Dextral Necromancy` активується ПКМ **до застосування кістки**, а `Omen of Abyssal Echoes` — **до розкриття** у Well of Souls.
 - Мод спершу невідомий. Його розкривають у **Well of Souls** і обирають 1 з 3 варіантів.
 - Desecrated-моди мають власний пул: для 2H-меча, наприклад, «40–64% magnitude ailments» чи «+20–30% тривалості ailments». Див. [[modifiers]].
 - **Omen of the Sovereign / Liege / Blackblooded** (лише зброя й біжутерія, з Preserved-кісткою): варіанти розкриття будуть модами цього ліча, а моди двох інших не випадуть; без омена гарантовано лише один ексклюзивний мод із трьох ([poe2wiki: Omen of the Liege](https://www.poe2wiki.net/wiki/Omen_of_the_Liege), [Desecrated modifier](https://www.poe2wiki.net/wiki/Desecrated_modifier)). Суфікси Ulaman на кільці: Skill Speed, Lightning + Chaos Resistance, Recover Life on Kill, STR + DEX (дані poe2brain 1.0).
@@ -305,6 +305,31 @@ Bloodvial дає особливий «Bloodmarks»-суфікс. На 2H-меч,
 - Гравці радять **маркати лише сміттєві моди**. У кампанії це дешевий спосіб переролити поганий мод. В ендгеймі — «рибалка» на добрий fractured-мод на базі з модами-блокерами.
 - ❗ Forgemark **не фіксує** наявний мод: він його **знищує** й дає замість нього випадковий. Сильний мод ніколи не маркай. Зафіксувати наявний мод може лише Fracturing Orb, і той обирає випадковий.
 - **Комбо з Chaos Orb:** якщо з Forgemark вийшов добрий fractured-мод, решту можна крутити Chaos-ами: його вони не знімуть.
+
+#### Повторна desecration через Forgemark
+
+Sanguine Iron на **розкритий** desecrated-мод ставить на його місце Greater Forgemark. Desecrated-мода на речі більше немає, тож вона приймає нову кістку, без Omen of Light ([KingPinUwU, 13:58](https://www.youtube.com/watch?v=rA08humMt0Y), [Lolcohol, 03:12](https://www.youtube.com/watch?v=zAFe1QGcxr0) і [його гайд](https://mobalytics.gg/poe-2/profile/lolcohol/guides/mid-tier-dagger-crafting-guide), [Miso](https://www.instagram.com/reels/DhNB7cZRWaP/)). Жоден патч до 1.0.1 Hotfix 9 (31.12) цього не змінив ([офіційні патчноути](https://pathofexile2.com/community/patch-notes)).
+
+**Скільки разів:** скільки завгодно, доки не зроблено Reforge. Lolcohol поклав на один кинджал щонайменше 5 кісток. Але мітка займає слот:
+- **Безпечних кісток стільки, скільки вільних слотів на потрібній стороні**, разом із першою.
+- Сторона повна → кістка з Necromancy забирає випадковий мод цієї сторони: мітку або **добрий мод**. У Lolcohol вона забрала спершу Bloodmark, потім корисний суфікс. Без омена на повній речі під ударом усі 6 модів.
+- Мітку, яку забрала кістка, втрачено разом із матеріалом. Замість втраченого Bloodmark можна поставити новий.
+
+**Порядок:**
+1. Кістка → розкрити у Well of Souls → узяти один із трьох (відмовитися не можна).
+2. Невдача → Sanguine Iron на цей мод. На суфікс підходить і Bloodvial of Komaki, але Bloodmark на речі лише один.
+3. Нова кістка. Відкриті обидві сторони → спершу активуй Omen of Sinistral / Dextral Necromancy.
+4. Повторювати, доки на стороні є місце.
+5. **Розкрити останню кістку, домаркувати все сміття й лише тоді один Reforge:** потім маркувати вже не можна. Кожна мітка стане випадковим fractured-модом рівня 35+ на тій самій стороні.
+
+**Що ламає техніку:**
+- fractured-мод на базі або зроблений Reforge: лишається тільки Omen of Light + Orb of Annulment;
+- **Fracturing Orb, поки мітка чекає:** може зафіксувати саму мітку, і верстат речі не прийме ([reddit](https://www.reddit.com/r/PathOfExile2/comments/1yu08y5/), пояснення гравців);
+- Chaos і Annulment до Reforge: можуть зняти мітку ([PoExile](https://poexile.com/factions/guide/reforging/), зі слів гравців).
+
+**Ціна повтору (31.12, poe.ninja):** Sanguine Iron ~302 ex + Preserved Jawbone ~3 ex = ~0.9 Div; з Necromancy ~1.2 Div. Omen of Light + Annulment + кістка — ~23.2 Div, зате слот звільняється, а не зайнятий міткою.
+
+Не перевірено для 1.0: чи всі моди повної сторони мають рівний шанс зникнути; чи можна маркувати ще **не розкритий** desecrated-мод.
 
 Джерела: [timesaver — Crimson Iron & Bloodvials](https://timesaver.gg/blog/poe2-reforging-crimson-iron-bloodvials-1-0), [outputlag — 1.0 crafting guide](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/), [poe2db — Conquerors items](https://poe2db.tw/Conquerors_of_Wraeclast_items), [reddit — Crimson Iron very limited use](https://www.reddit.com/r/PathOfExile2/comments/1yhenhd/crimson_iron_very_limitted_use/).
 
@@ -554,6 +579,16 @@ Fluxes і Alloys дає **Verisium Remnant** з певною комбінаці�
 5. **Astrid's Creativity**, потім **Perfect Essence of Battle** (+3 Attack Skills). На повній речі вона знімає лише суфікс, випадковий з трьох.
 6. Розкрити кістку у Well of Souls (за бажання з Abyssal Echoes).
 7. **Sanguine Iron / Bloodvial of Komaki** на всі сміттєві моди одразу, потім один Reforge: вдруге не можна.
+
+**Невдалий гібрид:** [[#Повторна desecration через Forgemark|друга кістка]] на префікс тут **не підходить**. Після кроку 4 префікси повні (% Physical, flat, desecrated), тож вона забере один із трьох, а два з них — основа меча. Мітка на промах дає гібриду ще один шанс лише через Reforge.
+
+**Варіант із повтором на суфіксах** (складено з перевірених правил; цілим рецептом ніхто не показував, **не перевірено для 1.0**). Заміни кроки 3–7:
+1. Синя база має суфікс; після Abrasion на мечі 2 префікси й 1 суфікс.
+2. Omen of Sinistral Necromancy + Preserved Jawbone → **розкрити одразу**. Поганий меч зупиняємо тут, до дорогих кроків.
+3. Astrid's Creativity → Omen of Dextral Crystallisation + Perfect Essence of Battle: знімає єдиний суфікс, а не випадковий з трьох.
+4. Гібрид випав → решта суфіксів через Exalt, як у кроці 3 основного рецепту.
+5. Гібрид не випав → Sanguine Iron на цей префікс, а кістки йдуть у суфікси (Attack Speed, Leech). Вільних суфіксів 2, тож безпечних кісток теж 2; третя може забрати +3 Attack Skills.
+6. Вільні слоти — Exalt, сміття — мітки, наприкінці один Reforge.
 
 Джерела (1.0): [Exiles Base, рецепт Ronarray](https://exilesbase.com/blog/poe2-weapon-crafting-1-0), [PoExile](https://poexile.com/crafting/methods/greatsword-bought-base/).
 
