@@ -438,12 +438,34 @@ def render_battle(b: dict, troops: dict[str, dict]) -> str:
     return "".join(parts)
 
 
-def render_commanders(c: dict, troops: dict[str, dict]) -> str:
+def render_commanders(c: dict, troops: dict[str, dict], prev_army: dict | None = None) -> str:
     parts: list[str] = []
     if c.get("note"):
         parts.append(f'<div class="meta" style="margin-bottom:8px">{fmt(c["note"])}</div>')
+    prev_by_cmd: dict[str, dict[tuple[str, int], dict]] = {}
+    for pc in (prev_army or {}).get("commanders") or []:
+        prev_by_cmd[pc["name"]] = {(s["row"], s["col"]): s for s in pc.get("slots") or []}
     for item in c["items"]:
-        slots = item.get("slots") or []
+        raw_slots = item.get("slots") or []
+        prev_slots = prev_by_cmd.get(item["name"], {})
+        slots: list[dict] = []
+        for s in raw_slots:
+            sc = dict(s)
+            old = prev_slots.get((sc["row"], sc["col"]))
+            if old and not sc.get("siege") and sc.get("delta") is None:
+                if old.get("id") == sc.get("id") and (old.get("rank") or 0) == (sc.get("rank") or 0):
+                    diff = (sc.get("count") or 0) - (old.get("count") or 0)
+                    if diff > 0:
+                        sc["delta"], sc["delta_kind"] = f"+{diff}", "up"
+                        sc.setdefault("replaces", f"було {old.get('count')}")
+                    elif diff < 0:
+                        sc["delta"], sc["delta_kind"] = f"{diff}", "bad"
+                        sc.setdefault("replaces", f"було {old.get('count')}")
+                else:
+                    sc["delta"], sc["delta_kind"] = "Заміна", "swap"
+                    old_name = troops.get(old.get("id", ""), {}).get("name") or old.get("name") or "?"
+                    sc.setdefault("replaces", f"замість {old_name} ×{old.get('count')}")
+            slots.append(sc)
         slot_map = {(s["row"], s["col"]): s for s in slots}
         power = item.get("power")
         if power is None:
@@ -541,6 +563,7 @@ def render_header(doc: dict) -> str:
 
 def render(doc: dict, troops: dict[str, dict]) -> str:
     head = TEMPLATE.read_text(encoding="utf-8").split("<body>", 1)[0]
+    prev_army = json.loads(ARMY_JSON.read_text(encoding="utf-8")) if ARMY_JSON.is_file() else {}
     active = [(k, title) for k, title in TABS if doc.get(k) is not None]
     default_tab = doc.get("default_tab")
     if not default_tab and doc.get("mode") in dict(active):
@@ -561,7 +584,7 @@ def render(doc: dict, troops: dict[str, dict]) -> str:
         elif key == "commanders":
             c = doc["commanders"]
             cnt = str(len(c["items"]))
-            panes.append(f'<div class="pane" id="p{n}">{render_commanders(c, troops)}</div>')
+            panes.append(f'<div class="pane" id="p{n}">{render_commanders(c, troops, prev_army)}</div>')
         else:
             sh = doc["stronghold"]
             cnt = str(len(sh["steps"]))
