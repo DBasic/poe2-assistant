@@ -43,12 +43,13 @@ body{margin:0}
   font-variant-numeric:lining-nums tabular-nums;
 }
 .meta{font-size:12.5px;color:var(--muted)}
-.meta b{color:var(--ink);font:600 15px/1.3 var(--h);letter-spacing:-.01em;margin-right:2px}
+.meta b{color:var(--ink);font:600 15px/1.3 var(--h);letter-spacing:-.01em}
 /* Top header bar: flat inline wallet */
 .hdr{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
-.wallet{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
-.wallet b{color:var(--ink);font-weight:500}
-.wallet .sep{color:var(--hair-strong)}
+.hdr > div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;white-space:nowrap}
+.wallet{font-size:13px;color:var(--muted)}
+.wallet b{display:flex;align-items:baseline;gap:7px;color:var(--ink-2);font-weight:500}
+.wallet .coins{align-self:center}
 .coins{width:13px;height:13px;vertical-align:-2px;flex-shrink:0;opacity:.85}
 /* Current equipped item + lots: flat 2-col grid, no drop shadows */
 .cur-card,.lot{
@@ -199,8 +200,8 @@ input{position:absolute;opacity:0;pointer-events:none}
 .gem{color:#6ab8b0}.cur{color:var(--brass)}.rare{color:#dec883}.magic{color:var(--mod)}.norm{color:#c7c2b8}.uniq{color:#d68d5c}.node{color:#b0a0d6}
 </style></head><body><div class="card">
 <div class="hdr">
-  <div class="meta"><b>Персонаж</b> · рів. 67 · Act 6 · макет: приклади всіх варіантів айтемів і блоків</div>
-  <div class="wallet"><svg class="coins" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>377.000</b><span class="sep">|</span><span>57 Ex · 16 Chaos</span></div>
+  <div class="meta"><b>Персонаж</b><span>рів. 67</span><span>Act 6</span><span>макет: приклади всіх варіантів айтемів і блоків</span></div>
+  <div class="wallet"><b><svg class="coins" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg>377.000</b><span>57 Ex</span><span>16 Chaos</span></div>
 </div>
 
 <!-- CURRENT EQUIPPED ITEM (Unique + active & inactive Bonded runes + flavor) -->

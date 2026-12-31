@@ -377,7 +377,7 @@ def render_price(price_str: str) -> str:
     return f"{escape(qty)}×{img}<span>{escape(cur_name)}</span>"
 
 
-def load_live() -> tuple[dict, int, str, dict]:
+def load_live() -> tuple[dict, int, tuple[str, str], dict]:
     from poe2_status import parse_state
     from update_snapshot import BONDED_NODE
 
@@ -389,7 +389,7 @@ def load_live() -> tuple[dict, int, str, dict]:
     cur = (stash.get("currency") or {}).get("items") or {}
     ex = cur.get("Exalted Orb", 0)
     ch = cur.get("Chaos Orb", 0)
-    return st, gold, f"{ex} Ex · {ch} Chaos", stats
+    return st, gold, (f"{ex} Ex", f"{ch} Chaos"), stats
 
 
 def render_res_grid(res_list: list[dict], note: str | None = None) -> str:
@@ -635,12 +635,12 @@ def extract_card_lots(m: dict) -> list[dict[str, str]]:
 
 def render(m: dict, app_mode: bool = False) -> str:
     head = TEMPLATE.read_text(encoding="utf-8").split("<body>", 1)[0]
-    st, gold, cur_str, stats = load_live()
+    st, gold, currency, stats = load_live()
     stage_lbl = f'Act {st["act"]}' if st.get("act") else "Ендгейм"
     hdr = (
         f'<div class="hdr">'
-        f'<div class="meta"><b>{escape(str(st["name"]))}</b> · рів. {escape(str(st["level"]))} · {escape(stage_lbl)} · оновлено {hhmm(m["reloaded_at"])}</div>'
-        f'<div class="wallet">{COINS_SVG}<b>{fmt_gold(gold)}</b><span class="sep">·</span><span>{escape(cur_str)}</span></div>'
+        f'<div class="meta"><b>{escape(str(st["name"]))}</b><span>рів. {escape(str(st["level"]))}</span><span>{escape(stage_lbl)}</span><span>оновлено {hhmm(m["reloaded_at"])}</span></div>'
+        f'<div class="wallet"><b>{COINS_SVG}{fmt_gold(gold)}</b>{"".join(f"<span>{escape(c)}</span>" for c in currency)}</div>'
         f"</div>"
     )
     slot_short = m["slot"].split("(", 1)[0].strip()
