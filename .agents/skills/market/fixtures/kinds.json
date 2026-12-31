@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Меч, Weapon Set 1",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "note": "DPS рахує PoB проти твого меча, у всіх лотах [cur:Greater Iron Rune] у кожному гнізді.",
+  "current": {"name": "Dusk Thirst", "base": "Regalia Longsword", "tooltip": {"rarity": "rare", "item_class": "Two Hand Sword", "props": [{"label": "Quality", "value": "+20%", "aug": true}, {"label": "Physical Damage", "value": "268–462", "aug": true}, {"label": "Critical Hit Chance", "value": "5.00%"}, {"label": "Attacks per Second", "value": "1.25", "aug": true}, {"label": "Weapon Range", "value": "1.3 metres"}], "ilvl": 81, "req": "Level 65, 68 Str, 48 Dex", "sockets": [{"filled": true, "rune": "Greater Iron Rune"}], "rune_mods": ["18% increased Physical Damage"], "mods": [{"tier": "P2", "text": "142% increased Physical Damage"}, {"tier": "S1", "text": "Leech 9.05% of Physical Attack Damage as Life"}, {"tier": "S2", "text": "+22 to Strength and Dexterity"}], "footer": {"label": "pDPS (Q20)", "value": "579"}}, "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 105}, {"name": "Chaos", "val": 39}]},
+  "main": [{"name": "DPS", "was": 412000, "rel": true}, {"name": "Живучість", "was": 28400, "rel": true}, {"name": "Life Leech", "was": "9.05%"}],
+  "tabs": {
+    "ready": [
+      {
+        "verdict": "Найбільше шкоди за ці гроші",
+        "fav": true,
+        "name": "Doom Impaler",
+        "base": "Regalia Longsword",
+        "tab": "Divine",
+        "row": 1,
+        "price": "2.5 divine",
+        "gold_fee": 48200,
+        "tooltip": {"rarity": "rare", "item_class": "Two Hand Sword", "props": [{"label": "Quality", "value": "+20%", "aug": true}, {"label": "Physical Damage", "value": "292–501", "aug": true}, {"label": "Critical Hit Chance", "value": "5.00%"}, {"label": "Attacks per Second", "value": "1.34", "aug": true}, {"label": "Weapon Range", "value": "1.3 metres"}], "ilvl": 81, "req": "Level 65, 68 Str, 48 Dex", "runeforged": true, "sockets": [{"filled": true, "rune": "Greater Iron Rune"}, {"filled": false}], "rune_mods": ["18% increased Physical Damage", "Bonded: 20% increased effect of Fully Broken Armour"], "implicits": ["Purifies on Killing Blow"], "mods": [{"tier": "P2", "text": "151% increased Physical Damage"}, {"tier": "P3", "text": "Adds 28 to 51 Physical Damage"}, {"tier": "S2", "text": "19% increased Attack Speed"}, {"tier": "S3", "text": "Leech 8.99% of Physical Attack Damage as Life"}], "footer": [{"label": "pDPS (Q20)", "value": "630", "delta": "+8.8%"}, {"label": "APS", "value": "1.34"}]},
+        "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 105}, {"name": "Chaos", "val": 39}],
+        "main": {"DPS": 468400, "Живучість": 28400, "Life Leech": "8.99%"},
+        "also": "[cur:Greater Iron Rune] у вільний сокет",
+        "changes": [{"name": "pDPS меча", "was": 579, "now": 630}, {"name": "Attacks per Second", "was": 1.25, "now": 1.34}, {"name": "STR", "was": 178, "now": 156}, {"name": "DEX", "was": 96, "now": 74}, {"name": "Радіус Cyclone", "was": "2.6 м", "now": "3.0 м", "note": "оцінка: PoB радіус не враховує"}, {"name": "Mana за Cyclone", "was": 40, "now": 32, "better": "less"}],
+        "risks": []
+      },
+      {
+        "verdict": "Дешевий, якщо не вмикати його скіл",
+        "name": "Beetlebite",
+        "base": "Regalia Longsword",
+        "tab": "Exalted",
+        "row": 4,
+        "price": "5 ex",
+        "gold_fee": 1400000,
+        "tooltip": {"rarity": "uniq", "item_class": "Two Hand Sword", "props": [{"label": "Quality", "value": "+20%", "aug": true}, {"label": "Physical Damage", "value": "270–470", "aug": true}, {"label": "Critical Hit Chance", "value": "5.00%"}, {"label": "Attacks per Second", "value": "1.25", "aug": true}, {"label": "Weapon Range", "value": "1.3 metres"}], "ilvl": 81, "req": "Level 65, 68 Str, 48 Dex", "skills": ["Grants Skill: Level 18 Feasting Blade"], "mods": [{"text": "320% increased Physical Damage"}, {"text": "Leech 12.4% of Physical Attack Damage as Life"}], "flavor": "Where the swarm feeds, wounds never close.", "corrupted": true},
+        "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 105}, {"name": "Chaos", "val": 39}],
+        "main": {"DPS": 409000, "Живучість": 28400, "Life Leech": "12.4%"},
+        "losses": ["без слота для скіла"],
+        "changes": [{"name": "Слоти скілів", "was": 9, "now": 8, "note": "зайнято всі 9"}],
+        "risks": [{"text": "Feasting Blade: поки скіл діє, Leech не лікує. Тримай його вимкненим.", "status": "verified", "source": "у грі: опис скіла", "quote": "Life Leech has no effect"}, {"text": "Corrupted: крафтом меч уже не покращити.", "status": "unverified"}]
+      }
+    ],
+    "attr_switch": [
+      {
+        "verdict": "Удвічі дорожчий, а шкоди мало",
+        "name": "Chimeric Needle",
+        "base": "Regalia Longsword",
+        "tab": "Divine",
+        "row": 7,
+        "price": "9 divine",
+        "gold_fee": 91000,
+        "tooltip": {"rarity": "rare", "item_class": "Two Hand Sword", "props": [{"label": "Quality", "value": "+20%", "aug": true}, {"label": "Physical Damage", "value": "300–520", "aug": true}, {"label": "Critical Hit Chance", "value": "5.00%"}, {"label": "Attacks per Second", "value": "1.16", "aug": true}, {"label": "Weapon Range", "value": "1.3 metres"}], "ilvl": 81, "req": "Level 67, 114 Str, 101 Dex", "req_unmet": true, "mods": [{"tier": "P1", "text": "168% increased Physical Damage"}, {"tier": "S3", "text": "+25 to Strength"}]},
+        "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 70}, {"name": "Chaos", "val": 39}],
+        "main": {"DPS": 420300, "Живучість": 27900, "Life Leech": "0%"},
+        "also": "4 вузли на DEX і руна в шоломі",
+        "changes": [{"name": "Attacks per Second", "was": 1.25, "now": 1.16}, {"name": "STR", "was": 178, "now": 181}, {"name": "DEX", "was": 96, "now": 74}],
+        "plan": "Перекинь 4 вузли [node:Attribute] зі STR на DEX: стане 161 STR (треба 137) і 94 DEX. Решту 7 DEX дасть [cur:Greater Robust Rune] у шоломі замість [cur:Greater Storm Rune], тому Lightning падає до 70%.",
+        "risks": []
+      }
+    ],
+    "craft": [
+      {
+        "verdict": "База під есенцію, що вже є у стеші",
+        "name": "Prime Longsword of Haast",
+        "base": "Regalia Longsword",
+        "tab": "Craft",
+        "row": 1,
+        "price": "3 exalted",
+        "gold_fee": 18400,
+        "tooltip": {"rarity": "magic", "item_class": "Two Hand Sword", "props": [{"label": "Physical Damage", "value": "140–260"}, {"label": "Attacks per Second", "value": "1.25"}], "ilvl": 81, "req": "Level 65, 68 Str, 48 Dex", "mods": [{"tier": "P1", "text": "+2 to Level of all Melee Skills"}, {"tier": "S1", "text": "26% increased Attack Speed"}]},
+        "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 105}, {"name": "Chaos", "val": 39}],
+        "main": {"DPS": 455000, "Живучість": 28400, "Life Leech": "9%"},
+        "also": "крафт приблизно на 2 Divine",
+        "plan": "[cur:Greater Essence of Abrasion] дає гарантований Physical, потім один [cur:Exalted Orb]. Зупинись, якщо випав слабкий префікс. Числа вище для готового меча із середніми роками.",
+        "risks": []
+      },
+      {
+        "verdict": "Чиста база, найдовший шлях",
+        "name": "Regalia Longsword",
+        "tab": "Craft",
+        "row": 2,
+        "price": "1 regal",
+        "gold_fee": 12500,
+        "tooltip": {"rarity": "norm", "item_class": "Two Hand Sword", "props": [{"label": "Physical Damage", "value": "92–171"}, {"label": "Attacks per Second", "value": "1.25"}], "ilvl": 81, "req": "Level 65, 68 Str, 48 Dex", "sockets": [{"filled": false}, {"filled": false}], "mods": [{"text": "Purifies on Killing Blow"}]},
+        "resists": [{"name": "Fire", "val": 85}, {"name": "Cold", "val": 119}, {"name": "Lightning", "val": 105}, {"name": "Chaos", "val": 39}],
+        "main": {"DPS": 430000, "Живучість": 28400, "Life Leech": "9.05%"},
+        "also": "крафт приблизно на 4 Divine",
+        "plan": "[cur:Greater Orb of Transmutation], [cur:Greater Orb of Augmentation], а за T1 або T2 Physical ще [cur:Greater Regal Orb].",
+        "risks": []
+      }
+    ]
+  }
+}

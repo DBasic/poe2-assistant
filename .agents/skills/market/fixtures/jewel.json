@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Ruby, третє гніздо",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "current": {"name": "Ember Shard", "base": "Ruby", "tooltip": {"rarity": "rare", "item_class": "Jewel", "ilvl": 80, "mods": [{"tier": "P1", "text": "12% increased Physical Damage"}, {"tier": "S1", "text": "8% increased Attack Speed"}]}, "resists": [{"name": "Fire", "val": 79}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "main": [{"name": "DPS", "was": 412000, "rel": true}, {"name": "Живучість", "was": 28400, "rel": true}, {"name": "Mana", "was": 512}],
+  "tabs": {
+    "ready": [
+      {
+        "verdict": "Невеликий приріст за малі гроші",
+        "name": "Vivid Heart",
+        "base": "Ruby",
+        "tab": "Chaos",
+        "row": 2,
+        "price": "3 chaos",
+        "gold_fee": 9100,
+        "tooltip": {"rarity": "rare", "item_class": "Jewel", "ilvl": 80, "mods": [{"tier": "P1", "text": "15% increased Physical Damage"}, {"tier": "P2", "text": "10% increased Rage Effect"}, {"tier": "S1", "text": "6% increased Life"}]},
+        "resists": [{"name": "Fire", "val": 79}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}],
+        "main": {"DPS": 421400, "Живучість": 28560, "Mana": 512},
+        "changes": [{"name": "Attack Speed", "was": "8%", "now": "0%"}],
+        "risks": []
+      }
+    ]
+  }
+}

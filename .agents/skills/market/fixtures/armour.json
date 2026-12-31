@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Броня",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "current": {"name": "Bristleboar", "base": "Leather Vest", "tooltip": {"rarity": "uniq", "item_class": "Body Armour", "props": [{"label": "Evasion Rating", "value": "15", "aug": true}], "ilvl": 32, "req": "Level 15", "rune_mods": ["+14% to Fire Resistance", "Bonded: +40 to maximum Life"], "mods": [{"text": "+58 to maximum Life"}, {"text": "Every Rage also grants 1 Life Regeneration per second"}, {"text": "+20 to Maximum Rage"}], "flavor": "Pain is the forge where fury hardens into iron."}, "resists": [{"name": "Fire", "val": 79}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "main": [{"name": "DPS", "was": 412000, "rel": true}, {"name": "Живучість", "was": 28400, "rel": true}, {"name": "Armour", "was": 3310}],
+  "tabs": {
+    "attr_switch": [
+      {
+        "verdict": "Удвічі міцніша",
+        "name": "Damnation Ward",
+        "base": "Conqueror Plate",
+        "tab": "Divine",
+        "row": 2,
+        "price": "2 div",
+        "gold_fee": 44600,
+        "tooltip": {"rarity": "rare", "item_class": "Body Armour", "props": [{"label": "Armour", "value": "1173", "aug": true}], "ilvl": 81, "req": "Level 67, 193 Str", "req_unmet": true, "sockets": [{"filled": false}, {"filled": false}], "implicits": ["Intimidate enemies when they Hit you"], "mods": [{"tier": "P5", "text": "+182 to Armour"}, {"tier": "P4", "text": "73% increased Armour"}, {"tier": "P2", "text": "+203 to maximum Life"}, {"tier": "S2", "text": "+36% to Cold Resistance"}, {"tier": "S1", "text": "34.6 Life Regeneration per second"}], "footer": {"label": "Armour (Q20)", "value": "1408"}},
+        "resists": [{"name": "Fire", "val": 78}, {"name": "Cold", "val": 89}, {"name": "Lightning", "val": 83}, {"name": "Chaos", "val": 47}],
+        "main": {"DPS": 405000, "Живучість": 33090, "Armour": 7112},
+        "losses": ["−20 Max Rage", "без регену від Rage"],
+        "also": "3 вузли Attribute з DEX на STR",
+        "changes": [{"name": "Life", "was": 3080, "now": 3225}, {"name": "Max Rage", "was": 64, "now": 44}, {"name": "Реген від Rage", "was": "є", "now": "немає", "note": "1 Life за секунду за кожен Rage"}],
+        "quality": {"percent": 20, "changes": [{"name": "Живучість", "now": 33570}, {"name": "Armour", "now": 7650}]},
+        "plan": "Перекинь 3 вузли [node:Attribute] з DEX на STR. Стане 193 STR (броні треба 193) і 81 DEX (найвища вимога 80).",
+        "risks": []
+      }
+    ]
+  }
+}

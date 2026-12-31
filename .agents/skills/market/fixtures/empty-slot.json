@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Амулет",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "current": {"empty": true, "resists": [{"name": "Fire", "val": 60}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "main": [{"name": "DPS", "was": 412000, "rel": true}, {"name": "Живучість", "was": 28400, "rel": true}, {"name": "Рівні Melee", "was": 0}],
+  "tabs": {
+    "ready": [
+      {
+        "verdict": "Закриває порожній слот найдешевше",
+        "name": "Loath Collar",
+        "base": "Solar Amulet",
+        "tab": "Exalted",
+        "row": 2,
+        "price": "20 ex",
+        "gold_fee": 30500,
+        "tooltip": {"rarity": "rare", "item_class": "Amulet", "ilvl": 75, "req": "Level 55", "implicits": ["+15 to Spirit"], "mods": [{"tier": "P1", "text": "+112 to maximum Life"}, {"tier": "S2", "text": "+2 to Level of all Melee Skills"}, {"tier": "S4", "text": "+14% to all Elemental Resistances"}]},
+        "resists": [{"name": "Fire", "val": 74}, {"name": "Cold", "val": 93}, {"name": "Lightning", "val": 90}, {"name": "Chaos", "val": 47}],
+        "main": {"DPS": 498500, "Живучість": 30100, "Рівні Melee": 2},
+        "also": "анойнт [node:Bestial Rage], 9 Chaos",
+        "changes": [{"name": "Life", "was": 3080, "now": 3192}, {"name": "Spirit", "was": 134, "now": 149}],
+        "risks": []
+      }
+    ]
+  }
+}

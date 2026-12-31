@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Амулет",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "note": "Нічого кращого за ці гроші немає. Зачекай на пів дня або підніми бюджет.",
+  "current": {"empty": true, "resists": [{"name": "Fire", "val": 60}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "tabs": {
+
+  }
+}

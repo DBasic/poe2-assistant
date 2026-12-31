@@ -15,7 +15,7 @@ body{margin:0}
   --hair-strong:rgba(255,246,230,.12);
   --ink:#e6e1d8;
   --ink-2:#b5aea2;
-  --muted:#7d776c;
+  --muted:#918a7e;
   --brass:#c9ad74;
   --brass-soft:rgba(201,173,116,.11);
   --sage:#8ab882;
@@ -111,7 +111,7 @@ input{position:absolute;opacity:0;pointer-events:none}
 .tip-head.magic{background:#121624;color:#98a8eb;border-bottom-color:rgba(152,168,235,.22)}
 .tip-head.uniq{background:#20140e;color:#d68d5c;border-bottom-color:rgba(212,146,99,.26)}
 .tip-head.norm{background:#161513;color:#c7c2b8;border-bottom-color:var(--hair-strong)}
-.tip-body{padding:9px 12px 10px;text-align:center;flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.5px;font-family:var(--tip-font);font-variant-numeric:lining-nums tabular-nums}
+.tip-body{padding:9px 12px 10px;text-align:center;display:flex;flex-direction:column;gap:1.5px;font-family:var(--tip-font);font-variant-numeric:lining-nums tabular-nums}
 .t-class{font-size:12.5px;color:#787268;letter-spacing:.03em}
 .t-prop{font-size:13.5px;color:#8a8378;letter-spacing:.01em}
 .t-prop b{color:var(--ink);font-weight:500}
@@ -143,409 +143,74 @@ input{position:absolute;opacity:0;pointer-events:none}
 .tip-foot b{color:var(--mod);font-weight:600}
 .tip-foot .d{font-family:var(--b);font-size:12px;font-weight:500;margin-left:6px}
 .tip-foot .up{color:var(--sage)}.tip-foot .bad{color:var(--rust)}.tip-foot .wait{color:var(--brass)}
-/* RIGHT: Flat comparison sidebar — no radial gradient, minimal nested boxes */
-.side{padding:11px 14px 12px;display:flex;flex-direction:column;gap:9px}
-.side-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+/* RIGHT: facts, one step apart: verdict, price, three numbers, losses, the rest behind «Усі зміни» */
+.side{padding:11px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.lot .side{gap:16px}
+.side-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lot .side-top{margin-bottom:-8px}
 .badge{font-size:11.5px;font-weight:500;line-height:1.3;padding:2px 8px;border-radius:4px;letter-spacing:.02em;background:rgba(255,255,255,.05);color:var(--ink-2);white-space:nowrap}
 .badge.fav{background:var(--brass-soft);color:var(--brass)}
-.badge.craft{background:var(--steel-soft);color:var(--steel)}
-.badge.attr{background:var(--amber-soft);color:var(--amber)}
-.loc{font-size:11.5px;color:var(--muted);white-space:nowrap}
-/* Asking Price & Fee: clean typographic anchor without boxed container */
-.price-wrap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding-bottom:9px;border-bottom:1px solid var(--hair)}
+.verdict{font:600 14px/20px var(--h);color:var(--ink);text-wrap:balance}
+.fav .verdict{color:var(--brass)}
+.loc{flex:none;font-size:11.5px;color:var(--muted);white-space:nowrap}
+/* Asking price and gold fee */
+.price-wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
 .ask-val{display:inline-flex;align-items:center;gap:6px;font:600 16px/1.2 var(--h);color:var(--ink)}
 .ask-val img{width:20px;height:20px;object-fit:contain;filter:saturate(.88)}
 .ask-val span{font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.fee-line{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);white-space:nowrap}
-.fee-line b{color:var(--ink-2);font-weight:500}
-.fee-line .bad{color:var(--rust);font-weight:600}
-/* Compact 4-column resist strip: no individual borders */
-.s-lbl{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.fee-line{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.fee-line b{font-weight:400}
+.fee-line .bad{color:var(--rust);font-weight:500}
+/* Resistances of the worn setup */
 .res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
 .rcell{display:flex;flex-direction:column;gap:4px}
 .rcell-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:11.5px;color:var(--ink-2)}
 .rcell-top span{font-weight:400;color:var(--muted);font-size:11px}
 .rcell-top > div{font-weight:500;color:var(--ink)}
 .rcell.low .rcell-top > div{color:var(--rust)}
-.rcell-d{font-size:10.5px;font-weight:500;margin-left:2px}
-.rcell-d.up{color:var(--sage)}.rcell-d.bad{color:var(--rust)}
 .rbar{height:2px;background:rgba(255,255,255,.07);border-radius:1px;overflow:hidden}
 .rbar i{display:block;height:100%;border-radius:1px}
-.res-note{font-size:11.8px;color:var(--muted);margin-top:5px}
-/* Structured vs-current comparison rows: flat & scannable without colored boxes */
-.diff-list{display:flex;flex-direction:column;gap:5px}
-.drow{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:baseline;gap:7px;font-size:12.5px;line-height:1.4}
-.drow .ico{font-size:9.5px;text-align:center}
-.drow.loss .ico{color:var(--rust)}
-.drow.gain .ico{color:var(--sage)}
-.drow.neu .ico{color:var(--muted)}
-.drow .dbody{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1px 10px}
-.drow .dtxt{color:var(--ink-2)}
-.drow .dval{font-weight:500;color:var(--ink)}
-.drow.gain .dval{color:var(--sage)}
-.drow.loss .dval{color:var(--rust)}
-.drow.neu .dval{color:var(--ink-2)}
+/* The three numbers that decide, in the same place in every lot */
+.three{container-type:inline-size;white-space:nowrap}
+.three>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}
+.three .nm{display:block;font-size:12.5px;line-height:18px;color:var(--ink-2)}
+.three b{display:block;font:600 21px/28px var(--h);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+@container (width < 270px){.three>div{column-gap:6px}.three b{font-size:18px}.three .nm{font-size:12px}}
+.three .gain b{color:var(--sage)}.three .loss b{color:var(--rust)}.three .flat b{color:var(--muted)}
+.three .same b{font:400 13px/28px var(--b);letter-spacing:0;color:var(--muted)}
+.act{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:19px;color:var(--ink-2)}
+.act>div{text-wrap:balance}
+.act .lose{color:var(--rust);font-weight:500}
+.act .lose span{display:inline-block}
+.act em{font-style:normal;color:var(--amber)}
+/* Every was -> now, one click away and without a script */
+details{margin-top:-4px}
+summary{list-style:none;cursor:pointer;width:max-content;font-size:12.5px;line-height:20px;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(145,138,126,.45);text-underline-offset:3px}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--ink)}
+summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-radius:3px}
+details[open] .shut,details:not([open]) .open{display:none}
+.changes{container-type:inline-size;display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:12.5px;line-height:18px}
+.chg-row{display:grid;grid-template-columns:minmax(0,1fr) 42px 18px 50px 56px;align-items:baseline;white-space:nowrap}
+.chg-row .nm{padding-right:8px;color:var(--ink-2);white-space:normal}
+.chg-row .was{text-align:right;color:var(--muted)}
+.chg-row .ar{text-align:center;color:var(--muted)}
+.chg-row .now{padding-left:2px;color:var(--ink)}
+.chg-row .df{text-align:right;font-weight:500;color:var(--ink)}
+.chg-row.gain .df{color:var(--sage)}.chg-row.loss .df{color:var(--rust)}.chg-row.flat .df{color:var(--muted)}
+.chg-row .nt{grid-column:1/-1;font-size:11.5px;line-height:16px;color:var(--muted);white-space:normal;text-wrap:pretty}
+.changes .hd{margin-top:8px;font:600 12.5px/18px var(--h);color:var(--ink-2)}
+.plan{color:var(--ink-2);text-wrap:pretty}
+@container (width < 300px){.chg-row{grid-template-columns:minmax(0,1fr) 38px 14px 43px 51px;font-size:12px}.chg-row .nm{padding-right:4px}}
+/* The PoE2 Market app puts the card into two columns: the lots start under the line of the tabs */
+@container card-room (min-width:1226px){.card>.tabs:not(:has(+.note-strip)){margin-bottom:12px}}
 /* Drawbacks (risks), above the price */
 .risk{margin:0;padding:7px 10px;font-size:12.5px;line-height:1.45;border-left:2px solid var(--brass);background:var(--brass-soft);border-radius:0 4px 4px 0;color:var(--ink-2)}
 .risk b{color:var(--ink);font-weight:500}
 .risk.unverified{border-left:3px solid var(--rust);background:var(--rust-soft);color:var(--ink)}
-/* Callouts & verdict */
-.callout{padding:7px 10px;border-radius:0 4px 4px 0;font-size:12.2px;line-height:1.45;color:var(--ink-2)}
-.callout.attr{background:var(--amber-soft);border-left:2px solid var(--amber)}
-.callout.craft{background:var(--steel-soft);border-left:2px solid var(--steel)}
-.callout b{color:var(--ink);font-weight:500}
-.why{font-size:12.5px;color:var(--ink-2);line-height:1.5;padding-top:9px;border-top:1px solid var(--hair);margin-top:auto}
 /* Inline game names: softened accents */
 .n{font-family:var(--b);font-weight:500}
 .gem{color:#6ab8b0}.cur{color:var(--brass)}.rare{color:#dec883}.magic{color:var(--mod)}.norm{color:#c7c2b8}.uniq{color:#d68d5c}.node{color:#b0a0d6}
-</style></head><body><div class="card">
-<div class="hdr">
-  <div class="meta"><b>Персонаж</b><span>рів. 67</span><span>Act 6</span><span>макет: приклади всіх варіантів айтемів і блоків</span></div>
-  <div class="wallet"><b><svg class="coins" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg>377.000</b><span>57 Ex</span><span>16 Chaos</span></div>
-</div>
-
-<!-- CURRENT EQUIPPED ITEM (Unique + active & inactive Bonded runes + flavor) -->
-<div class="cur-card">
-  <div class="tip">
-    <div class="tip-head uniq">
-      <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-      <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-      <div class="t-name">Bristleboar</div><div class="t-base">Leather Vest</div>
-    </div>
-    <div class="tip-body">
-      <div class="t-class">Body Armour</div>
-      <div class="t-prop">Evasion Rating: <b class="aug">15</b></div>
-      <div class="t-sep"></div>
-      <div class="t-prop">Item Level: <b>32</b></div>
-      <div class="t-prop">Requires: <b>Level 15</b></div>
-      <div class="t-sep"></div>
-      <div class="t-mods">
-        <div class="t-mod rune"><span class="tier R" title="Руна в сокеті">R</span><span class="mtxt">+14% to Fire Resistance</span><span></span></div>
-        <div class="t-mod bonded"><span class="tier B" title="Bonded — не працює для твого класу">B</span><span class="mtxt">Bonded: +40 to maximum Life</span><span class="inact" title="Не працює для твого класу">×</span></div>
-      </div>
-      <div class="t-sep"></div>
-      <div class="t-mods">
-        <div class="t-mod uniq"><span class="tier U">U</span><span class="mtxt">+58 to maximum Life</span><span></span></div>
-        <div class="t-mod uniq"><span class="tier U">U</span><span class="mtxt">Every Rage also grants 1 Life Regeneration per second</span><span></span></div>
-        <div class="t-mod uniq"><span class="tier U">U</span><span class="mtxt">+20 to Maximum Rage</span><span></span></div>
-      </div>
-      <div class="t-sep"></div>
-      <div class="t-flavor">Pain is the forge where fury hardens into iron.</div>
-    </div>
-    <div class="tip-foot"><span class="tf-item">Evasion: <b>15</b></span><span class="tf-item">Max Rage: <b>64</b></span></div>
-  </div>
-  <div class="side">
-    <div class="side-top"><span class="badge fav">Зараз у слоті</span><span class="loc">Body Armour</span></div>
-    <div class="attr-row"><div class="apill str"><span>STR</span>106</div><div class="apill dex"><span>DEX</span>101</div><div class="apill int"><span>INT</span>32</div></div>
-    <div class="vitals"><div class="vpill"><span>HP</span><b>1 658</b></div><div class="vpill"><span>Mana</span><b>425</b></div><div class="vpill"><span>Armour</span><b>3 310</b></div><div class="vpill"><span>Eva</span><b>158</b></div></div>
-    <div><div class="res-grid">
-      <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>92%</div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-      <div class="rcell low"><div class="rcell-top"><span>Cold</span><div>63%</div></div><div class="rbar"><i style="width:84%;background:#5aa0d8"></i></div></div>
-      <div class="rcell low"><div class="rcell-top"><span>Light</span><div>54%</div></div><div class="rbar"><i style="width:72%;background:#e8d25a"></i></div></div>
-      <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-    </div></div>
-  </div>
-</div>
-
-<input type="radio" name="t" id="t1" checked><input type="radio" name="t" id="t2"><input type="radio" name="t" id="t3">
-<div class="tabs">
-  <label for="t1">Стають одразу<span>3</span></label>
-  <label for="t2">Перекидання атрибутів<span>1</span></label>
-  <label for="t3">Крафт-бази<span>2</span></label>
-</div>
-
-<div class="panes">
-<!-- ================= TAB 1: READY (Weapon Rare Runeforged + Ring Jewellery + Unique Corrupted w/ Grants Skill) ================= -->
-<div class="pane" id="p1">
-  <!-- 1. WEAPON (Rare Runeforged 2H Sword: Damage/Crit/APS/Range + sockets + R/B runes + multi-item DPS footer) -->
-  <div class="lot fav">
-    <div class="tip">
-      <div class="tip-head rare runeforged">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Doom Impaler</div><div class="t-base">Regalia Longsword (Weapon · Runeforged)</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Two Hand Sword</div>
-        <div class="t-prop">Quality: <b class="aug">+20%</b></div>
-        <div class="t-prop">Physical Damage: <b class="aug">268–462</b></div>
-        <div class="t-prop">Critical Hit Chance: <b>5.00%</b></div>
-        <div class="t-prop">Attacks per Second: <b class="aug">1.49</b></div>
-        <div class="t-prop">Weapon Range: <b>1.3 metres</b></div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>81</b></div>
-        <div class="t-prop">Requires: <b>Level 65, 68 Str, 48 Dex</b></div>
-        <div class="t-sep"></div>
-        <div class="t-sockets"><span class="t-sock fill"><i></i>Greater Iron Rune</span><span class="t-sock"><i></i>Вільний сокет</span></div>
-        <div class="t-mods">
-          <div class="t-mod rune"><span class="tier R">R</span><span class="mtxt">18% increased Physical Damage</span><span></span></div>
-          <div class="t-mod bonded"><span class="tier B">B</span><span class="mtxt">Bonded: 20% increased effect of Fully Broken Armour</span><span class="inact">×</span></div>
-        </div>
-        <div class="t-sep"></div>
-        <div class="t-mods"><div class="t-mod imp"><span class="tier I">I</span><span class="mtxt">Purifies on Killing Blow</span><span></span></div></div>
-        <div class="t-sep"></div>
-        <div class="t-mods">
-          <div class="t-mod"><span class="tier P">P2</span><span class="mtxt">142% increased Physical Damage</span><span></span></div>
-          <div class="t-mod"><span class="tier P">P3</span><span class="mtxt">Adds 28 to 51 Physical Damage</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S2</span><span class="mtxt">19% increased Attack Speed</span><span></span></div>
-          <div class="t-mod craft"><span class="tier S">S3</span><span class="mtxt">+2 to Level of all Melee Skills (crafted)</span><span></span></div>
-        </div>
-      </div>
-      <div class="tip-foot">
-        <span class="tf-item">pDPS (Q20): <b>543.8</b><span class="d up">+16.6%</span></span>
-        <span class="tf-item">APS: <b>1.49</b></span>
-      </div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge fav">Топ вибір · Weapon fav</span><span class="loc">Chaos ≤6 · #1</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">4×<span>Chaos Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>48.200</b> → 328.800</div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>92%</div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Cold</span><div>63%</div></div><div class="rbar"><i style="width:84%;background:#5aa0d8"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Light</span><div>54%</div></div><div class="rbar"><i style="width:72%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-      </div><div class="res-note">Зброя не змінює резисти; у вільний сокет — 2-га <span class="n norm">Greater Iron Rune</span>.</div></div>
-      <div class="diff-list">
-        <div class="drow loss"><span class="ico">▼</span><div class="dbody"><span class="dtxt">Реген від Rage + Max Rage (<span class="n uniq">Bristleboar</span>)</span><span class="dval">64 → 44 Rage, −Rage on Hit (тест довгого рядка)</span></div></div>
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">pDPS (Q20, PoB)</span><span class="dval">466.2 → 543.8 (+16.6%)</span></div></div>
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">+2 Melee Skills (<span class="n gem">Perforate</span> + <span class="n gem">Rending Dash</span>)</span><span class="dval">масштабує Bleed і базовий фізичний урон</span></div></div>
-        <div class="drow neu"><span class="ico">•</span><div class="dbody"><span class="dtxt">Атрибути зброї</span><span class="dval">68 STR / 48 DEX</span></div></div>
-      </div>
-      <div class="why">Приклад усіх кольорів: <span class="n gem">Perforate</span> · <span class="n cur">Chaos Orb</span> · <span class="n rare">Doom Impaler</span> · <span class="n magic">Magic Base</span> · <span class="n norm">Greater Iron Rune</span> · <span class="n uniq">Beetlebite</span> · <span class="n node">Sturdy Metal</span>.</div>
-    </div>
-  </div>
-
-  <!-- 2. JEWELLERY (Rare Ring: compact, no Armour/Weapon props, no sockets) -->
-  <div class="lot">
-    <div class="tip">
-      <div class="tip-head rare">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Vortex Band</div><div class="t-base">Sapphire Ring (Jewellery · без сокетів)</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Ring</div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>78</b></div>
-        <div class="t-prop">Requires: <b>Level 52</b></div>
-        <div class="t-sep"></div>
-        <div class="t-mods"><div class="t-mod imp"><span class="tier I">I</span><span class="mtxt">+30% to Cold Resistance</span><span></span></div></div>
-        <div class="t-sep"></div>
-        <div class="t-mods">
-          <div class="t-mod"><span class="tier P">P2</span><span class="mtxt">Adds 9 to 16 Physical Damage to Attacks</span><span></span></div>
-          <div class="t-mod"><span class="tier P">P3</span><span class="mtxt">+108 to maximum Life</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S2</span><span class="mtxt">+31% to Lightning Resistance</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S3</span><span class="mtxt">+19% to Chaos Resistance</span><span></span></div>
-          <div class="t-mod craft"><span class="tier S">S4</span><span class="mtxt">Leech 5.4% of Physical Attack Damage as Mana</span><span></span></div>
-        </div>
-      </div>
-      <div class="tip-foot"><span class="tf-item">Total Res: <b>+80%</b><span class="d up">+19% Chaos</span></span></div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge">Кільце / біжутерія · компактний тултіп</span><span class="loc">Exalted ≤20 · #3</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">10×<span>Exalted Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>29.400</b> → 347.600</div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>92%</div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell cap"><div class="rcell-top"><span>Cold</span><div>75%<span class="rcell-d up">+12</span></div></div><div class="rbar"><i style="width:100%;background:#5aa0d8"></i></div></div>
-        <div class="rcell cap"><div class="rcell-top"><span>Light</span><div>85%<span class="rcell-d up">+31</span></div></div><div class="rbar"><i style="width:100%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>19%<span class="rcell-d up">+19</span></div></div><div class="rbar"><i style="width:25%;background:#b04fc0"></i></div></div>
-      </div></div>
-      <div class="diff-list">
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">Flat Phys + Mana Leech</span><span class="dval">+9–16 · 5.4%</span></div></div>
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">Max Life + Chaos Res</span><span class="dval">+108 HP · +19%</span></div></div>
-      </div>
-      <div class="why">Приклад біжутерії (кільце / амулет / пояс): без захисних/збройних полів і сокетів, лише імплісит і явні моди.</div>
-    </div>
-  </div>
-
-  <!-- 3. UNIQUE + CORRUPTED + GRANTS SKILL (.t-skills) + negative gold fee -->
-  <div class="lot">
-    <div class="tip">
-      <div class="tip-head uniq">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Beetlebite</div><div class="t-base">Threaded Shoes (Unique · Grants Skill · Corrupted)</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Boots</div>
-        <div class="t-prop">Evasion Rating: <b class="aug">64</b></div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>68</b></div>
-        <div class="t-prop">Requires: <b>Level 16</b></div>
-        <div class="t-sep"></div>
-        <div class="t-sockets"><span class="t-sock"><i></i>Вільний сокет</span></div>
-        <div class="t-sep"></div>
-        <div class="t-skills"><div class="t-skill">Grants Skill: Level 12 <span class="sk-name">Beetle Swarm</span></div></div>
-        <div class="t-sep"></div>
-        <div class="t-mods">
-          <div class="t-mod uniq"><span class="tier U">U</span><span class="mtxt">20% increased Movement Speed</span><span></span></div>
-          <div class="t-mod uniq"><span class="tier U">U</span><span class="mtxt">Bleeding Enemies in your Presence are Aggravated</span><span></span></div>
-        </div>
-        <div class="t-sep"></div>
-        <div class="t-flavor">Where the swarm feeds, wounds never close.</div>
-        <div class="t-corrupt">Corrupted</div>
-      </div>
-      <div class="tip-foot"><span class="tf-item">Bleed: <b>×2</b><span class="d wait">Aggravate</span></span><span class="tf-item">DEX: <b>−15</b><span class="d bad">vs поточні</span></span></div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge">Unique + Grants Skill + Corrupted</span><span class="loc">Exalted ≤20 · #4</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">5×<span>Exalted Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>400.000</b> → <span class="bad">-23.000</span></div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>92%</div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Cold</span><div>63%</div></div><div class="rbar"><i style="width:84%;background:#5aa0d8"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Light</span><div>42%<span class="rcell-d bad">-12</span></div></div><div class="rbar"><i style="width:56%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-      </div></div>
-      <div class="diff-list">
-        <div class="drow loss"><span class="ico">▼</span><div class="dbody"><span class="dtxt">DEX + Lightning Res</span><span class="dval">−15 DEX · −12%</span></div></div>
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">Aggravate + Beetle Swarm</span><span class="dval">×2 Bleed</span></div></div>
-      </div>
-      <div class="why">Приклад унікального Corrupted-лота з секцією <i>Grants Skill</i>, flavor-текстом і червоним попередженням при нестачі золота на fee.</div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= TAB 2: ATTR SWITCH (req_unmet + callout.attr) ================= -->
-<div class="pane" id="p2">
-  <div class="lot">
-    <div class="tip">
-      <div class="tip-head rare">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Damnation Ward</div><div class="t-base">Conqueror Plate</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Body Armour</div>
-        <div class="t-prop">Armour: <b class="aug">1173</b></div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>81</b></div>
-        <div class="t-prop">Requires: <b class="bad">Level 67, 121 Str</b></div>
-        <div class="t-sep"></div>
-        <div class="t-mods"><div class="t-mod imp"><span class="tier I">I</span><span class="mtxt">Intimidate enemies when they Hit you</span><span></span></div></div>
-        <div class="t-sep"></div>
-        <div class="t-mods">
-          <div class="t-mod"><span class="tier P">P5</span><span class="mtxt">+182 to Armour</span><span></span></div>
-          <div class="t-mod"><span class="tier P">P4</span><span class="mtxt">73% increased Armour</span><span></span></div>
-          <div class="t-mod"><span class="tier P">P2</span><span class="mtxt">+203 to maximum Life</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S2</span><span class="mtxt">+36% to Cold Resistance</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S1</span><span class="mtxt">34.6 Life Regeneration per second</span><span></span></div>
-        </div>
-      </div>
-      <div class="tip-foot"><span class="tf-item">Armour (Q20): <b>1408</b><span class="d up">+3 802 → 7 112</span></span></div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge attr">Потребує +15 STR</span><span class="loc">Chaos ≤6 · #10</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">5×<span>Chaos Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>44.637</b> → 332.363</div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>78%<span class="rcell-d bad">-14</span></div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell cap"><div class="rcell-top"><span>Cold</span><div>89%<span class="rcell-d up">+26</span></div></div><div class="rbar"><i style="width:100%;background:#5aa0d8"></i></div></div>
-        <div class="rcell cap"><div class="rcell-top"><span>Light</span><div>83%<span class="rcell-d up">+29</span></div></div><div class="rbar"><i style="width:100%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-      </div></div>
-      <div class="diff-list">
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">Armour (Q20)</span><span class="dval">3 310 → 7 112</span></div></div>
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">T1 Life Regen</span><span class="dval">+34.6 HP/с</span></div></div>
-      </div>
-      <div class="callout attr"><b>Перекидання атрибутів:</b> Перекинути 3 вузли <span class="n node">Attribute</span> DEX → STR (121 STR / 86 DEX ≥ 82 req).</div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= TAB 3: CRAFT BASES (Magic + Normal + callout.craft) ================= -->
-<div class="pane" id="p3">
-  <div class="lot">
-    <div class="tip">
-      <div class="tip-head magic">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Prime Conqueror Plate of Haast</div><div class="t-base">Magic база (приклад)</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Body Armour</div>
-        <div class="t-prop">Armour: <b>496</b></div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>82</b></div>
-        <div class="t-prop">Requires: <b>Level 67, 121 Str</b></div>
-        <div class="t-sep"></div>
-        <div class="t-mods"><div class="t-mod imp"><span class="tier I">I</span><span class="mtxt">Intimidate enemies when they Hit you</span><span></span></div></div>
-        <div class="t-sep"></div>
-        <div class="t-mods">
-          <div class="t-mod"><span class="tier P">P1</span><span class="mtxt">+242 to maximum Life</span><span></span></div>
-          <div class="t-mod"><span class="tier S">S1</span><span class="mtxt">+43% to Cold Resistance</span><span></span></div>
-        </div>
-      </div>
-      <div class="tip-foot"><span class="tf-item">Вільні слоти: <b>2P / 2S</b></span></div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge craft">Magic база · есенція</span><span class="loc">Craft · #1</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">3×<span>Exalted Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>18.400</b> → 358.600</div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>78%<span class="rcell-d bad">-14</span></div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell cap"><div class="rcell-top"><span>Cold</span><div>96%<span class="rcell-d up">+33</span></div></div><div class="rbar"><i style="width:100%;background:#5aa0d8"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Light</span><div>54%</div></div><div class="rbar"><i style="width:72%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-      </div></div>
-      <div class="diff-list">
-        <div class="drow gain"><span class="ico">▲</span><div class="dbody"><span class="dtxt">T1 Life + T1 Cold</span><span class="dval">+242 HP · +43%</span></div></div>
-      </div>
-      <div class="callout craft"><b>Маршрут крафту:</b> <span class="n cur">Essence of Enhancement</span> (гарант % Armour) → 1× <span class="n cur">Exalted Orb</span> (стоп при слабкому префіксі).</div>
-    </div>
-  </div>
-
-  <div class="lot">
-    <div class="tip">
-      <div class="tip-head norm">
-        <svg class="orn l" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <svg class="orn r" viewBox="0 0 24 30" fill="none"><path d="M2 15L9 9L13 15L9 21L2 15Z" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.2"/><path d="M13 15H21M9 9C11 5 16 3 21 3M9 21C11 25 16 27 21 27" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="9" cy="15" r="1.8" fill="currentColor"/></svg>
-        <div class="t-name">Regalia Longsword</div><div class="t-base">Normal біла база (приклад)</div>
-      </div>
-      <div class="tip-body">
-        <div class="t-class">Two Hand Sword</div>
-        <div class="t-prop">Physical Damage: <b>92–171</b></div>
-        <div class="t-prop">Attacks per Second: <b>1.25</b></div>
-        <div class="t-sep"></div>
-        <div class="t-prop">Item Level: <b>82</b></div>
-        <div class="t-prop">Requires: <b>Level 58, 68 Str, 48 Dex</b></div>
-        <div class="t-sep"></div>
-        <div class="t-sockets"><span class="t-sock"><i></i>Вільний сокет</span><span class="t-sock"><i></i>Вільний сокет</span></div>
-        <div class="t-sep"></div>
-        <div class="t-mods"><div class="t-mod imp"><span class="tier I">I</span><span class="mtxt">Purifies on Killing Blow</span><span></span></div></div>
-      </div>
-      <div class="tip-foot"><span class="tf-item">Base pDPS (Q20): <b>197.2</b></span></div>
-    </div>
-    <div class="side">
-      <div class="side-top"><span class="badge craft">Normal база · ilvl 82</span><span class="loc">Craft · #2</span></div>
-      <div class="price-wrap">
-        <div class="ask-val">1×<span>Exalted Orb</span></div>
-        <div class="fee-line">Fee: <svg class="coins" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="10" r="4" fill="#c99733" stroke="#6e4f12" stroke-width="1"/><circle cx="10.5" cy="9.5" r="3.6" fill="#e6bd5c" stroke="#785614" stroke-width="1"/><circle cx="8.2" cy="6" r="3.4" fill="#f5d782" stroke="#8a651a" stroke-width="1"/></svg><b>12.500</b> → 364.500</div>
-      </div>
-      <div><div class="res-grid">
-        <div class="rcell cap"><div class="rcell-top"><span>Fire</span><div>92%</div></div><div class="rbar"><i style="width:100%;background:#d2503c"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Cold</span><div>63%</div></div><div class="rbar"><i style="width:84%;background:#5aa0d8"></i></div></div>
-        <div class="rcell low"><div class="rcell-top"><span>Light</span><div>54%</div></div><div class="rbar"><i style="width:72%;background:#e8d25a"></i></div></div>
-        <div class="rcell"><div class="rcell-top"><span>Chaos</span><div>0%</div></div><div class="rbar"><i style="width:0%;background:#b04fc0"></i></div></div>
-      </div></div>
-      <div class="diff-list">
-        <div class="drow neu"><span class="ico">•</span><div class="dbody"><span class="dtxt">Біла база (2 сокети)</span><span class="dval">ilvl 82</span></div></div>
-      </div>
-      <div class="callout craft"><b>Маршрут крафту:</b> <span class="n cur">Greater Orb of Transmutation</span> → <span class="n cur">Greater Orb of Augmentation</span> → при T1–T2 phys — <span class="n cur">Greater Regal Orb</span>.</div>
-    </div>
-  </div>
-</div>
-</div>
-</div></body></html>
+</style></head><body>
+<!-- The body comes from render_market.py. To see every kind of card: py scripts/render_market.py --test <directory> -->
+</body></html>

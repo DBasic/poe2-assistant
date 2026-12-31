@@ -2,7 +2,7 @@
 title: "Як влаштовано проєкт"
 tags: [poe2, meta]
 patch: 1.0
-updated: "2026-12-30"
+updated: "2027-01-01"
 ---
 
 # Як влаштовано проєкт
@@ -38,9 +38,11 @@ PoE2/
 │  └─ SKILL.md                      пастки 1.0, режими, перевірка в poe2brain і гейт перед незворотним кліком
 ├─ .agents/skills/market/          скіл market: пошук і оцінка апгрейдів на трейді
 │  ├─ SKILL.md                      правила пошуку, порівняння й гейти перед відповіддю
-│  ├─ market_template.html          дизайн картки маркету: render_market.py бере з нього стилі, тіло — зразок
+│  ├─ comparison.md                 що писати в порівняння лота: головні числа, втрати, «Крім покупки», межі, приклад
+│  ├─ market_template.html          дизайн картки маркету: render_market.py бере з нього стилі
+│  ├─ fixtures/                     вигадані картки всіх видів для render_market.py --test
 │  └─ scripts/                      скрипти скіла market (відносні шляхи, не прив'язані до розташування теки)
-│     ├─ render_market.py           user/character/market.json → market.html (картка для html_render); --app → cards/app/<id>.json (картка для застосунку PoE2 Market)
+│     ├─ render_market.py           user/character/market.json → market.html (картка для html_render); --app → cards/app/<id>.json (картка для застосунку PoE2 Market); --test — перевірка
 │     ├─ market_budget.py           ліквідний бюджет зі stash.json за живим курсом + валюти пошуку
 │     ├─ sell_check.py              ціна швидкого продажу вставлених предметів
 │     ├─ exchange_price.py          погодинні ціни Currency Exchange (руни, Alloy, валюта)
@@ -142,6 +144,7 @@ PoE2/
 | `py scripts/fetch_gems.py` | перебудовує `raw/gem-levels.json`; `advice_facts.py` запускає його сам для нового скіла або після `last_patch` у `patches/1.0.md` |
 | `py scripts/build_atlas_page.py` | `artifacts/atlas/index.src.html` → `index.html` (не в git). Правити лише `index.src.html`: іконки — плейсхолдери, білди Genesis Tree — масив `builds`, граф — `genesis.json`. Після збірки оновити опубліковану копію, якщо вона є в `user/my-build.md` |
 | `py scripts/identify_stash.py --test` | перевіряє розпізнавання на `data/stash-icons/fixtures/` |
+| `py .agents/skills/market/scripts/render_market.py --test [тека]` | перевіряє картку маркету на `fixtures/` і прикладі з `comparison.md`; з текою ще й записує туди картки, щоб подивитися |
 | `py scripts/identify_stash.py --fetch` | завантажує іконки зі списку `data/stash-icons/static.json` |
 | `py scripts/identify_stash.py --harvest-glyphs` | перебудовує шаблони цифр (`glyphs.json`) зі скриншотів у `fixtures/` |
 | `py scripts/identify_stash.py --cut-icons "<ряд.png>" "A,B"` | річ перейменували або змінили їй іконку, а `static.json` ще старий: додати назву в `renames.json` і вирізати іконки зі скриншота одного ряду (зліва направо) |

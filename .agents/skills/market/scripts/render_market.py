@@ -2,8 +2,8 @@
 
 The look comes from market_template.html next to this script (authentic PoE 2 Trade two-column layout:
 left = pure-black item tooltip with ornate SVG rarity banner, properties, tapered diamond dividers,
-sockets/runes, P/S tier explicit mods & footer bar; right = Asking Price with official currency icon,
-Gold Fee vs gold left, Next-stage resist HUD, structured `vs поточний` diff rows & verdict).
+sockets/runes, P/S tier explicit mods & footer bar; right = verdict, price and gold fee, three main
+differences, losses, what else to do, and the rest behind «Усі зміни»).
 Everything up to <body> (font link + <style>) is copied as is from market_template.html.
 The meta line (character, level, act, gold left, Exalted/Chaos in stash) comes from poe2_status.parse_state()
 and stash.json, never from market.json.
@@ -17,14 +17,21 @@ Usage:
     #   user/character/cards/app/<id>.json {"version", "title", "html", "lots"?}, never overwritten by another card
     #   (id = hash of the content), and prints only its mark "[market-card:<id>]" for the reply.
     #   The app reads this format (soft/poe2-market, src-tauri/src/agent/card.rs): change both together
+  py scripts/render_market.py --test [out dir]  # regression test on ../fixtures and the example in ../comparison.md;
+    # with a directory: also writes their cards there as <name>.json (app) and <name>.html (chat) to look at
 
-market.json schema:
+market.json schema (what to write in the comparison fields: ../comparison.md):
   {"generated_at": ISO, "reloaded_at": ISO, "slot": str, "budget": str, "next_stage": str, "note"?: str,
    "conditions": [str],  # every condition the user set for the item («скіл меча не вмикати»); [] = none set
-   "current": {"name": str, "base"?: str, "tooltip": Tooltip,
-               "resists": [{"name": "Fire|Cold|Lightning|Chaos", "val": int}]},  # left = full item tooltip; right = char stats from snapshot
+   "current": {"name": str, "base"?: str, "tooltip": Tooltip, "resists": Resists}  # left = full item tooltip; right = char stats from snapshot
+              | {"empty": true, "resists": Resists},                                # nothing worn in the slot
+   "main": [Main, Main, Main],  # may be left out when no lots were found
    "tabs": {"ready"?: [Lot], "attr_switch"?: [Lot], "craft"?: [Lot]}}
-  Lot = {"badge"?: str, "badge_kind"?: "fav|attr|craft|default", "fav"?: bool,
+  Resists = all four of [{"name": "Fire|Cold|Lightning|Chaos", "val": int}], uncapped, at the same penalty everywhere
+  Main = {"name": str, "was": Value, "rel"?: bool, "better"?: "more|less|none"}
+  Change = Main + {"now": Value, "note"?: str}
+  Value = number | "7.65%" | "2.6 м" | "13–19" | "є" | "немає"
+  Lot = {"verdict": str, "fav"?: bool,
          "name": str, "base"?: str, "tab": str, "row": int,
          "search_url"?: str, "listing_id"?: str,
          "price": str, "gold_fee": int,
@@ -42,18 +49,18 @@ market.json schema:
            "flavor"?: str, "corrupted"?: bool,
            "footer"?: FooterItem | [FooterItem]
          },
-         "resists": [{"name": "Fire|Cold|Lightning|Chaos", "val": int, "delta"?: int}],
-         "resists_note"?: str,
-         "diff": [{"text": str, "val"?: str, "kind": "loss|gain|neu"}],
+         "resists": Resists,      # the whole character with this lot on
+         "main": {main name: Value},
+         "losses"?: [str], "also"?: str, "changes"?: [Change],
+         "quality"?: {"percent": int, "changes": [Change]},  # "was" may be left out when a main number or a change has the same name
+         "plan"?: str,            # "also" and "plan" are required in tabs.attr_switch and tabs.craft
          "risks": [{"text": str, "status": "verified|unverified", "source"?: str, "quote"?: str, "condition"?: str, "met"?: bool}],
                               # drawbacks. Every granted skill needs an entry naming it; every top-level condition needs an entry
                               # with the same "condition" text. verified = source (URL or "у грі: ...") + quote, the exact words
                               # there about this item or its kind; a general rule is unverified. [] = no skills, conditions, drawbacks
                               # met = the lot plainly satisfies the condition (verified only): checked, not drawn on the card.
                               # The card draws only text; source and quote show on hover
-         "attr_plan"?: str,   # required in tabs.attr_switch
-         "craft_plan"?: str,  # required in tabs.craft
-         "why"?: str}
+        }
   Empty tabs are hidden automatically.
   Names in text fields: [gem:...] [cur:...] [rare:...] [magic:...] [norm:...] [uniq:...] [node:...].
 """
@@ -93,10 +100,17 @@ NAME_RE = re.compile(r"\[(\w+):([^\]]+)\]")
 PRICE_RE = re.compile(r"^\s*([0-9]+(?:[.,][0-9]+)?)\s*x?\s*(.+?)\s*$", re.I)
 RES_COLOR = {"Fire": "#cf7e6e", "Cold": "#7ca8cc", "Lightning": "#c9ad74", "Chaos": "#a37bb5"}
 RES_SHORT = {"Fire": "Fire", "Cold": "Cold", "Lightning": "Light", "Chaos": "Chaos"}
-DIFF_KINDS = ("loss", "gain", "neu")
-DIFF_ICON = {"loss": "▼", "gain": "▲", "neu": "•"}
 DELTA_KINDS = ("up", "bad", "wait")
-BADGE_KINDS = ("fav", "attr", "craft", "default")
+BETTER = ("more", "less", "none")
+PLAN_TITLE = {"ready": "Після покупки", "attr_switch": "Перекидання атрибутів", "craft": "Маршрут крафту"}
+# The longest texts that keep one line in every width of the card (the narrowest column of facts is 252 px)
+MAX = {"verdict": 42, "main": 11, "name": 22, "value": 5, "diff": 6, "note": 45, "losses": 44, "also": 38, "plan": 320}
+OLD_FIELDS = {
+    "badge": "write `verdict`", "badge_kind": "write `fav`: true on the best lot", "why": "write `verdict`, details in `plan`",
+    "diff": "write `main` and `changes` with was and now", "resists_note": "write `also` or `plan`",
+    "attr_plan": "write `also` and `plan`", "craft_plan": "write `also` and `plan`",
+}
+VALUE_RE = re.compile(r"^([+-]?\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?( ?[мсms]|%)?$")
 MARTIAL_WEAPON_WORDS = ("sword", "axe", "mace", "bow", "spear", "crossbow", "quarterstaff", "claw", "dagger", "flail")
 RES_CAP = 75
 SKILL_RE = re.compile(r"Grants Skill:?\s*(?:Level \d+\s+)?(.+)", re.I)
@@ -161,26 +175,126 @@ def currency_icons() -> dict[str, str]:
     return out
 
 
+def parse_value(raw: object) -> dict | None:
+    """{"lo", "hi", "unit", "dec"} of a number or range, {"text"} of «є»/«немає», None = not a Value."""
+    if isinstance(raw, bool) or not isinstance(raw, (int, float, str)):
+        return None
+    s = str(raw).strip().replace("−", "-").replace("–", "-").replace("\u00a0", " ")
+    if s in ("є", "немає"):
+        return {"text": s}
+    m = VALUE_RE.match(s)
+    if not m:
+        return None
+    dec = max(len(x.partition(".")[2]) for x in (m[1], m[2] or ""))
+    return {"lo": float(m[1]), "hi": float(m[2] or m[1]), "unit": (m[3] or "").strip(), "dec": 0 if isinstance(raw, float) and raw.is_integer() else dec}
+
+
+def num(x: float, dec: int) -> str:
+    """Three digits are enough to compare: 16.05 -> 16.1, 7.65 stays; spaces between thousands."""
+    a = round(abs(x), dec)
+    dec = min(dec, 0 if a >= 100 else 1 if a >= 10 else 2)
+    return f"{a:,.{dec}f}".replace(",", "\u00a0")
+
+
+def show_value(v: dict) -> str:
+    if "text" in v:
+        return v["text"]
+    unit = v["unit"] if v["unit"] in ("", "%") else "\u00a0" + v["unit"]
+    if v["lo"] != v["hi"]:
+        return f"{num(v['lo'], v['dec'])}–{num(v['hi'], v['dec'])}{unit}"
+    for size, letter in ((1e6, "M"), (1e4, "K")):
+        if abs(v["lo"]) >= size:
+            k = v["lo"] / (size if letter == "M" else 1e3)
+            return ("−" if k < 0 else "") + num(k, 2 if letter == "M" else 1) + letter
+    return ("−" if v["lo"] < 0 else "") + num(v["lo"], v["dec"]) + unit
+
+
+def compare(row: dict) -> dict | str:
+    """Was -> now of a main number or a change: what the card shows, or what is wrong with it."""
+    was, now = parse_value(row.get("was")), parse_value(row.get("now"))
+    if not was or not now:
+        bad = "was" if not was else "now"
+        return f'{bad} {row.get(bad)!r}: write a full number (28400, not 28.4K), "7.65%", "2.6 м", a range "13–19", or «є» / «немає»'
+    out = {"was": show_value(was), "now": show_value(now)}
+    better = row.get("better", "more")
+    if "text" in was or "text" in now:
+        if not ("text" in was and "text" in now):
+            return f"{out['was']} and {out['now']} do not compare: use two numbers (0 for nothing) or «є» and «немає»"
+        up, small = (now["text"] == "є") - (was["text"] == "є"), False
+        out["diff"] = "нове" if up > 0 else "втрата"
+    else:
+        for v, other in ((was, now), (now, was)):
+            if v["lo"] == v["hi"] == 0 and not v["unit"]:  # a bare 0 takes the unit of the other value
+                v["unit"] = other["unit"]
+        out |= {"was": show_value(was), "now": show_value(now)}
+        if was["unit"] != now["unit"]:
+            return f"units differ ({out['was']} and {out['now']}): use the same unit in was and now"
+        a, b = (was["lo"] + was["hi"]) / 2, (now["lo"] + now["hi"]) / 2
+        up = b - a
+        small = bool(a) and abs(up / a) < 0.01
+        if row.get("rel"):
+            if a <= 0:
+                return "rel needs was above 0: leave rel out, the difference is then in the unit of the value"
+            pct = f"{num(up / a * 100, 1)}%"
+            if pct in ("0%", "0.0%"):
+                up = 0
+            out["diff"] = ("+" if up > 0 else "−") + pct
+        else:
+            ranged = was["lo"] != was["hi"] or now["lo"] != now["hi"]
+            unit = was["unit"] if was["unit"] in ("", "%") else "\u00a0" + was["unit"]
+            out["diff"] = ("+" if up > 0 else "−") + num(up, 0 if ranged else max(was["dec"], now["dec"])) + unit
+    if not up:
+        return out | {"diff": "без змін", "tone": "same"}
+    good = {"more": up > 0, "less": up < 0, "none": None}[better if better in BETTER else "more"]
+    return out | {"tone": "flat" if small else "chg" if good is None else "gain" if good else "loss"}
+
+
+def rows_of(m: dict, lot: dict) -> tuple[list[dict], list[dict], list[dict]]:
+    """Main numbers, other changes and changes after quality of a lot, each as was -> now."""
+    mains = [x | {"now": (lot.get("main") or {}).get(x.get("name"))} for x in m["main"]]
+    known = {x.get("name"): x for x in mains + (lot.get("changes") or [])}
+    after = [{k: v for k, v in known.get(x.get("name"), {}).items() if k in ("was", "rel", "better")} | x
+             for x in (lot.get("quality") or {}).get("changes") or []]
+    return mains, lot.get("changes") or [], after
+
+
+def resist_rows(m: dict, lot: dict) -> list[dict]:
+    was = {r["name"]: r["val"] for r in m["current"]["resists"]}
+    now = {r["name"]: r["val"] for r in lot["resists"]}
+    return [{"name": f"{n} Resistance", "was": f"{was[n]}%", "now": f"{now[n]}%"} for n in RES_COLOR if was[n] != now[n]]
+
+
+def resist_losses(m: dict, lot: dict) -> str:
+    """Resistances that get worse and end under the maximum: «−25% Chaos Resistance, Lightning лише 70%»."""
+    was = {r["name"]: r["val"] for r in m["current"]["resists"]}
+    lost = [(r["name"], r["val"]) for r in lot["resists"] if r["val"] < min(was[r["name"]], RES_CAP)]
+    less = [f"−{was[n] - v}% {n}" for n, v in lost if was[n] < RES_CAP]
+    fell = [f"{n} лише {v}%" for n, v in lost if was[n] >= RES_CAP]
+    if less:
+        less[-1] += " Resistance"
+    elif fell:
+        fell[0] = fell[0].replace(" лише", " Resistance лише", 1)
+    return ", ".join(less + fell)
+
+
 def texts(m: dict):
     """Yield (path, text) for every free-text field that may carry [kind:Name] marks."""
     for f in ("slot", "budget", "next_stage", "note"):
         yield f, m.get(f)
     cur = m.get("current") or {}
-    for f in ("name", "base", "meta"):
+    for f in ("name", "base"):
         yield f"current.{f}", cur.get(f)
-    for i, s in enumerate(cur.get("stats") or []):
-        yield f"current.stats[{i}].value", s.get("value")
     tabs = m.get("tabs") or {}
     for key, _ in TABS:
         for i, lot in enumerate(tabs.get(key) or []):
             p = f"tabs.{key}[{i}]"
-            for f in ("badge", "tab", "resists_note", "attr_plan", "craft_plan", "why"):
+            for f in ("verdict", "tab", "also", "plan"):
                 yield f"{p}.{f}", lot.get(f)
             for j, r in enumerate(lot.get("risks") or []):
                 yield f"{p}.risks[{j}].text", r.get("text") if isinstance(r, dict) else None
-            for j, d in enumerate(lot.get("diff") or []):
-                yield f"{p}.diff[{j}].text", d.get("text")
-                yield f"{p}.diff[{j}].val", d.get("val")
+            for f in ("losses", "changes"):
+                for j, x in enumerate(lot.get(f) or []):
+                    yield f"{p}.{f}[{j}]", x if isinstance(x, str) else x.get("note") if isinstance(x, dict) else None
 
 
 def _validate_tooltip(tip: object, prefix: str, errs: list[str]) -> None:
@@ -252,6 +366,110 @@ def _validate_risks(lot: dict, conditions: list[str], p: str, errs: list[str]) -
             errs.append(f"{p}.risks: no entry with condition '{c}' (Gate #7)")
 
 
+def _check_text(raw: object, limit: str, p: str, errs: list[str], extra: str = "") -> str:
+    """Length and characters of a text the card draws; returns it without [kind:Name] marks."""
+    if not isinstance(raw, str) or not raw.strip():
+        errs.append(f"{p}: required non-empty string")
+        return ""
+    s = NAME_RE.sub(r"\2", raw).strip()
+    if len(s) > MAX[limit]:
+        errs.append(f"{p}: {len(s)} characters, at most {MAX[limit]}: «{s}». Shorten it{extra}")
+    bad = sorted(set(s) & set(";()[]→←·•★" if limit != "plan" else ";★•"))
+    if bad:
+        errs.append(f"{p}: no {' '.join(bad)} here: «{s}». Write plain words, two facts as two entries; was and now have their own fields")
+    return s
+
+
+def _validate_resists(raw: object, p: str, errs: list[str]) -> bool:
+    ok = isinstance(raw, list) and all(isinstance(r, dict) and type(r.get("val")) is int for r in raw) and sorted(str(r.get("name")) for r in raw) == sorted(RES_COLOR)
+    if not ok:
+        errs.append(f"{p}: all four of {list(RES_COLOR)} required, each once with an int val (Gate #1)")
+    elif any("delta" in r for r in raw):
+        errs.append(f"{p}: remove delta, the script takes it from current.resists")
+    return ok
+
+
+def _validate_row(row: object, p: str, errs: list[str], limit: str = "name", main: bool = False, in_lot: bool = False) -> dict | None:
+    if not isinstance(row, dict):
+        errs.append(f"{p}: object with name, was and now required")
+        return None
+    if not in_lot:  # the names of the main numbers are checked once
+        _check_text(row.get("name"), limit, f"{p}.name", errs, ", the note takes the rest" if limit == "name" else ", the unit and the item tell the rest")
+    if row.get("better", "more") not in BETTER:
+        errs.append(f"{p}.better: one of {BETTER}; less = a smaller number is better (mana cost, damage taken), none = neither")
+    if row.get("note") is not None:
+        _check_text(row["note"], "note", f"{p}.note", errs)
+    res = compare(row)
+    if isinstance(res, str):
+        errs.append(f"{p}: {res}")
+        return None
+    for f in ("was", "now"):
+        if len(res[f]) > MAX["value"]:
+            errs.append(f"{p}.{f}: «{res[f]}» is longer than {MAX['value']} characters: write the average of the range or drop the unit into the name")
+    if len(res["diff"]) > MAX["diff"] and res["tone"] != "same":
+        errs.append(f"{p}: the difference «{res['diff']}» is longer than {MAX['diff']} characters: add \"rel\": true to show it in percent")
+    if res["tone"] == "same" and not main:
+        errs.append(f"{p}: nothing changes ({res['was']} and {res['now']}): remove the line")
+    return res
+
+
+def _validate_comparison(m: dict, lot: dict, key: str, p: str, errs: list[str]) -> None:
+    verdict = _check_text(lot.get("verdict"), "verdict", f"{p}.verdict", errs)
+    if re.search(r"\d", verdict):
+        errs.append(f"{p}.verdict: no numbers, they stand right below: «{verdict}». Say in words for whom or why this lot is worth it")
+    names = [x["name"] for x in m["main"]]
+    vals = lot.get("main")
+    if not isinstance(vals, dict) or set(vals) != set(names):
+        errs.append(f"{p}.main: the value with this lot on for each of {names}, no more and no less, also when it does not change")
+        vals = None
+    mains, changes, after = rows_of(m, lot | {"main": vals or {}})
+    if vals is not None:
+        for x in mains:
+            _validate_row(x, f"{p}.main.{x['name']}", errs, "main", True, True)
+    seen = set(names)
+    for i, x in enumerate(changes):
+        r = _validate_row(x, f"{p}.changes[{i}]", errs)
+        if not isinstance(x, dict):
+            continue
+        if x.get("name") in seen:
+            errs.append(f"{p}.changes[{i}]: «{x['name']}» is already a main number or an earlier line: remove the line")
+        seen.add(x.get("name"))
+        if re.search(r"Resist|резист", str(x.get("name")), re.I) and re.search("|".join(RES_COLOR), str(x.get("name"))):
+            errs.append(f"{p}.changes[{i}]: remove it, the script writes the resistances from resists")
+        if r and r["tone"] == "loss" and r["now"] == "немає" and not lot.get("losses"):
+            errs.append(f"{p}.changes[{i}]: «{x['name']}» is lost but losses is empty: name it there («без ...»), or set \"better\": \"none\" if the build does not use it")
+    q = lot.get("quality")
+    if q is not None:
+        if not isinstance(q, dict) or type(q.get("percent")) is not int or not isinstance(q.get("changes"), list) or not q["changes"]:
+            errs.append(f"{p}.quality: percent (int) and a non-empty list changes required; leave quality out if it changes nothing")
+        else:
+            for i, x in enumerate(after):
+                if "was" not in x:
+                    errs.append(f"{p}.quality.changes[{i}]: was required, no main number or change is called «{x.get('name')}»")
+                else:
+                    _validate_row(x, f"{p}.quality.changes[{i}]", errs)
+    losses = lot.get("losses")
+    if losses is not None:
+        if not isinstance(losses, list):
+            errs.append(f"{p}.losses: list of strings required, leave it out if nothing is lost")
+        else:
+            said = [_check_text(x, "losses", f"{p}.losses[{i}]", errs) for i, x in enumerate(losses)]
+            for i, s in enumerate(said):
+                if s and not re.match(r"[−-]\d|без ", s):
+                    errs.append(f"{p}.losses[{i}]: «{s}»: start with a minus and a number («−20 Max Rage») or with «без» («без регену від Rage»)")
+                for n in names:
+                    if n.lower() in s.lower():
+                        errs.append(f"{p}.losses[{i}]: remove «{s}», the main number «{n}» already shows it")
+                if re.search(r"Resist|резист", s, re.I):
+                    errs.append(f"{p}.losses[{i}]: remove «{s}», the script writes lost resistances from resists")
+            if len(", ".join(said)) > MAX["losses"]:
+                errs.append(f"{p}.losses: {len(', '.join(said))} characters together, at most {MAX['losses']}: keep what decides the purchase, the rest goes to changes")
+    if lot.get("also") is not None or key != "ready" or lot.get("plan") is not None:
+        _check_text(lot.get("also"), "also", f"{p}.also", errs, ", details go to plan")
+    if lot.get("plan") is not None or key != "ready":
+        _check_text(lot.get("plan"), "plan", f"{p}.plan", errs)
+
+
 def _is_trade_search_url(raw: str) -> bool:
     raw = raw.strip()
     if not raw or len(raw) > 8192:
@@ -280,13 +498,27 @@ def validate(m: dict) -> list[str]:
         errs.append("conditions: list of strings required, [] if the user set none (Gate #7)")
         conditions = []
     cur = m.get("current")
-    if not isinstance(cur, dict) or not cur.get("name"):
-        errs.append("current: object with 'name' required")
+    if not isinstance(cur, dict) or not (cur.get("name") or cur.get("empty") is True):
+        errs.append("current: object with 'name' required, or {\"empty\": true, \"resists\": [...]} when nothing is worn in the slot")
+    elif cur.get("empty"):
+        pass
     else:
         _validate_tooltip(cur.get("tooltip"), "current", errs)
-        for i, r in enumerate(cur.get("resists") or []):
-            if r.get("name") not in RES_COLOR or not isinstance(r.get("val"), int):
-                errs.append(f"current.resists[{i}]: name in {list(RES_COLOR)}, int val required")
+    old = sorted({f for lots in (m.get("tabs") or {}).values() if isinstance(lots, list) for lot in lots if isinstance(lot, dict) for f in OLD_FIELDS if f in lot}
+                 ) if isinstance(m.get("tabs"), dict) else []
+    if old:  # one clear answer instead of an error per missing field; the card made from the old data stays as it is
+        return ["old market.json format, rewrite the comparison by comparison.md next to SKILL.md:"] + [f"  {f}: {OLD_FIELDS[f]}" for f in old]
+    comparable = _validate_resists(cur.get("resists"), "current.resists", errs) if isinstance(cur, dict) else False
+    main = m.get("main")
+    if isinstance(m.get("tabs"), dict) and not any(m["tabs"].values()):
+        comparable = False  # nothing found: a card with only the worn item and the note
+    elif not isinstance(main, list) or len(main) != 3 or not all(isinstance(x, dict) for x in main) or len({str(x.get("name")) for x in main}) != 3:
+        errs.append("main: exactly 3 objects {name, was} with different names required: the same three numbers for every lot (comparison.md)")
+        comparable = False
+    else:
+        for i, x in enumerate(main):
+            if not _validate_row(x | {"now": x.get("was")}, f"main[{i}]", errs, "main", True) or not isinstance(x.get("name"), str):
+                comparable = False
     tabs = m.get("tabs")
     if not isinstance(tabs, dict):
         errs.append("tabs: object required")
@@ -322,30 +554,11 @@ def validate(m: dict) -> list[str]:
                         errs.append(f"{p}.listing_id: requires search_url")
                 if not isinstance(lot.get("gold_fee"), int) or lot["gold_fee"] < 0:
                     errs.append(f"{p}.gold_fee: int >= 0 required (Gate #3)")
-                if lot.get("badge_kind", "default") not in BADGE_KINDS:
-                    errs.append(f"{p}.badge_kind: must be one of {BADGE_KINDS}")
                 _validate_tooltip(lot.get("tooltip"), p, errs)
-                res = lot.get("resists")
-                if not isinstance(res, list) or not res:
-                    errs.append(f"{p}.resists: non-empty list required (Gate #1)")
-                else:
-                    for j, r in enumerate(res):
-                        if r.get("name") not in RES_COLOR or not isinstance(r.get("val"), int):
-                            errs.append(f"{p}.resists[{j}]: name in {list(RES_COLOR)}, int val required")
-                        if r.get("delta") is not None and not isinstance(r["delta"], int):
-                            errs.append(f"{p}.resists[{j}].delta: int required")
-                diff = lot.get("diff")
-                if not isinstance(diff, list) or not diff:
-                    errs.append(f"{p}.diff: non-empty list required (Gate #4)")
-                else:
-                    for j, d in enumerate(diff):
-                        if not d.get("text") or d.get("kind") not in DIFF_KINDS:
-                            errs.append(f"{p}.diff[{j}]: text and kind in {DIFF_KINDS} required")
+                _validate_resists(lot.get("resists"), f"{p}.resists", errs)
+                if comparable:
+                    _validate_comparison(m, lot, key, p, errs)
                 _validate_risks(lot, conditions, p, errs)
-                if key == "attr_switch" and not lot.get("attr_plan"):
-                    errs.append(f"{p}.attr_plan: required for attr_switch tab")
-                if key == "craft" and not lot.get("craft_plan"):
-                    errs.append(f"{p}.craft_plan: required for craft tab")
     for path, t in texts(m):
         for kind, _ in NAME_RE.findall(t or ""):
             if kind not in KINDS:
@@ -374,7 +587,7 @@ def render_price(price_str: str) -> str:
     cur_name = CUR_ALIASES.get(cur_raw.lower(), cur_raw)
     icon_uri = currency_icons().get(cur_name)
     img = f'<img src="{icon_uri}" alt="">' if icon_uri else ""
-    return f"{escape(qty)}×{img}<span>{escape(cur_name)}</span>"
+    return f"{escape(qty)}×{img}<span>{escape(re.sub(r'^Orb of | Orb$', '', cur_name))}</span>"
 
 
 def load_live() -> tuple[dict, int, tuple[str, str], dict]:
@@ -392,24 +605,18 @@ def load_live() -> tuple[dict, int, tuple[str, str], dict]:
     return st, gold, (f"{ex} Ex", f"{ch} Chaos"), stats
 
 
-def render_res_grid(res_list: list[dict], note: str | None = None) -> str:
+def render_res_grid(res_list: list[dict]) -> str:
     cells = ""
     for r in res_list:
         pcls = "rcell cap" if r["val"] >= RES_CAP else ("rcell low" if r["name"] != "Chaos" else "rcell")
         pct = max(0, min(100, int(r["val"] * 100 / RES_CAP)))
-        d = ""
-        if r.get("delta"):
-            sign = "+" if r["delta"] > 0 else ""
-            dcls = "up" if r["delta"] > 0 else "bad"
-            d = f'<span class="rcell-d {dcls}">{sign}{r["delta"]}</span>'
         cells += (
             f'<div class="{pcls}">'
-            f'<div class="rcell-top"><span>{RES_SHORT[r["name"]]}</span><div>{r["val"]}%{d}</div></div>'
+            f'<div class="rcell-top"><span>{RES_SHORT[r["name"]]}</span><div>{r["val"]}%</div></div>'
             f'<div class="rbar"><i style="width:{pct}%;background:{RES_COLOR[r["name"]]}"></i></div>'
             f"</div>"
         )
-    rnote = f'<div class="res-note">{fmt(note)}</div>' if note else ""
-    return f'<div><div class="res-grid">{cells}</div>{rnote}</div>'
+    return f'<div><div class="res-grid">{cells}</div></div>'
 
 
 def render_current(cur: dict, slot_label: str, stats: dict) -> str:
@@ -431,25 +638,17 @@ def render_current(cur: dict, slot_label: str, stats: dict) -> str:
     if stats.get("evasion"):
         vitals.append(f'<div class="vpill"><span>Eva</span><b>{stats["evasion"]:,}</b></div>'.replace(",", " "))
     vitals_html = f'<div class="vitals">{"".join(vitals)}</div>' if vitals else ""
-    res_html = render_res_grid(cur.get("resists") or []) if cur.get("resists") else ""
+    res_html = render_res_grid(cur["resists"])
     side = (
         f'<div class="side">'
         f'<div class="side-top"><span class="badge fav">Зараз у слоті</span><span class="loc">{escape(slot_label)}</span></div>'
         f'{attr_html}{vitals_html}{res_html}</div>'
     )
-    if cur.get("tooltip"):
+    if cur.get("empty"):
+        tip_html = f'<div class="tip"><div class="tip-head norm">{ORN_SVG.format(side="l")}{ORN_SVG.format(side="r")}<div class="t-name">Порожній слот</div></div></div>'
+    else:
         tip_html = render_tooltip(cur, stats["bonded"])
-        return f'<div class="cur-card">{tip_html}{side}</div>'
-    # fallback if current has no tooltip object
-    name_clean = NAME_RE.sub(r"\2", cur["name"])
-    base_html = f'<div class="t-base">{escape(cur["base"])}</div>' if cur.get("base") else ""
-    s_lines = "".join(f'<div class="t-prop">{escape(s["label"])}: <b>{escape(NAME_RE.sub(r"\\2", s["value"]))}</b></div>' for s in cur.get("stats") or [])
-    tip_fb = (
-        f'<div class="tip"><div class="tip-head rare">{ORN_SVG.format(side="l")}{ORN_SVG.format(side="r")}'
-        f'<div class="t-name">{escape(name_clean)}</div>{base_html}</div>'
-        f'<div class="tip-body">{s_lines}</div></div>'
-    )
-    return f'<div class="cur-card">{tip_fb}{side}</div>'
+    return f'<div class="cur-card">{tip_html}{side}</div>'
 
 
 def render_tooltip(lot: dict, bonded: bool) -> str:
@@ -572,47 +771,47 @@ def render_risks(risks: list[dict]) -> str:
     return "".join(rows)
 
 
-def render_lot(lot: dict, gold: int, bonded: bool, lot_index: int | None = None) -> str:
-    fav = bool(lot.get("fav") or lot.get("badge_kind") == "fav")
-    cls = "lot fav" if fav else "lot"
-    bkind = lot.get("badge_kind", "fav" if fav else "default")
-    bcls = f"badge {bkind}" if bkind != "default" else "badge"
-    badge = f'<span class="{bcls}">{fmt(lot["badge"])}</span>' if lot.get("badge") else ""
-    loc = f'<span class="loc">{fmt(lot["tab"])} · #{lot["row"]}</span>'
-
-    after = gold - lot["gold_fee"]
-    after_html = f'<span class="bad">{fmt_gold(after)}</span>' if after < 0 else fmt_gold(after)
-    price_block = (
-        f'<div class="price-wrap">'
-        f'<div class="ask-val">{render_price(lot["price"])}</div>'
-        f'<div class="fee-line">Fee: {COINS_SVG}<b>{fmt_gold(lot["gold_fee"])}</b> → {after_html}</div>'
-        f"</div>"
+def render_change(r: dict) -> str:
+    c = compare(r)
+    note = f'<span class="nt">{fmt(r["note"])}</span>' if r.get("note") else ""
+    return (
+        f'<div class="chg-row {c["tone"]}"><span class="nm">{fmt(r["name"])}</span><span class="was">{c["was"]}</span>'
+        f'<span class="ar">→</span><span class="now">{c["now"]}</span><span class="df">{c["diff"]}</span>{note}</div>'
     )
 
-    res_block = render_res_grid(lot["resists"], lot.get("resists_note"))
 
-    order = {"loss": 0, "gain": 1, "neu": 2}
-    sorted_diff = sorted(lot["diff"], key=lambda x: order.get(x["kind"], 3))
-    drows = []
-    for d in sorted_diff:
-        val_html = f'<span class="dval">{fmt(d["val"])}</span>' if d.get("val") else ""
-        drows.append(
-            f'<div class="drow {d["kind"]}"><span class="ico">{DIFF_ICON[d["kind"]]}</span>'
-            f'<div class="dbody"><span class="dtxt">{fmt(d["text"])}</span>{val_html}</div></div>'
-        )
-    diff_block = f'<div class="diff-list">{"".join(drows)}</div>'
+def render_lot(m: dict, lot: dict, key: str, gold: int, bonded: bool, lot_index: int | None = None) -> str:
+    cls = "lot fav" if lot.get("fav") else "lot"
+    loc = f'<span class="loc">{fmt(lot["tab"])} #{lot["row"]}</span>'
+    fee, short = lot["gold_fee"], lot["gold_fee"] - gold
+    fee_html = f'<b class="bad">{fmt_gold(fee)},</b><span class="bad">бракує {fmt_gold(short)}</span>' if short > 0 else f"<b>{fmt_gold(fee)}</b>"
+    price = f'<div class="price-wrap"><div class="ask-val">{render_price(lot["price"])}</div><div class="fee-line">{COINS_SVG}{fee_html}</div></div>'
 
-    callouts = ""
-    if lot.get("attr_plan"):
-        callouts += f'<div class="callout attr"><b>Перекидання атрибутів:</b> {fmt(lot["attr_plan"])}</div>'
-    if lot.get("craft_plan"):
-        callouts += f'<div class="callout craft"><b>Маршрут крафту:</b> {fmt(lot["craft_plan"])}</div>'
-    why = f'<div class="why">{fmt(lot["why"])}</div>' if lot.get("why") else ""
+    mains, changes, after = rows_of(m, lot)
+    cells = ""
+    for r in mains:
+        c = compare(r)
+        cells += f'<div class="{c["tone"]}"><span class="nm">{escape(r["name"])}</span><b>{c["diff"]}</b></div>'
+
+    lost = ", ".join([re.sub(r"^-", "−", x.strip()) for x in lot.get("losses") or []] + [x for x in [resist_losses(m, lot)] if x])
+    # a line breaks only between two losses
+    lost = " ".join(f"<span>{fmt(x)}</span>" for x in re.split(r"(?<=,) ", lost[:1].upper() + lost[1:])) if lost else ""
+    act = f'<div class="lose">{lost}</div>' if lost else ""
+    if lot.get("also"):
+        act += f'<div class="also"><em>Крім покупки:</em> {fmt(lot["also"])}</div>'
+    act = f'<div class="act">{act}</div>' if act else ""
+
+    more = "".join(render_change(r) for r in [x for x in mains if compare(x)["tone"] != "same"] + changes + resist_rows(m, lot))
+    if after:
+        more += f'<div class="hd">Після {lot["quality"]["percent"]}% якості</div>{"".join(render_change(r) for r in after)}'
+    if lot.get("plan"):
+        more += f'<div class="hd">{PLAN_TITLE[key]}</div><div class="plan">{fmt(lot["plan"])}</div>'
+    if more:
+        more = f'<details><summary><span class="shut">Усі зміни</span><span class="open">Сховати зміни</span></summary><div class="changes">{more}</div></details>'
 
     side = (
-        f'<div class="side">'
-        f'<div class="side-top">{badge}{loc}</div>'
-        f"{render_risks(lot['risks'])}{price_block}{res_block}{diff_block}{callouts}{why}</div>"
+        f'<div class="side"><div class="side-top"><span class="verdict">{fmt(lot["verdict"])}</span>{loc}</div>'
+        f'{render_risks(lot["risks"])}{price}<div class="three"><div>{cells}</div></div>{act}{more}</div>'
     )
     attr = f' data-card-lot="{lot_index}"' if lot_index is not None else ""
     return f'<div class="{cls}"{attr}>{render_tooltip(lot, bonded)}{side}</div>'
@@ -633,9 +832,9 @@ def extract_card_lots(m: dict) -> list[dict[str, str]]:
     return out
 
 
-def render(m: dict, app_mode: bool = False) -> str:
+def render(m: dict, app_mode: bool = False, live: tuple | None = None) -> str:
     head = TEMPLATE.read_text(encoding="utf-8").split("<body>", 1)[0]
-    st, gold, currency, stats = load_live()
+    st, gold, currency, stats = live or load_live()
     stage_lbl = f'Act {st["act"]}' if st.get("act") else "Ендгейм"
     hdr = (
         f'<div class="hdr">'
@@ -662,10 +861,10 @@ def render(m: dict, app_mode: bool = False) -> str:
         )
         lot_idx = 0
         pane_htmls: list[str] = []
-        for n, (_, _, lots) in enumerate(active_tabs, 1):
+        for n, (key, _, lots) in enumerate(active_tabs, 1):
             lot_parts: list[str] = []
             for lot in lots:
-                lot_parts.append(render_lot(lot, gold, stats["bonded"], lot_idx if app_mode else None))
+                lot_parts.append(render_lot(m, lot, key, gold, stats["bonded"], lot_idx if app_mode else None))
                 lot_idx += 1
             pane_htmls.append(f'<div class="pane" id="p{n}">{"".join(lot_parts)}</div>')
         panes = "".join(pane_htmls)
@@ -688,8 +887,121 @@ def write_app_card(slot: str, html: str, lots: list[dict[str, str]] | None = Non
     return f"[market-card:{card_id}]"
 
 
+TEST_LIVE = ({"name": "Персонаж", "level": 92, "act": None}, 1_240_000, ("310 Ex", "145 Chaos"),
+             {"attributes": {"str": 178, "dex": 96, "int": 41}, "life": 3080, "mana": 512, "armour": 3310, "evasion": 1204, "bonded": False})
+
+
+def test_cards() -> dict[str, dict]:
+    """Made-up cards: every file of fixtures/ and the example of comparison.md."""
+    cards = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE.parent / "fixtures").glob("*.json"))}
+    example = re.search(r"```json\n(.*?)```", (HERE.parent / "comparison.md").read_text(encoding="utf-8"), re.S)
+    ring = cards["rings"]
+    part = json.loads(example[1])
+    lot = {k: v for k, v in ring["tabs"]["ready"][0].items() if k in ("name", "base", "tab", "row", "price", "gold_fee", "tooltip", "risks")}
+    cards["example"] = ring | {"main": part["main"], "current": ring["current"] | part["current"], "tabs": {"ready": [lot | part["lot"]]}}
+    return cards
+
+
+def run_tests(out: Path | None) -> int:
+    failed = 0
+
+    def check(name: str, got: object, want: object) -> None:
+        nonlocal failed
+        if got != want:
+            failed += 1
+            print(f"FAIL {name}\n   got:  {got}\n   want: {want}")
+
+    def diff(was: object, now: object, **kw: object) -> object:
+        c = compare({"was": was, "now": now} | kw)
+        return c if isinstance(c, str) else f"{c['was']}|{c['now']}|{c['diff']}|{c['tone']}".replace("\u00a0", " ")
+
+    # was -> now: numbers, sign, colour
+    for args, kw, want in (
+        ((412000, 414000), {"rel": True}, "412K|414K|+0.5%|flat"), ((28400, 26500), {"rel": True}, "28.4K|26.5K|−6.7%|loss"),
+        ((9999, 10000), {"rel": True}, "9 999|10.0K|без змін|same"), ((1240000, 3100000), {"rel": True}, "1.24M|3.10M|+150%|gain"),
+        ((3310, 7112), {}, "3 310|7 112|+3 802|gain"), ((3310, 3320), {}, "3 310|3 320|+10|flat"), ((3310, 3310), {}, "3 310|3 310|без змін|same"),
+        ((0, "7.65%"), {}, "0%|7.65%|+7.65%|gain"), (("16.05%", "8.73%"), {}, "16.1%|8.73%|−7.32%|loss"), (("16.05%", "15.99%"), {}, "16.1%|16.0%|−0.06%|flat"),
+        ((1.25, 1.34), {}, "1.25|1.34|+0.09|gain"), (("2.6 м", "3.0 м"), {}, "2.6 м|3.0 м|+0.4 м|gain"), ((-10, 5), {}, "−10|5|+15|gain"),
+        (("13–19", "18-30"), {"better": "none"}, "13–19|18–30|+8|chg"), (("13–19", 0), {}, "13–19|0|−16|loss"),
+        ((40, 32), {"better": "less"}, "40|32|−8|gain"), ((40, 52), {"better": "less"}, "40|52|+12|loss"), ((40, 52), {"better": "less", "rel": True}, "40|52|+30.0%|loss"),
+        (("є", "немає"), {}, "є|немає|втрата|loss"), (("немає", "є"), {}, "немає|є|нове|gain"), (("є", "немає"), {"better": "less"}, "є|немає|втрата|gain"),
+    ):
+        check(f"{args} {kw}", diff(*args, **kw), want)
+    for args, kw, word in ((("28.4K", 1), {}, "full number"), (("є", 3), {}, "do not compare"), (("5%", 5), {}, "units differ"), ((0, 5), {"rel": True}, "rel needs"), ((None, 5), {}, "full number")):
+        check(f"rejects {args}", word in str(diff(*args, **kw)), True)
+
+    cards = test_cards()
+    lot = lambda m: next(iter(m["tabs"].values()))[0]
+    # resistances: only those that get worse and end under the maximum
+    ring = json.dumps(cards["rings"])
+    for vals, want in (((82, 79, 76, 41), "−6% Chaos Resistance"), ((75, 81, 70, 22), "−25% Chaos Resistance, Lightning лише 70%"), ((90, 76, 75, 47), ""),
+                       ((60, 79, 70, 47), "Fire Resistance лише 60%, Lightning лише 70%"), ((79, 79, 76, 60), "")):
+        m = json.loads(ring)
+        lot(m)["resists"] = [{"name": n, "val": v} for n, v in zip(RES_COLOR, vals)]
+        check(f"lost resistances {vals}", resist_losses(m, lot(m)), want)
+
+    # every card is accepted, and drawn as a whole
+    for name, m in cards.items():
+        errs = validate(m)
+        check(f"card {name}", errs, [])
+        if errs:
+            continue
+        html = render(m, True, TEST_LIVE)
+        n = sum(len(x) for x in m["tabs"].values())
+        check(f"card {name}: lots", [html.count(x) for x in ('<div class="three">', 'class="verdict"', "data-card-lot=")], [n, n, n])
+        check(f"card {name}: empty «Усі зміни»", '<div class="changes"></div>' in html, False)
+        if out:
+            out.mkdir(parents=True, exist_ok=True)
+            (out / f"{name}.json").write_text(json.dumps([html], ensure_ascii=False), encoding="utf-8")
+            (out / f"{name}.html").write_text(render(m, False, TEST_LIVE), encoding="utf-8")
+    kinds = render(cards["kinds"], True, TEST_LIVE)
+    check("gold that does not cover the fee", "бракує 160.000" in kinds, True)
+    m = json.loads(ring)
+    m["tabs"]["ready"] = [{k: v for k, v in lot(m).items() if k not in ("changes", "quality", "plan", "losses", "also")} | {"main": {x["name"]: x["was"] for x in m["main"]}, "resists": m["current"]["resists"]}]
+    html = render(m, True, TEST_LIVE)
+    check("a lot that changes nothing", (validate(m), "<details" in html, html.count("<b>без змін</b>"), 'class="act"' in html), ([], False, 3, False))
+
+    # each broken limit gives one message that says what to do
+    def broken(change) -> list[str]:
+        m = json.loads(ring)
+        change(m, lot(m))
+        return validate(m)
+
+    for name, change, word in (
+        ("two main numbers", lambda m, l: m["main"].pop(), "exactly 3"),
+        ("a lot without a main number", lambda m, l: l["main"].pop("DPS"), "no more and no less"),
+        ("a lot with another main number", lambda m, l: l["main"].update({"Life": 3000}), "no more and no less"),
+        ("a long main name", lambda m, l: m["main"][0].update(name="DPS Cyclone разом"), "at most 11"),
+        ("a verdict with numbers", lambda m, l: l.update(verdict="Дає 7% Leech"), "no numbers"),
+        ("a long verdict", lambda m, l: l.update(verdict="Найкраще кільце з усіх, що є зараз на ринку для білда"), "at most 42"),
+        ("no verdict", lambda m, l: l.pop("verdict"), "required"),
+        ("signs in a name", lambda m, l: l["changes"][0].update(name="Fire → Cold (атаки)"), "no ( ) →"),
+        ("a line without a change", lambda m, l: l["changes"][0].update(now=l["changes"][0]["was"]), "remove the line"),
+        ("a main number twice", lambda m, l: l["changes"][0].update(name="DPS"), "already a main number"),
+        ("a wide range", lambda m, l: l["changes"][0].update(was="268–462", now="300–500"), "average"),
+        ("a wide difference", lambda m, l: l["changes"][0].update(was=12000, now=48000), "rel"),
+        ("a loss without a minus", lambda m, l: l.update(losses=["Max Rage менше"]), "start with a minus"),
+        ("a resistance in losses", lambda m, l: l.update(losses=["−6% Chaos Resistance"]), "the script writes"),
+        ("a main number in losses", lambda m, l: l.update(losses=["без Life Leech"]), "already shows it"),
+        ("an unnamed lost effect", lambda m, l: l["changes"].append({"name": "Реген від Rage", "was": "є", "now": "немає"}), "losses is empty"),
+        ("a long also", lambda m, l: l.update(also="меч із 2.35%+ Leech, 2 STR і ще 19 DEX на поясі"), "at most 38"),
+        ("three resistances", lambda m, l: l["resists"].pop(), "all four"),
+        ("quality without was", lambda m, l: l["quality"]["changes"][0].update(name="Crit"), "was required"),
+        ("the old format", lambda m, l: l.update(why="Добре"), "old market.json format"),
+        ("no plan in attr_switch", lambda m, l: m.update(tabs={"attr_switch": [{k: v for k, v in l.items() if k != "plan"}]}), "plan: required"),
+    ):
+        errs = broken(change)
+        check(f"rejects {name}", bool(errs) and any(word in e for e in errs), True)
+        if not any(word in e for e in errs):
+            print("   " + "\n   ".join(errs))
+    print(f"{failed} failed" if failed else f"all pass ({len(cards)} cards)")
+    return 1 if failed else 0
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
+    if sys.argv[1:2] == ["--test"]:
+        sys.exit(run_tests(Path(sys.argv[2]) if sys.argv[2:] else None))
     args = [a for a in sys.argv[1:] if a != "--app"]
     src = Path(args[0]) if args else MARKET
     try:

@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Ліве кільце",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "current": {"name": "Hollow Loop", "base": "Unset Ring", "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 78, "req": "Level 60", "implicits": ["Grants 1 additional Skill Slot"], "mods": [{"tier": "P5", "text": "Adds 8 to 20 Physical Damage to Attacks"}, {"tier": "P4", "text": "Adds 13 to 19 Fire Damage to Attacks"}, {"tier": "P6", "text": "+105 to maximum Life"}, {"tier": "S3", "text": "+28% to Lightning Resistance"}, {"tier": "S5", "text": "+25% to Chaos Resistance"}]}, "resists": [{"name": "Fire", "val": 79}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "main": [{"name": "DPS", "was": 30940, "rel": true}, {"name": "Живучість я", "was": 4080}, {"name": "Leech Манаю", "was": "9.05%"}],
+  "tabs": {
+    "ready": [
+      {
+        "verdict": "Найбільше шкоди за ці гроші, але без Life",
+        "name": "Storm Whorl",
+        "base": "Ruby Ring",
+        "tab": "Divine",
+        "row": 12,
+        "price": "35 chaos",
+        "gold_fee": 11240000,
+        "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 79, "req": "Level 58", "implicits": ["+27% to Fire Resistance"], "mods": [{"tier": "P5", "text": "Adds 9 to 14 Physical Damage to Attacks"}, {"tier": "S3", "text": "Leech 7.17% of Physical Attack Damage as Life"}]},
+        "resists": [{"name": "Fire", "val": 48}, {"name": "Cold", "val": 49}, {"name": "Lightning", "val": 48}, {"name": "Chaos", "val": 28}],
+        "main": {"DPS": 44800, "Живучість я": -328, "Leech Манаю": "9.05%"},
+        "losses": ["−44 Max Rage", "без регену від Rage", "без слота"],
+        "also": "меч із 48.88%+ Leech, 48 DEX і 48 STR",
+        "changes": [{"name": "Регенерація Life у бою", "was": 40400, "now": 44800, "rel": true}, {"name": "Швидкість пересування", "was": 4080, "now": -328, "note": "друга рука порожня, доки не купиш новий щит"}, {"name": "Ефект Corrupted Blood", "was": "є", "now": "немає"}],
+        "quality": {"percent": 20, "changes": [{"name": "DPS", "now": 48800}, {"name": "Швидкість пересування", "now": -288, "note": "друга рука порожня, доки не купиш новий щит"}]},
+        "plan": "Перекинь 4 вузли [node:Attribute] зі STR на DEX, а в шоломі заміни [cur:Greater Storm Rune] на [cur:Greater Robust Rune]. Перекинь 4 вузли [node:Attribute] зі STR на DEX, а в шоломі заміни [cur:Greater Storm Rune] на [cur:Greater Robust Rune]. Перекинь 4 вузли [node:Attribute] зі STR на DEX, а в шоломі заміни [cur:Greater Storm Rune] на [cur:Greater Robust Rune].",
+        "risks": [{"text": "Чотири гнізда разом просять 150 Spirit проти твоїх 149, тому один сапорт доведеться забрати з Berserk.", "status": "unverified"}]
+      }
+    ]
+  }
+}

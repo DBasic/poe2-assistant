@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-31T12:00",
+  "reloaded_at": "2026-12-31T12:00",
+  "slot": "Ліве кільце",
+  "budget": "до 10 Divine",
+  "next_stage": "Ендгейм",
+  "conditions": [],
+  "current": {"name": "Hollow Loop", "base": "Unset Ring", "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 78, "req": "Level 60", "implicits": ["Grants 1 additional Skill Slot"], "mods": [{"tier": "P5", "text": "Adds 8 to 20 Physical Damage to Attacks"}, {"tier": "P4", "text": "Adds 13 to 19 Fire Damage to Attacks"}, {"tier": "P6", "text": "+105 to maximum Life"}, {"tier": "S3", "text": "+28% to Lightning Resistance"}, {"tier": "S5", "text": "+25% to Chaos Resistance"}]}, "resists": [{"name": "Fire", "val": 79}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 47}]},
+  "main": [{"name": "DPS", "was": 412000, "rel": true}, {"name": "Живучість", "was": 28400, "rel": true}, {"name": "Life Leech", "was": "0%"}],
+  "tabs": {
+    "ready": [
+      {
+        "verdict": "Найкраще за порядком автора",
+        "fav": true,
+        "name": "Storm Whorl",
+        "base": "Emerald Ring",
+        "tab": "Divine",
+        "row": 1,
+        "price": "4 div",
+        "gold_fee": 61200,
+        "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 81, "req": "Level 65", "implicits": ["+12 to Dexterity"], "mods": [{"tier": "P4", "text": "Adds 9 to 19 Physical Damage to Attacks"}, {"tier": "P3", "text": "Adds 18 to 30 Cold Damage to Attacks"}, {"tier": "P5", "text": "+143 to maximum Life"}, {"tier": "S2", "text": "Leech 7.65% of Physical Attack Damage as Life"}, {"tier": "S3", "text": "+31% to Fire Resistance"}, {"tier": "S4", "text": "+24% to Lightning Resistance"}]},
+        "resists": [{"name": "Fire", "val": 82}, {"name": "Cold", "val": 79}, {"name": "Lightning", "val": 76}, {"name": "Chaos", "val": 41}],
+        "main": {"DPS": 413650, "Живучість": 26530, "Life Leech": "7.65%"},
+        "also": "меч із 2.35%+ Leech і 2 STR",
+        "changes": [{"name": "Life", "was": 3080, "now": 3118}, {"name": "Cold замість Fire", "was": "13–19", "now": "18–30", "better": "none", "note": "інший тип шкоди до атак"}, {"name": "Слоти скілів", "was": 10, "now": 9, "note": "зайнято 6, вільні лишаються"}],
+        "quality": {"percent": 20, "changes": [{"name": "DPS", "now": 416950}, {"name": "Life Leech", "now": "9.18%"}]},
+        "plan": "Після заміни меча бракуватиме 2 STR. Його Leech має бути від 2.35%, а після 20% якості кільця досить 0.82%.",
+        "risks": []
+      },
+      {
+        "verdict": "Лише щоб зберегти Divine на меч",
+        "name": "Grim Twirl",
+        "base": "Ruby Ring",
+        "tab": "Chaos",
+        "row": 3,
+        "price": "35 chaos",
+        "gold_fee": 38400,
+        "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 79, "req": "Level 58", "implicits": ["+27% to Fire Resistance"], "mods": [{"tier": "P5", "text": "Adds 9 to 14 Physical Damage to Attacks"}, {"tier": "S3", "text": "Leech 7.17% of Physical Attack Damage as Life"}, {"tier": "S2", "text": "+34% to Cold Resistance"}, {"tier": "S5", "text": "+17% to Lightning Resistance"}]},
+        "resists": [{"name": "Fire", "val": 75}, {"name": "Cold", "val": 81}, {"name": "Lightning", "val": 70}, {"name": "Chaos", "val": 22}],
+        "main": {"DPS": 404150, "Живучість": 24400, "Life Leech": "7.17%"},
+        "also": "меч із 2.83%+ Leech і 19 DEX",
+        "changes": [{"name": "Life", "was": 3080, "now": 2975}, {"name": "Fire до атак", "was": "13–19", "now": 0}, {"name": "Слоти скілів", "was": 10, "now": 9, "note": "зайнято 6, вільні лишаються"}],
+        "quality": {"percent": 20, "changes": [{"name": "DPS", "now": 407470}, {"name": "Life Leech", "now": "8.60%"}]},
+        "plan": "Після заміни меча бракуватиме 19 DEX. Його Leech має бути від 2.83%, а після 20% якості кільця досить 1.40%.",
+        "risks": []
+      },
+      {
+        "verdict": "Найбільше шкоди, але вдвічі дорожче",
+        "name": "Blackthorn Spiral",
+        "base": "Unset Ring",
+        "tab": "Divine",
+        "row": 6,
+        "price": "9 div",
+        "gold_fee": 84500,
+        "tooltip": {"rarity": "rare", "item_class": "Ring", "ilvl": 82, "req": "Level 67", "implicits": ["Grants 1 additional Skill Slot"], "mods": [{"tier": "P3", "text": "Adds 12 to 29 Physical Damage to Attacks"}, {"tier": "P2", "text": "Adds 23 to 35 Fire Damage to Attacks"}, {"tier": "P5", "text": "+142 to maximum Life"}, {"tier": "S4", "text": "Leech 6.63% of Physical Attack Damage as Life"}, {"tier": "S2", "text": "+30 to Dexterity"}]},
+        "resists": [{"name": "Fire", "val": 77}, {"name": "Cold", "val": 76}, {"name": "Lightning", "val": 75}, {"name": "Chaos", "val": 47}],
+        "main": {"DPS": 435070, "Живучість": 27600, "Life Leech": "6.63%"},
+        "also": "меч із 3.37%+ Leech",
+        "changes": [{"name": "Life", "was": 3080, "now": 3117}, {"name": "Fire до атак", "was": "13–19", "now": "23–35"}],
+        "quality": {"percent": 20, "changes": [{"name": "DPS", "now": 438370}, {"name": "Life Leech", "now": "7.96%"}]},
+        "risks": []
+      }
+    ]
+  }
+}
