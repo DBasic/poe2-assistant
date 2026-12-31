@@ -44,6 +44,7 @@ conquerors.json schema:
 
   Slot = {"row": "I|II", "col": 1..4, "id": str, "count"?: int, "rank"?: int,
           "stack_power"?: int, "weak"?: bool, "focus"?: int,
+          "delta"?: str, "delta_kind"?: "up|swap|bad", "source"?: str, "replaces"?: str,
           "badges"?: [{"text": str, "kind": "insp|invig|endur|heal|shield|good|warn|neu"}]}
          or {"row": "II", "col": 1..4, "siege": true, "name"?: str, "badges"?: [Badge]}
   TroopRef = {"id": str, "count"?: int, "rank"?: int}
@@ -319,18 +320,24 @@ def render_unit(slot: dict | None, side: str, troops: dict[str, dict]) -> str:
     rank_html = f'<span class="u-rank">R{rank}</span>' if rank else ""
     cnt = slot.get("count")
     cnt_txt = f"×{cnt}" if cnt is not None else "×?"
-    badges = slot.get("badges") if slot.get("badges") is not None else auto_badges(t)
+    delta = slot.get("delta")
+    dk = slot.get("delta_kind") or ("swap" if slot.get("replaces") and not str(delta or "").startswith("+") else "")
+    delta_html = f'<span class="u-delta {dk}">{escape(delta)}</span>' if delta else ""
+    nums_html = f'<div class="u-nums"><span class="u-cnt">{cnt_txt}</span>{delta_html}</div>' if delta_html else f'<span class="u-cnt">{cnt_txt}</span>'
+    badges = slot.get("badges") if slot.get("badges") is not None else ([] if side == "cmd" else auto_badges(t))
     b_html = "".join(f'<span class="ab {b["kind"]}">{escape(b["text"])}</span>' for b in badges)
     badges_block = f'<div class="badges">{b_html}</div>' if b_html else ""
+    src_html = f'<div class="u-src">{escape(slot["source"])}</div>' if slot.get("source") else ""
+    sub_html = f'<div class="u-sub">{escape(slot["replaces"])}</div>' if slot.get("replaces") else ""
     focus = slot.get("focus")
     focus_html = f'<span class="u-focus" title="Фокус гравця #{focus}">{FOCUS_SVG}{focus}</span>' if focus else ""
-    cls = f"unit {side}" + (" weak" if slot.get("weak") else "") + (" focus" if focus else "")
+    cls = f"unit {side}" + (" weak" if slot.get("weak") else "") + (" swap" if dk == "swap" else "") + (" focus" if focus else "")
     return (
         f'<div class="{cls}">'
         f'<div class="u-top"><div class="u-ico">{img}{rank_html}</div>'
-        f'<span class="u-cnt">{cnt_txt}</span>{focus_html}</div>'
+        f'{nums_html}{focus_html}</div>'
         f'<div class="u-name" title="{escape(t["name"])}">{escape(t["name"])}</div>'
-        f'{badges_block}</div>'
+        f'{src_html}{sub_html}{badges_block}</div>'
     )
 
 
@@ -454,8 +461,8 @@ def render_commanders(c: dict, troops: dict[str, dict]) -> str:
         ]
         if slots:
             block.append('<div>')
-            block.append(render_row("I", slot_map, "ally", troops))
-            block.append(render_row("II", slot_map, "ally", troops))
+            block.append(render_row("I", slot_map, "cmd", troops))
+            block.append(render_row("II", slot_map, "cmd", troops))
             block.append("</div>")
         if findings := item.get("findings"):
             f_html = "".join(f'<div class="find">{fmt(f)}</div>' for f in findings)
