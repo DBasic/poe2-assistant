@@ -355,7 +355,7 @@ def read_shown_power(img: np.ndarray, tab: tuple[float, float], digits: dict[str
         return None
     gray = cv2.cvtColor(box, cv2.COLOR_BGR2GRAY)
     reads = [read_digits(gray, digits, k * s, 0.60, gap=9.0) for k in POWER_DIGIT_SCALES]
-    return max(reads, key=lambda r: r[1] * len(str(r[0])))[0]  # the true size explains the most digits best
+    return max(reads, key=lambda r: max(0.0, r[1] - 0.60) * len(str(r[0])) if r[0] is not None else 0.0)[0]  # excess above threshold × digits: blocks low-score extra digits
 
 
 def reserve_row_offset(img: np.ndarray, rx0: float, ty: float, s: float) -> float:
