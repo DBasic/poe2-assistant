@@ -545,6 +545,18 @@ Fluxes і Alloys дає **Verisium Remnant** з певною комбінаці�
 
 Приклад рецепту з reddit (броня): синя з 2 добрими модами → есенція резисту/рідкості → desecrate префікс → Greater Exaltation + Perfect Exalt.
 
+### 9.4 Фізична дворучна зброя (ендгейм)
+
+1. **Синя база** ilvl 80+ з високим `% increased Physical Damage` і потрібним суфіксом, без fractured-мода.
+2. **Greater Essence of Abrasion** → rare + flat Physical.
+3. **Omen of Dextral Exaltation + Omen of Greater Exaltation + Greater Exalted Orb** → 3 суфікси.
+4. **Preserved Jawbone**: вільний лише префікс, тож Sinistral Necromancy не потрібен. Ціль — гібрид `% Physical + Accuracy`.
+5. **Astrid's Creativity**, потім **Perfect Essence of Battle** (+3 Attack Skills). На повній речі вона знімає лише суфікс, випадковий з трьох.
+6. Розкрити кістку у Well of Souls (за бажання з Abyssal Echoes).
+7. **Sanguine Iron / Bloodvial of Komaki** на всі сміттєві моди одразу, потім один Reforge: вдруге не можна.
+
+Джерела (1.0): [Exiles Base, рецепт Ronarray](https://exilesbase.com/blog/poe2-weapon-crafting-1-0), [PoExile](https://poexile.com/crafting/methods/greatsword-bought-base/).
+
 ---
 
 ## 10. Коли крафт вартий, а коли ні
