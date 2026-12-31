@@ -14,6 +14,7 @@ Safe, step-by-step crafting advice for PoE 2 (1.0). Never give an unverified irr
 - **Mod group blocking:** an Essence fails if the item already has a mod from that group; a Resistance Flux fails if the target resistance is already on the item.
 - **Runes & Soul Cores:** overwriting a socketed rune or Salvaging the item destroys the rune permanently; some Soul Cores have a limit of 1 per character (e.g. `Soul Core of Opiloti`), while others do not (`Soul Core of Tacati`).
 - **`stash.json` is a cache** (check `updated_at`) — never guess live currency/omen/bone prices from memory; check via `poe2 econ price` or Currency Exchange API.
+- **Failed desecration ≠ Omen of Light by default:** first compare the cheaper repeats in `crafting/crafting-guide.md` §3.9 at live prices: Sanguine Iron on the failed mod (needs a free slot on that side), the Alloy / Perfect Essence cycle, the Essence of the Abyss cycle. Count free slots, fractured and crafted mods first: each repeat has conditions that otherwise cost a good mod.
 - **Boundary with `market`:** searching/ranking trade listings or building an HTML upgrade card belongs to `market`. `craft` owns crafting plans, Well of Souls reveals, anoints, finishers, and exact clicks (use `poe2 trade` / `poe2 econ price` only to benchmark finished-item cost, without generating a market card unless the user asked for an upgrade search).
 
 ## Modes
@@ -29,7 +30,7 @@ Safe, step-by-step crafting advice for PoE 2 (1.0). Never give an unverified irr
 
 1. **Read project context first:**
    - `user/character/snapshot.json` (equipped slot, stats, resists, attributes), `user/character/stash.json` (available orbs, omens, bones, essences, runes, gold + `updated_at`), and `user/character/progress.md` («Рішення»).
-   - `crafting/crafting-guide.md` (§3 currency rules, §5 quality, §6 salvage) and `crafting/modifiers.md` → the matching slot file (`swords.md`, `gloves.md`, `jewellery.md`, `body-armours.md`, etc.).
+   - `crafting/crafting-guide.md` (§3 currency rules, §5 quality, §6 salvage, §9 craft order and recipes, §11 player tricks) and `crafting/modifiers.md` → the matching slot file (`swords.md`, `gloves.md`, `jewellery.md`, `body-armours.md`, etc.).
    - The active build's docs in `user/builds/<build>/` (list: `user/my-build.md`): its crafting plan, if there is one, and the current stage doc (`doc` in `build.json`), to see how long the item stays; the next build's docs when crafting for it. In **Anoint** mode, also read `crafting/anoints.md` and `crafting/anoints-all.md`.
    - **Done when:** current slot, stash inventory (`updated_at`), mod pool file, active build decisions, and item lifespan are all read.
 

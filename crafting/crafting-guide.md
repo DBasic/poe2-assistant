@@ -313,13 +313,37 @@ Sanguine Iron на **розкритий** desecrated-мод ставить на 
 5. **Розкрити останню кістку, домаркувати все сміття й лише тоді один Reforge:** потім маркувати вже не можна. Кожна мітка стане випадковим fractured-модом рівня 35+ на тій самій стороні.
 
 **Що ламає техніку:**
-- fractured-мод на базі або зроблений Reforge: лишається тільки Omen of Light + Orb of Annulment;
+- fractured-мод на базі або зроблений Reforge: мітку вже не поставити. Лишаються [[#Повторна desecration без мітки: цикли есенцій|цикл A або B без Iron]] чи Omen of Light + Orb of Annulment;
 - **Fracturing Orb, поки мітка чекає:** може зафіксувати саму мітку, і верстат речі не прийме ([reddit](https://www.reddit.com/r/PathOfExile2/comments/1yu08y5/), пояснення гравців);
 - Chaos і Annulment до Reforge: можуть зняти мітку ([PoExile](https://poexile.com/factions/guide/reforging/), зі слів гравців).
 
 **Ціна повтору (31.12, poe.ninja):** Sanguine Iron ~302 ex + Preserved Jawbone ~3 ex = ~0.9 Div; з Necromancy ~1.2 Div. Omen of Light + Annulment + кістка — ~23.2 Div, зате слот звільняється, а не зайнятий міткою.
 
 Не перевірено для 1.0: чи всі моди повної сторони мають рівний шанс зникнути; чи можна маркувати ще **не розкритий** desecrated-мод.
+
+#### Повторна desecration без мітки: цикли есенцій
+
+Обидва цикли не займають вільних слотів, тож кісток може бути скільки завгодно. Дешевша заміна Omen of Light, але кожен має свої умови.
+
+**A. Alloy або Perfect Essence поверх промаху** ([XTheFarmerX, 21.12, 06:28](https://www.youtube.com/watch?v=laE4-h21Fg4), [SaVeQ, 22.12, 12:07](https://www.youtube.com/watch?v=76zbAAsFcRI)). Показано на амулеті: 2 fractured-префікси, 3 суфікси, третій префікс desecrated.
+1. Промах → дешевий Alloy або Perfect Essence, що дає мод **тієї самої сторони**. Протилежна сторона повна, тож зняти він може лише мод цієї сторони, а незахищений там тільки desecrated.
+2. Omen of Necromancy цієї сторони + кістка: забирає мод сплаву. Розкрити, повторити.
+- Умови: інші моди цієї сторони fractured (або їх немає), протилежна сторона повна, іншого crafted-мода на речі немає. Essence of the Breach не підходить: її мод сам fractured.
+- Є на цій стороні добрий незахищений мод → знятий може бути він.
+- Ціна спроби: ~0.3 Div (Necromancy ~95 ex + кістка ~3 ex + сплав ~3 ex за ціною з відео).
+
+**B. Essence of the Abyss** ([Dsfarblarwaggle, 20.12, 01:11](https://www.youtube.com/watch?v=GeF6kCwnFfw)). Для речі з 3 добрими модами на одній стороні: на другій стоїть лише робочий мод.
+1. Omen of Sinistral / Dextral Crystallisation робочої сторони + Essence of the Abyss → «Mark of the Abyssal Lord».
+2. Кістка завжди замінює саме цей Mark. Розкрити.
+3. Промах → Sanguine Iron на desecrated-мод, далі знову крок 1: есенція забирає мітку. Прямо на desecrated-мод Essence of the Abyss не діє.
+- **Без Iron:** інша есенція або сплав тієї ж сторони + Crystallisation знімає промах, потім крок 1. Два crafted-моди водночас потребують Astrid's Creativity (05:20; те саме до 1.0 показав [SaVeQ, 0.5.5](https://www.youtube.com/watch?v=_NIY635wnpE)).
+- ❗ Перед кісткою переконайся, що Mark уже стоїть: інакше вона може забрати добрий мод. Есенція видала помилку → омен активний, просто клікни ще раз.
+- Mark — теж crafted-мод: на речі з +3 Attack Skills від есенції потрібна Astrid's Creativity.
+- Ціна спроби: ~1.3 Div з Iron, ~0.7 Div без нього (ще Astrid's Creativity ~1.3 Div).
+
+**Менші прийоми:**
+- **Подушка:** 2 добрі префікси, суфіксів немає → Dextral Necromancy + дешева кістка, **не розкривати** → Dextral Crystallisation + Perfect Essence знімає прихований суфікс, а не добрий мод ([PoExile](https://poexile.com/news/2026-12-28-ace-desecration-well/), одне джерело).
+- **Whittling на мітку**, щоб Chaos зняв саме її: не перевірено для 1.0 ([Exile Workbench](https://exileworkbench.com/craft?trick=whittle-the-last&view=tricks)).
 
 Джерела: [timesaver — Crimson Iron & Bloodvials](https://timesaver.gg/blog/poe2-reforging-crimson-iron-bloodvials-1-0), [outputlag — 1.0 crafting guide](https://outputlag.com/guides/path-of-exile-2-how-to-craft-1-0-crafting-guide/), [poe2db — Conquerors items](https://poe2db.tw/Conquerors_of_Wraeclast_items), [reddit — Crimson Iron very limited use](https://www.reddit.com/r/PathOfExile2/comments/1yhenhd/crimson_iron_very_limitted_use/).
 
