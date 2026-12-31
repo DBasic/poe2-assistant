@@ -2,7 +2,7 @@
 title: "Ліга Conquerors of Wraeclast (1.0): армія, бої, фортеця"
 tags: [poe2, mechanics, league, conquerors]
 patch: 1.0
-updated: "2026-12-28"
+updated: "2026-12-31"
 ---
 
 # Ліга Conquerors of Wraeclast: армія Varric'а
@@ -27,6 +27,7 @@ updated: "2026-12-28"
 >   - [[#9.1 Фортеця (Stronghold) і фракції|9.1 Фортеця і фракції]]
 >   - [[#9.2 Атлас, замки і війна фракцій|9.2 Атлас, замки і війна фракцій]]
 >   - [[#9.3 Командири (Commanders)|9.3 Командири (Commanders)]]
+>   - [[#9.4 Повтор сюжетних замків: Beckon Warlord і Eldra|9.4 Повтор замків і Eldra]]
 > - [[#10. Нагороди ліги|10. Нагороди ліги]]
 > - [[#11. Хотфікси ліги (1.0.0b, 15.12.2026)|11. Хотфікси ліги]]
 > - [[#Джерела|Джерела]]
@@ -277,6 +278,17 @@ updated: "2026-12-28"
 > - Знижено вимоги й витрати Army Power на мапах командирів.
 > - Якщо командир зупинився через брак військ (`Paused: Insufficient troops`), він сам продовжує чергу, щойно докинеш військ.
 > - У 1.0.1 Hotfix 4 виправлено застрягання Waystone на недоступній мапі ([raiddex](https://raiddex.com/en/path-of-exile-2/guides/stronghold-commanders), [poexile](https://poexile.com/factions/guide/commanders/)).
+
+### 9.4 Повтор сюжетних замків: Beckon Warlord і Eldra
+- **Де:** Eldra, Warlord of Rathmire — бос замку **Rathmire Castle** на Атласі, рівень зони 80 ([poe2db](https://poe2db.tw/us/Rathmire_Castle)). Rithva — Lazarin, Laukoto — Morukoa.
+- **Перший раз:** за квестом *The Sovereign of Silas*, вимоги до тіру Waystone немає ([Game8](https://game8.co/games/Path-of-Exile-2/archives/651721)).
+- **Повторно:** виграй воєнну мапу (схрещені мечі) на Waystone **T15+** і натисни `Beckon Warlord` (червона куля біля скринь): знову відкриється один випадковий із **пройдених** сюжетних замків ([патчноут 1.0.1](https://pathofexile2.com/community/post/24252), [allthings.how](https://allthings.how/path-of-exile-2-conquerors-of-wraeclast-farm/)).
+- **Лише потрібний воєвода:** відкрий усі три замки й проходь тільки його замок. Два інші лишаються непройденими, тож повертається завжди він ([787prada](https://www.youtube.com/watch?v=lW7n4QDpUx0), [Path of Chores](https://www.youtube.com/watch?v=JhXrlQ-QDD8)).
+- **Куля не гарантована після 1.0.1:** в одного гравця ~80% на палаючих мечах і ~30% на звичайних ([Yaman](https://exile.codex-wiki.com/guides/poe2-2-200-ver-1-0-1/)). За скаргами гравців, заважає Irradiated (таблет або вузол `Disengaged Safeties` у Doryani); GGG не підтвердила ([timesaver](https://timesaver.gg/blog/poe2-sevira-drops-signets)).
+- **Ціна спроби на T15:** 3 529 Supplies за бій + 3 529 за замок і два Waystone ([poe2fun](https://poe2fun.com/guides/poe2-conquerors-castle-farming-guide)).
+- **Дроп Eldra:** Sevira's First Signet, Rathmire Vault Key (скарбниця з Bloodvial of Eldra); можливі The Fallen Formation, Viridi's Lead, Darktongue's Reproach ([poe2wiki](https://www.poe2wiki.net/wiki/Eldra,_Warlord_of_Rathmire)).
+- **Шанс The Fallen Formation:** офіційного немає. Єдина порахована вибірка — **1 на 31 вбивство**, у ній же 31 Signet і 31 Bloodvial; автор припускає 3–7% ([Path of Chores, підсумок у кінці відео](https://www.youtube.com/watch?v=JhXrlQ-QDD8)).
+- **Атаки Eldra:** уся шкода фізична, опорів у неї немає. World Splitter не можна заблокувати чи парирувати; Big Cleave, Double Slam, Sword Fan і World Splitter б'ють у 2,8 раза сильніше за звичайний удар ([poe2db](https://poe2db.tw/us/Eldra%2C_Warlord_of_Rathmire)). Частина ударів іде з порталів. [1.0.1 Hotfix 8](https://pathofexile2.com/community/post/35082) (30.12) змінив шкоду бою, але GGG не сказала, в який бік.
 
 ---
 
