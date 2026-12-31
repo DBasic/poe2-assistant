@@ -437,6 +437,16 @@ def text_boxes(cx: int, cy: int, z: int) -> dict[str, tuple[int, int, int, int]]
     }
 
 
+def cell_text_boxes(x: int, y: int, p: int) -> dict[str, tuple[int, int, int, int]]:
+    """The same two places in a measured cell (top-left corner, pitch). The game draws text at a fixed place of the
+    cell, while a matched icon can be a few px off and cut a digit. On all fixtures the count reads the same with
+    its left edge at 0-0.06 of the pitch, the numeral with its left edge at 0.22-0.30 and its right at 0.955-1."""
+    return {
+        "count": (x + round(0.03 * p), y + round(0.03 * p), x + round(0.93 * p), y + round(0.48 * p)),
+        "tier": (x + round(0.26 * p), y + round(0.50 * p), x + round(0.97 * p), y + round(0.97 * p)),
+    }
+
+
 def clip_box(box: tuple[int, int, int, int], shape: tuple[int, ...]) -> tuple[int, int, int, int]:
     x0, y0, x1, y1 = box
     return max(0, x0), max(0, y0), min(shape[1], x1), min(shape[0], y1)
@@ -521,13 +531,14 @@ def read_line(v_chan: np.ndarray, box: tuple[int, int, int, int], z: int, kind: 
 
 
 def read_text(v_chan: np.ndarray, item: dict, glyphs: dict) -> None:
-    boxes = text_boxes(item["cx"], item["cy"], item["z"])
+    cell = item["cell"]
+    boxes = cell_text_boxes(*cell) if cell else text_boxes(item["cx"], item["cy"], item["z"])
     s = read_line(v_chan, boxes["count"], item["z"], glyphs["count"], TEXT_KINDS["count"]) if "count" in glyphs else ""
-    if not s and "count" in glyphs and item["group"] not in NO_COUNT_GROUPS:
+    if not cell and not s and "count" in glyphs and item["group"] not in NO_COUNT_GROUPS:
         # the icon was located a few px too far right and the box cut the digit: look further left
         x0, y0, x1, y1 = boxes["count"]
         s = read_line(v_chan, (x0 - int(0.08 * item["z"]), y0, x1, y1), item["z"], glyphs["count"], TEXT_KINDS["count"])
-    if item["group"] == "UncutGems":  # XVIII is wider than the box: a cut X reads as VIII
+    if not cell and item["group"] == "UncutGems":  # XVIII is wider than the box: a cut X reads as VIII
         x0, y0, x1, y1 = boxes["tier"]
         boxes["tier"] = (x0 - int(0.14 * item["z"]), y0, x1, y1)
     r = read_line(v_chan, boxes["tier"], item["z"], glyphs["tier"], TEXT_KINDS["tier"]) if "tier" in glyphs else ""
@@ -703,6 +714,7 @@ def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None =
                 found.append({
                     "cx": x0 + bx + bz // 2,
                     "cy": y0 + by + bz // 2,
+                    "cell": (x, y, pitch) if grid else None,
                     "z": bz,
                     "score": top_sc,
                     "ref": top_i,
@@ -724,7 +736,7 @@ def detect(path: str, groups: list[str] | None = None, refs: list[dict] | None =
     for f in dedup:
         r1, r2 = refs[f["ref"]], refs[f["second"][1]]
         item = {"group": r1["group"], "names": r1["names"], "score": round(f["score"], 3),
-                "cx": f["cx"], "cy": f["cy"], "z": icon_z,
+                "cx": f["cx"], "cy": f["cy"], "cell": f["cell"], "z": icon_z,
                 "colour_lead": round(f["colour_lead"], 2),
                 "runner_up": short_name(r2["names"]), "runner_up_score": round(f["second"][0], 3)}
         read_text(text_chan, item, glyphs)
