@@ -24,6 +24,7 @@ updated: "2026-12-31"
 
 - **[Л]**: прочитано 10 найдешевших живих лотів Instant Buyout, 31.12 о 20:24–20:28.
 - **[Т]**: ціна з трекера, живими лотами **не звірена**. Для дорогих баз трекери помилялися в рази (Viper Cap: 727 Divine у трекері, 235 у лотах), тож перед продажем відкрий посилання.
+- Таблети й уніки: poe.ninja [11]. Білих баз зброї, броні та біжутерії там **немає**, тому для них лоти й трекери.
 - Усі ціни є цінами запиту: за скільки продають, а не за скільки купили.
 
 ---
@@ -132,17 +133,19 @@ Normal, **ilvl 82+** [Т]. З ilvl 79–81 ті самі бази здебіль
 
 ## 5. Таблети, джевели, кільця та magic-бази
 
-**Таблети** (Normal, ilvl не важливий) [Т] [10]:
+**Таблети** (ilvl не важливий), ціни poe.ninja [11]. Білий таблет зазвичай дорожчий за синій і жовтий: його крафтять або чансять.
 
-| Таблет | Ціна |
-|---|---|
-| [Temple Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDIBBFr1L-OifIObIroUzNBASjMo6LIN692nRhFt3N583j_4KkpDlhLghRbfCYkdhkobdj1OnLG34W6Bm5UfIbJuzWKUsHa12HeL29hjycQmL1vHX5IAc51NqqDpvMH9MEkRyVt5u8k0vc3Sb_1i18RMePpc9X1A-7miGV4AAAAA) | 0.51 Divine (~172 Exalted) |
-| [Abyss Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wTZcoduJQTFUcDg2EaSB2N899ptB2fops_T4_8CoqhJYC4QotrgYQYhkxh3R1CnD2_4VUBzpEbRHzDBaZ0Sd7DWdYjft23Iw8nIVvOtywe-0EGtreqyYv6YJjCnqHTc5BOdUHeb_Fu37Fnk8ezrFeobT9i4Rt8AAAA) | 0.2 Divine (~67 Exalted) |
-| [Irradiated Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBPkBt27lVBUWwGDYxtZHoLx3eukHZyhmz5Pjy9VZCUtGXNFTOpiwIzMpgi9PaNNJ-_4WaF74k4pWExYnVeWAyxtGeJ37TXkYRQSp_ulK0TZyKO1XrW5bP6YJoqUpGwv8ko-8-F2-XfdXYSso755exwvKNoHBURZheQAAAA) | 0.14 Divine (~47 Exalted) |
-| [Breach Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ7DIBAEvxJt7Re4zBvSRVZ0wWcFCQM6jsJC_D2QpMBFulvNjXYLkpLmhLkgRLXBY0Zik4WejlGnD2_4XqBH5EbJr5iwWacsHSx1GeL37THk4RQSq8epywfZyaHWVrXbZP6YJojkqLye5I1c4u42-bfuKkzmdbn1-Yr6BiJKflvgAAAA) | 26 Exalted |
-| [Expedition Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBNk7w26lVBUWwGDExtZhgbju9duOzhDN32eHl8qSEqaE-aCENWFHTMSmyz09Iw6fXjD9wI9IjdKu8WE1Xll6WCpyxC_a48hD6OQOD1OXXuQjTxqbVWbS-aPaYJIjsr2JK_kE3e3yb_rrq_I1nV-ufUXFPUNO3wKueQAAAA) | 26 Exalted |
-| [Ritual Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDIBBFr1L-OifIMUp3JZSpmYBgVMZxEcS7V9MuzKK7-bx5_F-QlDQnzAUhqg0eMxKbLPR2jDqdvOFngR6RGyW_YsJmnbJ0sNRliN-315CHU0isHpcuH2Qnh1pb1W6T-WOaIJKj8nqRN3KJu9vk37q71Uzu9ujzFfUDi2KeAeAAAAA) | 22 Exalted |
-| [Delirium Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPPQrDMAxGr1I05wSZc4RuJRTFUUDgP2R5CMZ3r512cIZu-nh6fFKBpKg5wVwgROXgYYZEJgtulqBOF2_4VUDPSI2i32GCg62SdLDWdYjftfeQh1FQWM9blw_i0EKtrcpxMn9ME0RyVNpv8oE2UXeb_LtuIcvC2T2e_QGF-gEe5IXA4gAAAA) | 17 Exalted |
+| Таблет | Normal | Magic, Exalted | Rare, Exalted |
+|---|---|---|---|
+| [Abyss Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wTZcoduJQTFUcDg2EaSB2N899ptB2fops_T4_8CoqhJYC4QotrgYQYhkxh3R1CnD2_4VUBzpEbRHzDBaZ0Sd7DWdYjft23Iw8nIVvOtywe-0EGtreqyYv6YJjCnqHTc5BOdUHeb_Fu37Fnk8ezrFeobT9i4Rt8AAAA) | 0.29 Divine (~100 Exalted) | 80 | 49 |
+| [Ritual Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDIBBFr1L-OifIMUp3JZSpmYBgVMZxEcS7V9MuzKK7-bx5_F-QlDQnzAUhqg0eMxKbLPR2jDqdvOFngR6RGyW_YsJmnbJ0sNRliN-315CHU0isHpcuH2Qnh1pb1W6T-WOaIJKj8nqRN3KJu9vk37q71Uzu9ujzFfUDi2KeAeAAAAA) | 0.28 Divine (~99 Exalted) | 49 | 24 |
+| [Irradiated Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBPkBt27lVBUWwGDYxtZHoLx3eukHZyhmz5Pjy9VZCUtGXNFTOpiwIzMpgi9PaNNJ-_4WaF74k4pWExYnVeWAyxtGeJ37TXkYRQSp_ulK0TZyKO1XrW5bP6YJoqUpGwv8ko-8-F2-XfdXYSso755exwvKNoHBURZheQAAAA) | 0.14 Divine (~49 Exalted) | 19 | 11 |
+| [Breach Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ7DIBAEvxJt7Re4zBvSRVZ0wWcFCQM6jsJC_D2QpMBFulvNjXYLkpLmhLkgRLXBY0Zik4WejlGnD2_4XqBH5EbJr5iwWacsHSx1GeL37THk4RQSq8epywfZyaHWVrXbZP6YJojkqLye5I1c4u42-bfuKkzmdbn1-Yr6BiJKflvgAAAA) | 0.11 Divine (~40 Exalted) | 24 | 11 |
+| [Expedition Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBNk7w26lVBUWwGDExtZhgbju9duOzhDN32eHl8qSEqaE-aCENWFHTMSmyz09Iw6fXjD9wI9IjdKu8WE1Xll6WCpyxC_a48hD6OQOD1OXXuQjTxqbVWbS-aPaYJIjsr2JK_kE3e3yb_rrq_I1nV-ufUXFPUNO3wKueQAAAA) | 0.1 Divine (~35 Exalted) | 10 | 1 |
+| [Delirium Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPPQrDMAxGr1I05wSZc4RuJRTFUUDgP2R5CMZ3r512cIZu-nh6fFKBpKg5wVwgROXgYYZEJgtulqBOF2_4VUDPSI2i32GCg62SdLDWdYjftfeQh1FQWM9blw_i0EKtrcpxMn9ME0RyVNpv8oE2UXeb_LtuIcvC2T2e_QGF-gEe5IXA4gAAAA) | 0.1 Divine (~35 Exalted) | 47 | 24 |
+| [Temple Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDIBBFr1L-OifIObIroUzNBASjMo6LIN692nRhFt3N583j_4KkpDlhLghRbfCYkdhkobdj1OnLG34W6Bm5UfIbJuzWKUsHa12HeL29hjycQmL1vHX5IAc51NqqDpvMH9MEkRyVt5u8k0vc3Sb_1i18RMePpc9X1A-7miGV4AAAAA) | ~16 Exalted | 7 | 4 |
+
+Overseer Tablet (Normal) просять за 1 Divine, але лотів лише 6: ціна непевна. Єдиний виняток із правила: синій Delirium дорожчий за білий.
 
 **Без перевіреної ціни.** Джевели, решта чармів і кілець та «екзотичні» бази не звірені ні лотами, ні трекером із живими даними. Лут-фільтр NeverSink 1.0.3b виділяє їх як цінні, тож підніми й перевір ціну:
 - кільця Gold, Biostatic, Kinetic, Vitalic, Mnemonic, Oneiric Ring, Refined Breach Ring;
@@ -167,18 +170,18 @@ Normal, **ilvl 82+** [Т]. З ilvl 79–81 ті самі бази здебіль
 - **ilvl:** wiki вимагає ilvl бази не нижче за рівень дропу уніка [2], окремі гайди кажуть, що ilvl не важить. На мапах цю умову майже завжди виконано.
 - **Кілька уніків на одній базі** ділять шанс, і дорогий випадає найрідше [2].
 - **Окупність «1 з N»** = ціна уніка ÷ (орб + база). Якщо справжній шанс гірший за 1 з N, дешевше купити унік. N не є шансом.
-- База без відомої ціни рахується за 1 Exalted. Ціни уніків: poe.ninja, 31.12.
+- База без відомої ціни рахується за 1 Exalted. Ціни уніків: poe.ninja, 31.12 [11].
 
 | Біла база | Унік | Ціна уніка | Ціна бази | Відомі спроби | Окупність |
 |---|---|---|---|---|---|
 | [Utility Belt](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1L-nBNk7B06lVBURwGDYhtZHkLw3eukHZyhmz7vP752ZCMrGeOOmMzHgBGZXVF6C6MOJ2_4ucO2xI1SmDFg8WKsB5jq1MVv7dXl7lRSb9tlK0RdSVBrm1p9dn9MF1VLMp4v8kKS-XCb_PvuYV7axu3OYqgfEu_b9N8AAAA) | Mageblood | 600 Divine | ~36 Exalted | 0 із 3207, з них 908 у 1.0 [6] | 1 з 3700 |
 | [Heavy Belt](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOQQrDIBBFr1L-OifIsqveoYQyNRMQjMo4FkS8e03bhVl0N5_3H38qkpLmhLkiRLXBY0Zik4WejtGmD-_4XqElcqfkV0zYrFOWAyxtGeK39hjycAqJ1XLa8kF2cmitT-02mT-mCSI5Kq8neSOX-HC7_PvuxvQqlys7RXsDu1UP990AAAA) | Headhunter | 298 Divine | від 1 Exalted | 1 із 3492 з часу 0.5 [6] | 1 з 5300 |
 | [Leather Vest](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ7CMAxFr4L-3BP0DMwsqEImdUWkNIlsZ6iq3J0UGNKBzV_vP33vUCMrinFHyuZTxAhlV4SegVGHD2_4vsO2zI1SnDFg8cFYDjDVqYvf2qPL3Skk3rbTVkyyUkCtbWr16v6YLomUbDyf5IWC8uE2-ffdlcleLJcbq6G-AQ8mud7fAAAA) | The Wanderer | 10.9 Divine | не звірено | немає; спільна база з Bristleboar | 1 з 190 |
-| [Irradiated Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBPkBt27lVBUWwGDYxtZHoLx3eukHZyhmz5Pjy9VZCUtGXNFTOpiwIzMpgi9PaNNJ-_4WaF74k4pWExYnVeWAyxtGeJ37TXkYRQSp_ulK0TZyKO1XrW5bP6YJoqUpGwv8ko-8-F2-XfdXYSso755exwvKNoHBURZheQAAAA) | The Grand Project | 7.25 Divine | ~47 Exalted [Т] | немає; ще Anoint in Blood (4), Visions of Paradise (2.9) і дешевий Mastered Domain | 1 з 38 |
+| [Irradiated Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWPMQrDMAxFr1L-nBPkBt27lVBUWwGDYxtZHoLx3eukHZyhmz5Pjy9VZCUtGXNFTOpiwIzMpgi9PaNNJ-_4WaF74k4pWExYnVeWAyxtGeJ37TXkYRQSp_ulK0TZyKO1XrW5bP6YJoqUpGwv8ko-8-F2-XfdXYSso755exwvKNoHBURZheQAAAA) | The Grand Project | 7.25 Divine | ~49 Exalted [11] | немає; ще Anoint in Blood (4), Visions of Paradise (2.9) і дешевий Mastered Domain | 1 з 36 |
 | [Tribal Mask](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wS5Q7duJRTFUcBUsY0kD8H47nXSDs7QTZ_3H18F1NCywlggJvMxwAhKLgvOTFCHkzf8LGB7okYxLDDA6tlIDjDVqYvf2qvL3Sko3vbLVoiyIUOtbWrz6v6YLorkZLRc5BVZ6XCb_PvuIX5Gvt1R31A_WLqa294AAAA) | The Vertex | 6.83 Divine | ~1 Exalted | 2 із 250, березень 2026 [7] | 1 з 120 |
 | [Vampiric Longsword](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wQ5Q-cuJRTVVoLBtowsU4Lx3eu0HZyhmz7vP74qZEUtGeYKnNRxhBkymSL49ARt-vCO7xV0T9QpRgsTrM4ryQGWtgzxW3sMeTgFxel-2oosAT201qeCy-aPaVikJCV7klf0mQ63y7_vbhiSE2cuV45bfrFYaG9QZceJ5QAAAA) | Agnar | 2.67 Divine | не звірено | немає | 1 з 47 |
 | [Commander Sword](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wRZe4SOJRTVVsBgW0aWKcH47nXaDM6QTZ-nx_8VsqKWDHMFTuo4wgyZTBF8e4I2_XjHzwq6JeoUo4UJVueVZAdLW4b4f3sNeTgFxel26oosAT201quCy-bCNCxSkpI9ySv6TLvb5WPdnUPoC0lujw-LhfYFoWkYO-IAAAA) | Benevolence | 1.63 Divine | не звірено | немає | 1 з 29 |
-| [Abyss Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wTZcoduJQTFUcDg2EaSB2N899ptB2fops_T4_8CoqhJYC4QotrgYQYhkxh3R1CnD2_4VUBzpEbRHzDBaZ0Sd7DWdYjft23Iw8nIVvOtywe-0EGtreqyYv6YJjCnqHTc5BOdUHeb_Fu37Fnk8ezrFeobT9i4Rt8AAAA) | Unforeseen Consequences | 1.54 Divine | ~67 Exalted [Т] | немає | 1 з 6 |
+| [Abyss Tablet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQrDMAxFr1I05wTZcoduJQTFUcDg2EaSB2N899ptB2fops_T4_8CoqhJYC4QotrgYQYhkxh3R1CnD2_4VUBzpEbRHzDBaZ0Sd7DWdYjft23Iw8nIVvOtywe-0EGtreqyYv6YJjCnqHTc5BOdUHeb_Fu37Fnk8ezrFeobT9i4Rt8AAAA) | Unforeseen Consequences | 1.54 Divine | ~100 Exalted [11] | немає | 1 з 4 |
 | [Gargantuan Mana Flask](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ6DMAxFr4I8cwIO0E49QYUqN5gqanAi2xkQyt0JbYcwdPPX-0_fG6ihZYVhg5jMR4YBlFwWfAaC0n94xfcNbE1UKfIEPcw-GMkBxjI28Vt7NLk5BcXbetriKAsGKKVOLV7dH9NFkZyMppM8Y1A63Cr_vruivJAtI3c3ZOwuAfUNZQeF1Qqk6AAAAA) | Lavianga's Spirits | 1.34 Divine | не звірено | немає | 1 з 24 |
 | [Lavish Crown](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOMQ7CMAxFr4I89wRdWbkBqpBJXREpTSLbAVWR704KDOnA5q_3n74riKIWgbFCyupThBGEXGG8BwIbPrzhawXdMjWKcYYBFh-UeAeTTV381m5d7k5G9rodtmLiFQOYtanVi_tjusRcstJ8kBcMQrvb5N93F3x6eZzOnF4R7A3dEODI3wAAAA) | The Hallowed Monarch | 1.21 Divine | не звірено | немає | 1 з 21 |
 | [Stellar Amulet](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCnWOPQrDMAyFr1I05wTZeoaOJRTVUcAg_yDJQzC-e520gzN00-N7H08V1NCKwlwhZfMpwgxKrgi-maBNJ-_4WcH2TJ1iXGGCzbORHGBpyxC_tdeQh1NQvO2XrZgkIENrfSp4dX9Ml0RKNlov8oasdLhd_n33MGJGud1DYTJoH4ejI4bhAAAA) | Astramentis | 1.2 Divine | не звірено | немає; на базі 6 уніків | 1 з 21 |
@@ -233,6 +236,7 @@ Kalandra's Touch і Tabula Rasa: звичайної бази не знайден
 2. Дивись на 5–10 найдешевших лотів. Перший часто є помилкою або приманкою, рахуй від групи однакових цін.
 3. Мало лотів (до ~40) → ціна непевна: став трохи нижче за найдешевший і чекай.
 4. Ціни в лізі швидко рухаються. Якщо `updated` нотатки старший за тиждень, вір лише пошуку.
+5. Таблети й уніки простіше дивитися на poe.ninja [11], без трейду.
 
 ## 9. Джерела
 
@@ -246,3 +250,4 @@ Kalandra's Touch і Tabula Rasa: звичайної бази не знайден
 8. [Maxroll: що чансити](https://maxroll.gg/poe2/meta/best-unique-items-to-chance)
 9. [EZG: Greatsword за 119 Divine](https://www.ezg.com/blog/poe-2-blue-greatsword-119-divines-plus-5-melee): магазин, одиничний випадок
 10. [PoEDiv: білі бази](https://poediv.com/en/market/white-bases/), дата збору цін невідома
+11. [poe.ninja: таблети](https://poe.ninja/poe2/economy/conquerorsofwraeclast/precursor-tablets) та розділи Unique, 31.12.2026
