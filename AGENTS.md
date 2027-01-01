@@ -97,7 +97,7 @@ Training data is pre-1.0: every such fact needs a source.
 - **Claims of the user** are checked the same way. A condition («X не вмикати», «без Y»): verify it is possible before advising anything that depends on it; if not, say so first, with what is lost. A number or rule that contradicts the data: test its arithmetic, then ask for a screenshot. Change scripts or docs only on evidence.
 - **Web sources, most trusted first:** official patch notes ([1.0.0](https://pathofexile2.com/community/post/683), hotfix links in `patches/1.0.md`; JS page → `preview_open`), never unofficial copies; poe2db.tw; poe2wiki.net (`preview_open`; often still 0.5: read the banner and «Version history»); guides. A pre-1.0 source holds if neither the 1.0 notes nor the hotfixes changed that mechanic; say so («1.0 не змінював»). A rule marked as league-only holds only in that league.
 - **Reddit:** find threads by web search, open them with `preview_open`, read all comments (`shreddit-comment` via `preview_evaluate`); the `reddit` skill is the second route. **YouTube:** `yt-dlp --skip-download` for description, comments and subtitles.
-- **Save what you confirm** to an existing note or `mechanics/<mechanic>.md`, a source per fact. Such a note holds only how the mechanic works: no advice for the current character, no past-league history.
+- **Save what you confirm** to an existing note or `mechanics/<mechanic>.md`, a source link per web fact; a fact seen in game stands without one. Such a note holds only how the mechanic works: no advice for the current character, no past-league history.
 - `checked` in `patches/1.0.md` older than 3 days → check recent 1.0.x hotfixes and offer to append them; set `last_patch` to the date of the newest one.
 </important>
 
@@ -122,8 +122,9 @@ Files belong in `user/builds/<build>/filters/` and `planner/` (the user left the
 `differs` or `is a link to another file` → the game folder has the user's own version: say which one is newer and ask which to keep. Only then `--replace "<name>"`, or copy the game's version into the build folder. Planners of finished stages are left out on purpose: add one only when asked, by name.
 </important>
 
-<important if="you add, rename or delete a vault file, finish a task that changed files, or the session start shows `Docs check`">
+<important if="you write to a vault or `user/` file, add, rename or delete one, finish a task that changed files, or the session start shows `Docs check`">
 
+- **A note is a reference, not a log:** write the fact as if it had always stood there, and correct a wrong line by rewriting it, not by adding an exception beside it. Who said it, how it was checked and what was wrong before go in the commit message. Only two marks stay in the text: the date of a decision in `progress.md`, and «не перевірено для 1.0» on an open fact.
 - File added, renamed or deleted → update the tree in `docs/structure.md` (and the Project map above, if it names the file) in the same change. A note in `user/` is linked from `user/my-build.md` instead. Shared notes never link to `user/` and hold nothing about one character or build.
 - Note header and table of contents: as in `mechanics/temple-of-atziri.md` (`Навігація:` of 3–4 links; numbered `> [!summary] Зміст` callout).
 - Task done: run `py scripts/check_docs.py`, fix what your change caused, then commit.
