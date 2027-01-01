@@ -10,7 +10,7 @@
   if (window.sellSearch && !window.sellSearch().stopped) return { error: "a check already runs in this tab", ...window.sellSearch() };
 
   const now = () => Date.now() / 1000;
-  const state = { found: [], times: [], items: 0, stopped: "", retry: 0, next: 0 };
+  const state = { found: [], times: [], items: 0, stopped: "", rejected: null, retry: 0, next: 0 };
   const seen = new Map(); // equal searches are sent once
   const windows = { search: new Map(), fetch: new Map() }; // "Ip 300" -> {ours, seconds, times}
   let wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -61,6 +61,7 @@
     for (const w of windows[kind].values()) w.times.push(sent);
     const answer = await fetch(url, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     learn(kind, answer.headers);
+    if (answer.status === 400 && body) state.rejected = body.query; // the fault of this search alone: the check goes on after its item
     if (!answer.ok) stop(`HTTP ${answer.status} from the trade site: ${(await answer.text()).slice(0, 200)}`, +answer.headers.get("retry-after") || 0);
     if (!/account/i.test(answer.headers.get("x-rate-limit-rules") || "")) stop("not logged in to the trade site");
     return answer.json();
@@ -81,8 +82,8 @@
 
   const save = () => {
     const a = document.createElement("a");
-    const { found, times, stopped, retry } = state;
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ found, times, stopped, until: retry && now() + retry })], { type: "application/json" }));
+    const { found, times, stopped, rejected, retry } = state;
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ found, times, stopped, rejected, until: retry && now() + retry })], { type: "application/json" }));
     a.download = "sell-search.json";
     document.body.appendChild(a); a.click(); a.remove();
   };
@@ -101,7 +102,7 @@
       state.stopped = e.message || String(e);
       state.retry = e.retry || 0;
     }
-    if (state.found.length) save();
+    if (state.found.length || state.rejected) save();
   };
 
   window.sellSearch = (order) => {

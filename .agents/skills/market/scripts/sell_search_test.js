@@ -1,6 +1,6 @@
 // Runs a filled sell_search.js against a made-up trade2 in made-up time. Called by sell_check.py --test, no network:
 //   node sell_search_test.js <sell-search.json to write> <site JSON> < sell-search.js
-// site: {start, login, others: [times of the user's searches], refuse: [kind, n-th request], total: lots per search}
+// site: {start, login, others: [times of the user's searches], refuse: [kind, n-th request], total: lots per search, bad: name of an item refused with 400}
 const fs = require("node:fs");
 const [, , target, siteText] = process.argv;
 const site = { login: true, others: [], refuse: [], total: 3, ...JSON.parse(siteText) };
@@ -21,7 +21,7 @@ globalThis.window = globalThis;
 globalThis.Blob = class { constructor(parts) { this.text = parts.join(""); } };
 globalThis.URL = { createObjectURL: (blob) => blob.text };
 globalThis.document = { createElement: () => ({ click() { fs.writeFileSync(target, this.href); }, remove() {} }), body: { appendChild() {} } };
-globalThis.fetch = async (url) => {
+globalThis.fetch = async (url, options) => {
   const kind = url.includes("/search/") ? "search" : "fetch";
   now += 500;
   const t = now / 1000;
@@ -41,6 +41,7 @@ globalThis.fetch = async (url) => {
     headers.set("retry-after", "1800");
     return { ok: false, status: 429, headers: get, text: async () => "Rate limit exceeded" };
   }
+  if (site.bad && options?.body?.includes(`"${site.bad}"`)) return { ok: false, status: 400, headers: get, text: async () => "Invalid query" };
   const lot = (i) => ({ id: `lot${i}`, item: {}, listing: { price: { amount: 7, currency: "exalted" }, fee: 1, account: { name: "SELLER" } } });
   const answer = kind === "search" ? { id: "q", total: site.total, result: ["a", "b", "c"] } : { result: [lot(1), lot(2), null, lot(3)] };
   return { ok: true, status: 200, headers: get, json: async () => answer };
