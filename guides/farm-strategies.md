@@ -93,13 +93,19 @@ updated: "2027-01-01"
 | 6 | `Reactive Hiveseeding` | — | 14 | 10% шанс додати Hive на сусідню мапу; спершу відкрий Breach Stronghold |
 | 7 | `Tear Open the Rift` | Major Breach (додатковий Breachstone) | 18 | моди на всі мапи Stronghold; Minor Breach — мод на одну мапу без другого каменя ([poe2db](https://poe2db.tw/us/Tear_Open_the_Rift)); лише після Xesht |
 
+**Поза порядком:** `Exquisite Design` (2 очки після `Diverse Control`) дає +5 очок гілці Amulet: бери, якщо вирощуєш Ornate. `Sole Purpose` (6 очок від старту, після Xesht) → +50% кількості вмінь Ailith у Hive [7] ([poe2db](https://poe2db.tw/us/Sole_Purpose)).
+
 ### Два варіанти
 
-| | Рідкісні монстри [1] | Wombgifts і Hiveblood [7] |
+Ronarray радить другий: перший, за його словами, зараз не найприбутковіший [7].
+
+| | Рідкісні монстри [1][7] | Wombgifts і Hiveblood [7] |
 |---|---|---|
 | **Для кого** | сильний швидкий білд | будь-який |
-| **Де** | міста, Cleansed-зони, Stronghold | Breach Stronghold |
-| **Майстер** | Jado (`Partial Translations`) або Doryani | Doryani |
+| **Де** | міста, Cleansed-зони, Stronghold; найкраще Grass з `Grass Mastery` → Effectiveness | Breach Stronghold |
+| **Основне дерево** | `Nemesis Rising` і `The Journey Ahead` → Effectiveness | `Nemesis Rising` → Effectiveness; `The Journey Ahead` → Pack Size або Effectiveness, різниці майже немає |
+| **Майстер** | Jado (`Partial Translations`) або Doryani | Doryani: з Jado Ronarray помітної переваги не побачив |
+| **Вузли Doryani** | `Evolutionary Pressure`, `Disengage Safeties`, `Improved Calibration`, `Volatile Connection` | `Evolutionary Pressure`, `Disengage Safeties`, `Improved Calibration` |
 
 ### Що купити
 
@@ -108,8 +114,8 @@ updated: "2027-01-01"
 | Рідкісні монстри | 1× [Wraeclast Besieged](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3762913035%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1210760818%22%2C%22value%22%3A%7B%22min%22%3A0%7D%7D%5D%7D%5D%2C%22name%22%3A%22Wraeclast%20Besieged%22%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 5 Rares, Pack Size не від'ємний | унікальний таблет, основа варіанта |
 | | 1× [Breach: Rares + Effectiveness](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_3762913035%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | +2 Rares when Stabilised, Effectiveness 10%+ | — |
 | | 1× [Delirium + Effectiveness](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2065500219%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22Delirium%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Effectiveness 10%+ | без нього дешевше й безпечніше |
-| | [Waystone T15: Effectiveness + Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_magic_monsters%22%3A%7B%22min%22%3A20%7D%2C%22map_rare_monsters%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Effectiveness 20%+, Monster Rarity 20%+ | — |
-| Wombgifts | 3× [Breach: Wombgifts + Hiveblood](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2778285247%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+, Hiveblood 30%+ | — |
+| | [Waystone T15: Effectiveness + Rarity](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_magic_monsters%22%3A%7B%22min%22%3A20%7D%2C%22map_rare_monsters%22%3A%7B%22min%22%3A20%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Monster Effectiveness 20%+, Monster Rarity 20%+ | Ronarray радить Effectiveness 35–50% [7] |
+| Wombgifts | 3× [Breach: Wombgifts + Hiveblood](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2778285247%22%2C%22value%22%3A%7B%22min%22%3A30%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+, Hiveblood 30%+ | Wombgifts важливіші, ціль 55–60%; третій мод (Monster Rarity, Pack Size, Magic Monsters) — бонус [7] |
 | | або 3× [Breach: лише Wombgifts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+ | якщо Hiveblood вистачає |
 | | [Waystone T15: Pack Size](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.waystone%22%7D%7D%7D%2C%22map_filters%22%3A%7B%22filters%22%3A%7B%22map_tier%22%3A%7B%22min%22%3A15%7D%2C%22map_revives%22%3A%7B%22max%22%3A0%7D%2C%22map_packsize%22%3A%7B%22min%22%3A25%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | 6 модів, Pack Size 25%+ | далі за важливістю Monster Rarity |
 | Слабкий білд | 3× [Breach: лише Wombgifts](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_472809816%22%2C%22value%22%3A%7B%22min%22%3A50%7D%7D%5D%7D%5D%2C%22type%22%3A%22Breach%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Wombgifts 50%+ | продавай плоди, ~11 Div/год [1] |
@@ -120,7 +126,9 @@ updated: "2027-01-01"
 2. Коли смуга вбивств повна, повернись до руки й убий рідкісних монстрів.
 3. Закрий усі Breach **до** боса мапи.
 4. За Breachstones відкривай Stronghold: спершу звичайні мапи, потім Hive Colony. Її боси It That Was Esh і It That Was Tul дають Breachlord Sac. У Hive Fortress і Hive Colony таблети не діють [1].
-5. Вирощуй плоди, поки Hiveblood менше 100 000: надлишок згорає.
+5. У варіанті Wombgifts бігай із таблетами лише мапи Stronghold, а дорогою до нього — мапи без вкладень. Відкривай Stronghold двома Breachstones (`Tear Open the Rift`): моди ляжуть на всі його мапи. Hive Fortress для цього варіанта не обов'язкова [7].
+6. Не бачиш Stronghold — рухайся Атласом в один бік: що далі, то частіше вони трапляються [7].
+7. Вирощуй плоди, поки Hiveblood менше 100 000: надлишок згорає.
 
 ### Що вирощувати
 
@@ -130,7 +138,12 @@ updated: "2027-01-01"
 | Ornate | Absent Amulet від ~21 Div, але 0 приблизно з 80 плодів [1] | лотерея |
 | Banded | рідкісні пояси для міньйонів [1] | якщо готовий довго продавати |
 
-Гілка чистих Divine Orbs дає нерівний результат: Ronarray нею задоволений [7], інші отримали від 0 до кількох Divine [1]. Вузли — [[genesis-tree|Genesis Tree]].
+**Catalysts чи Divine Orbs:** Catalysts стабільніші. Гравці в коментарях до [7] називають 40+ Div із 200 Lavish на Catalysts проти 20–30 Div (в іншого — 14 Div із 213) на Divine; Ronarray погоджується, що вибір залежить від цін. Мінус Catalysts — довго продавати. Вузли — [[genesis-tree|Genesis Tree]].
+
+**Як вирощувати** [7]:
+1. Накопич від 50 000 Hiveblood. Спершу вирощуй Ornate, на решту Hiveblood — Lavish.
+2. `Ctrl + ЛКМ` по Wombgift у скрині (відкривається ліворуч від дерева) кладе його в дерево. `Ctrl + ЛКМ` по іконці вирощування вмикає режим, у якому плоди вирощуються кліками просто з інвентаря.
+3. Непотрібні плоди, наприклад Banded, об'єднуй на Forgemaster's Bench: 3 → 1 випадковий.
 
 ---
 
