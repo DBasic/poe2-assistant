@@ -7,8 +7,16 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $env:PYTHONUTF8 = '1'  # інакше Python падає на кирилиці в шляху, коли вивід читає агент
+$env:UV_NO_CACHE = '1'  # без копії бібліотек на системному диску
 $BrainRepo = 'https://github.com/lifan-builds/poe2brain.git'
-$BrainCommit = '4830fd5960f8f29d4509b54a10c84488fcd6da9d'  # версія, з якою перевірено скрипти
+$BrainCommit = '444077700e6d770099b2926c48c976c07270ab9a'  # версія, з якою перевірено скрипти
+$Pob2Version = '0.3.2'  # так само; нова версія = і нові SHA-256 зі сторінки випуску
+$Pob2Url = "https://github.com/Path-of-Agents/pob4agents/releases/download/poe2-v$Pob2Version"
+$Pob2Files = [ordered]@{
+    "pob4agents2-$Pob2Version-windows-x64.zip" = 'dc6312f1bf05d2439e6c11aad0481562d0bbf22378df223eb33e43c8014cf37b'
+    'pob2-engine.zip' = 'd736af3c340153a618fe5c0f56fd2226d4a9f276c9ce9c2e8afa808282b0e38d'
+    'pob2-zh-pack.zip' = 'd0182c997bf99d824b0c44600209aab4597f9416c3d2e94e07ac09028be5534d'
+}
 
 function Write-Step($text) { Write-Host "`n== $text" -ForegroundColor Cyan }
 function Write-Ok($text) { Write-Host "   OK  $text" -ForegroundColor Green }
@@ -26,7 +34,6 @@ function Test-Python {
 function Test-Programs { (Test-Command git) -and (Test-Python) -and (Test-Command uv) }
 function Update-Env {
     $env:Path = (@($env:Path) + ('Machine', 'User' | ForEach-Object { [Environment]::GetEnvironmentVariable('Path', $_) })) -join ';'
-    if (-not $env:POE2BRAIN_CACHE_DIR) { $env:POE2BRAIN_CACHE_DIR = [Environment]::GetEnvironmentVariable('POE2BRAIN_CACHE_DIR', 'User') }
 }
 
 Write-Step 'Програми: Git, Python 3.12+, uv'
@@ -60,7 +67,7 @@ Write-Step 'Бібліотеки Python: numpy, opencv (розпізнаванн
 if ($LASTEXITCODE -ne 0) { Invoke-Native 'pip' { py -m pip install --disable-pip-version-check numpy opencv-python-headless } }
 Write-Ok 'є'
 
-Write-Step 'poe2brain: база гри й Path of Building без вікна (перший раз ~0,4 ГБ, кілька хвилин)'
+Write-Step 'poe2brain: база гри й курси валют (перший раз кілька хвилин)'
 $brain = 'soft/poe2brain'
 if (-not (Test-Path "$brain/.git")) {
     Invoke-Native 'git init' { git init --quiet $brain }
@@ -74,22 +81,28 @@ else {
     Invoke-Native 'git fetch' { git -C $brain fetch --depth 1 origin $BrainCommit }
     Invoke-Native 'git checkout' { git -C $brain checkout --quiet --detach FETCH_HEAD }
 }
-# PoB не відкриває теку з кирилицею в шляху, якщо мова системи інша: тоді його дані йдуть не в профіль користувача
-if (-not $env:POE2BRAIN_CACHE_DIR -and $HOME -match '[^\x20-\x7E]') {
-    $env:POE2BRAIN_CACHE_DIR = Join-Path $env:ProgramData 'poe2brain'
-    [Environment]::SetEnvironmentVariable('POE2BRAIN_CACHE_DIR', $env:POE2BRAIN_CACHE_DIR, 'User')
-    $restart = $true
-    Write-Ok "дані PoB: $env:POE2BRAIN_CACHE_DIR (змінна середовища POE2BRAIN_CACHE_DIR)"
-}
 Invoke-Native 'uv sync' { uv --directory $brain sync --quiet }
 $state = uv --directory $brain run poe2 version --json | ConvertFrom-Json
 if ($state.game_realm -ne 'international') { Invoke-Native 'poe2 init' { uv --directory $brain run poe2 init international } }
-if (-not ($state.pob2_runtime_ready -and $state.pob2_commit_matches_pinned)) {
-    Invoke-Native 'poe2 bootstrap' { uv --directory $brain run poe2 bootstrap pob2 }
-    $state = uv --directory $brain run poe2 version --json | ConvertFrom-Json
-}
-if (-not ($state.gamedata_db_ready -and $state.pob2_runtime_ready)) { throw 'poe2brain не готовий: дивись повідомлення вище.' }
+if (-not $state.gamedata_db_ready) { throw 'poe2brain не готовий: дивись повідомлення вище.' }
 Write-Ok "poe2brain $($state.version), патч гри $($state.patch)"
+
+Write-Step 'pob4agents: Path of Building без вікна, торгівля, крафт (перший раз ~0,2 ГБ)'
+$pob2 = 'soft/pob4agents'
+$version = if (Test-Path "$pob2/bin/pob2.exe") { (py scripts/pob2.py version --json | ConvertFrom-Json).version }
+if ($version -ne $Pob2Version -or -not (Test-Path "$pob2/runtime/engine/PoE2")) {
+    if ($version) { py scripts/pob2.py stop | Out-Null }  # інакше файл програми зайнятий
+    New-Item -ItemType Directory -Force "$pob2/download" | Out-Null
+    foreach ($file in $Pob2Files.Keys) {
+        Invoke-Native $file { curl.exe --fail --silent --show-error --location --output "$pob2/download/$file" "$Pob2Url/$file" }
+        if ((Get-FileHash "$pob2/download/$file" -Algorithm SHA256).Hash -ne $Pob2Files[$file]) { throw "${file}: файл не той, з яким перевірено проєкт (SHA-256). Нічого не встановлено." }
+    }
+    Expand-Archive "$pob2/download/pob4agents2-$Pob2Version-windows-x64.zip" "$pob2/bin" -Force
+    foreach ($file in 'pob2-engine.zip', 'pob2-zh-pack.zip') { Expand-Archive "$pob2/download/$file" "$pob2/download/engine" -Force }
+    Invoke-Native 'pob2 bootstrap' { py scripts/pob2.py bootstrap --from-dir "$pob2/download/engine" --force }
+    Remove-Item "$pob2/download" -Recurse
+}
+Write-Ok "pob4agents $Pob2Version"
 
 Write-Step 'Особисті файли: user/'
 $today = Get-Date -Format 'yyyy-MM-dd'
