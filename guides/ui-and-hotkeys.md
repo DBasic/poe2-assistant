@@ -92,7 +92,7 @@ updated: "2026-12-23"
 | Gem | Скіл-, саппорт- і spirit-геми, **uncut-геми** (перевірено в грі) |
 | Augment | Руни (звичайні й Kalguuran), soul core, ідоли |
 | Abyss | Abyss-предмети (Gnawed-кістки) |
-| Fragments | Фрагменти (ключі до босів), Tablets, Trial Keys; у саму Fragment Stash Tab також Breach Splinters і Simulacrums ([0.5.0](https://www.poe2wiki.net/wiki/Version_0.5.0)). `Twilight Reliquary Key` у Fragment Stash Tab не кладеться (перевірено в грі, 01.01.2027) |
+| Fragments | Boss Fragments, Breach Splinters, Simulacrum, Tablets, ключі до Trials (`Djinn Barya`, `Inscribed Ultimatum`) |
 | Flask | Фласки й чарми |
 | Map | Waystones |
 | Delirium | Liquid Emotions, Simulacrum (+ Splinters) |
@@ -109,6 +109,6 @@ updated: "2026-12-23"
 
 ## Джерела
 
-- [poe2wiki: Stash — Affinities](https://www.poe2wiki.net/wiki/Stash); [poe2db: Crimson Iron](https://poe2db.tw/us/Crimson_Iron) (клас Stackable Currency)
+- [poe2wiki: Stash — Affinities](https://www.poe2wiki.net/wiki/Stash); [Version 0.5.0](https://www.poe2wiki.net/wiki/Version_0.5.0) (вміст Fragment Stash Tab); [poe2db: Crimson Iron](https://poe2db.tw/us/Crimson_Iron) (клас Stackable Currency)
 - [poedb: Helpful Tips](https://poedb.tw/us/HelpfulTips)
 - [Mobalytics: User Interface](https://mobalytics.gg/poe-2/guides/user-interface)
