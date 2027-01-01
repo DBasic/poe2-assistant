@@ -120,4 +120,4 @@ AI-агент, який бачить твого персонажа в Path of Ex
 
 <sub>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</sub>
 
-<sub>Дані: [poe2db](https://poe2db.tw), [poe2wiki](https://www.poe2wiki.net), [poe2conquerors.com](https://poe2conquerors.com), [Mobalytics](https://mobalytics.gg/poe-2), [poe2brain](https://github.com/lifan-builds/poe2brain), [Fubgun](https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats), [Metaroad](https://metaroad.gg/poe2/genesis-tree).</sub>
+<sub>Дані: [poe2db](https://poe2db.tw), [poe2wiki](https://www.poe2wiki.net), [poe2conquerors.com](https://poe2conquerors.com), [Mobalytics](https://mobalytics.gg/poe-2), [poe2brain](https://github.com/lifan-builds/poe2brain), [pob4agents](https://github.com/Path-of-Agents/pob4agents), [Fubgun](https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats), [Metaroad](https://metaroad.gg/poe2/genesis-tree).</sub>

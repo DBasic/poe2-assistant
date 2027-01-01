@@ -15,9 +15,9 @@ updated: "2027-01-01"
 PoE2/
 ├─ AGENTS.md                        інструкція для AI-агентів (карта бази та правила відповідей)
 ├─ README.md                        для людини: можливості, перший запуск, профіль, проблеми
-├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; trade-filters.md — фільтри, бал і сортування Trade2; migration-pob4agents.md — план переходу на новий poe2brain і pob4agents; img/ — скриншоти для README.md
+├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; trade-filters.md — фільтри, бал і сортування Trade2; img/ — скриншоти для README.md
 ├─ .obsidian/app.json               ховає теки без нотаток із пошуку та графа Obsidian (snippets/ — зі списку файлів)
-├─ setup.ps1                        готує проєкт на новому ПК: програми, poe2brain, user/, скіли; повторний запуск безпечний
+├─ setup.ps1                        готує проєкт на новому ПК: програми, poe2brain, pob4agents, user/, скіли; повторний запуск безпечний
 ├─ templates/                       user/ — порожні особисті файли для setup.ps1; build/ — приклад build.json і документа етапу
 ├─ .claude/settings.json, .codex/hooks.json, .agents/hooks.json   хуки: перевірка свіжості snapshot на старті й щоходу
 ├─ .agents/skills/advice/          скіл advice: картка порад після оновлення (Codex, Antigravity;
@@ -35,7 +35,8 @@ PoE2/
 │  ├─ data/, icons/, fixtures/      локальна база 77 загонів, будівель 3 фракцій, офіційні портрети, зразки інтерфейсу (data/ui/) та фікстури
 │  └─ scripts/                      fetch_conquerors.py, identify_troops.py (--merge, --write), counter_pick.py, stronghold.py (ланцюжки й ціни будівель), render_conquerors.py
 ├─ .agents/skills/craft/           скіл craft: безпечний покроковий крафт, Well of Souls, анойнти, фінішери
-│  └─ SKILL.md                      пастки 1.0, режими, перевірка в poe2brain і гейт перед незворотним кліком
+│  ├─ SKILL.md                      пастки 1.0, режими, перевірка в poe2brain і гейт перед незворотним кліком
+│  └─ scripts/craft_odds.py         шанси модів для однієї сфери: pob2 з вагами модів із бази poe2brain
 ├─ .agents/skills/market/          скіл market: пошук і оцінка апгрейдів на трейді
 │  ├─ SKILL.md                      правила пошуку, порівняння й гейти перед відповіддю
 │  ├─ comparison.md                 що писати в порівняння лота: головні числа, втрати, «Крім покупки», межі, приклад
@@ -152,4 +153,13 @@ PoE2/
 | `py scripts/identify_stash.py --fetch` | завантажує іконки зі списку `data/stash-icons/static.json` |
 | `py scripts/identify_stash.py --harvest-glyphs` | перебудовує шаблони цифр (`glyphs.json`) зі скриншотів у `fixtures/` |
 | `py scripts/identify_stash.py --cut-icons "<ряд.png>" "A,B"` | річ перейменували або змінили їй іконку, а `static.json` ще старий: додати назву в `renames.json` і вирізати іконки зі скриншота одного ряду (зліва направо) |
-| `uv --directory "soft\poe2brain" run poe2 update` | оновлює poe2brain; версію, з якою перевірено скрипти, закріплено в `setup.ps1` |
+| `py .agents/skills/market/scripts/sell_check.py --test-live` | один справжній пошук: показує, що сайт або `pob2` змінилися; `--test` цього не бачить |
+
+## Як оновити poe2brain і pob4agents
+poe2brain (`soft/poe2brain/`) дає базу гри й курси валют, pob4agents (`soft/pob4agents/`) — PoB без вікна, торгівлю й крафт. Версії закріплено в `setup.ps1`, самі вони не оновлюються. Перевіряти після кожного патчу гри, разом із хотфіксами для `patches/1.0.md`:
+
+1. `py scripts/pob2.py update --check --cli` і `git -C soft/poe2brain fetch` показують, чи є нове.
+2. Записати в `setup.ps1` нові `$BrainCommit`, `$Pob2Version` і SHA-256 трьох архівів зі сторінки випуску, запустити `setup.ps1`. Якщо в `soft/poe2brain` стоїть гілка, скрипт її не чіпає: `git -C soft/poe2brain merge --ff-only origin/main`, далі `uv sync` з `UV_NO_CACHE=1`.
+3. Лише рушій PoB, без самої програми: `py scripts/pob2.py update`.
+4. Перевірити: `poe2_status.py`, `passives.py`, `advice_facts.py`, `build_anoints.py`, `market_budget.py`, `exchange_price.py`, `sell_check.py --test` і `--test-live` завершуються без помилок; Life і Armour у `pob2 summary` збігаються з poe.ninja; перший рядок `craft_odds.py` (`x1.00` = шанси `pob2` уже правильні).
+5. Погано → повернути попередні значення в `setup.ps1`.

@@ -167,7 +167,7 @@ updated: "2026-12-25"
 |---|---|---|---|---|---|---|---|
 | **Early Maps (`T1–T5`)** | 65–69 / 65–78 | **75/75/75** *(ідеально +10% overcap)* | ≥ 0% *(бажано 25%+)* | 2 000–2 600+ | 6 000+ *(+ `Armour applies to Ele`)* | 25–30% | Закрити капи, 3-й Ascendancy, 4–5L на основний скіл |
 | **Juiced Maps (`T15–T16`)** | 79–82 / 85–95 | **75%+** *(+30% overcap проти Exposure/Curse)* | ≥ 50% | 2 800–3 500+ | 15 000+ *(+ `Armour applies to Ele`)* | 30–35% | 4-й Ascendancy, 5L L19–20, Anoint, 20% Catalysts, ilvl 81–82 |
-| **Пінакл-боси (складність 4)** | 82+ / 90–100 | **75%+** *(+30% overcap)* | **75%** | 3 200–4 500+ | 20 000+ | 30–35% | `poe2 pob audit --overcap 30`, стійкий leech/regen |
+| **Пінакл-боси (складність 4)** | 82+ / 90–100 | **75%+** *(+30% overcap)* | **75%** | 3 200–4 500+ | 20 000+ | 30–35% | запас резистів +30%, стійкий leech/regen |
 
 Для T6–T14 у `wiki milestones` окремого рядка немає: це перехід між рядками Early Maps і Juiced Maps.
 
@@ -179,7 +179,6 @@ updated: "2026-12-25"
 - `poe2 wiki milestones --json` — орієнтири по статах для поточного етапу мап.
 - `poe2 wiki tablet` — планування Precursor Tablets і regex під стеш.
 - `poe2 wiki regex --domain waystone --avoid-hazards` — regex для відсіювання небезпечних модів на Waystones.
-- `poe2 pob map-check` — перевірка виживаності й швидкості зачистки поточного білда на мапах.
 
 ---
 

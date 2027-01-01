@@ -16,7 +16,7 @@ Session-start lines say who plays, on which build and with what: apply every one
 | First setup of the project, a new build or character; «онови проєкт» | `setup` |
 | Conquerors of Wraeclast (factions, Stronghold / River Keep buildings & Supplies, troop screenshots, battle deployment, counters, castle war, Commanders) | `conquerors` |
 
-Skills live in `.agents/skills`; `.claude/skills` is a link to it for Claude Code. `user/`, `soft/poe2brain` or that link missing → run skill `setup` yourself; never hand the user commands to run. A `Setup check` line → answer the question first, then say in one or two sentences what is missing and what it costs, and offer to fix it; once per session. Hooks in `.claude/settings.json`, `.codex/hooks.json`, `.agents/hooks.json` run the same scripts: change all three together.
+Skills live in `.agents/skills`; `.claude/skills` is a link to it for Claude Code. `user/`, `soft/poe2brain`, `soft/pob4agents` or that link missing → run skill `setup` yourself; never hand the user commands to run. A `Setup check` line → answer the question first, then say in one or two sentences what is missing and what it costs, and offer to fix it; once per session. Hooks in `.claude/settings.json`, `.codex/hooks.json`, `.agents/hooks.json` run the same scripts: change all three together.
 
 ## Project map
 `docs/structure.md` lists every file with its purpose. Read first by topic:
@@ -45,13 +45,19 @@ Scripts of a skill are described in its `SKILL.md`; upkeep of data, icons and th
 | `py scripts/update_snapshot.py "<ninja-*.json>"` | Write `snapshot.json` from a poe.ninja download |
 | `py scripts/link_game_files.py` | Bring filters and planners into the game's folder |
 | `py scripts/check_setup.py`, `check_docs.py` | What is not filled in; docs consistency |
-| `uv --directory "soft\poe2brain" run poe2 <cmd> --json` | poe2brain: PoE2 1.0 data + headless PoB2 + Trade2 |
-| `... pob load "<code_or_xml>" --slot main` | Load `pob_code` or `.xml` |
-| `... pob audit\|supports\|map-check --slot main` | Build audit, support gem ranking, map survival/clear check |
+| `py scripts/pob2.py <cmd> --json` | pob4agents (`pob2`): headless PoB2, Trade2, crafting. `<cmd> --help` lists the flags; end with `stop` |
+| `... load @<file>` | Load `pob_code` or `.xml`; the code goes into a file first |
+| `... audit`, `... skills supports --group N [--replace I] --autonomous` | Build audit, support gem ranking |
+| `... what-if equip --slot "<slot>" --item-file <file> --autonomous` | One item in the loaded build, nothing is saved |
+| `... trade search --query @<file>`, `... trade stats "<text>" --all-types` | Trade2 search by a query from `docs/trade-filters.md`, stat ids |
+| `... craft next-v2\|plan-v2\|omens\|sweetspot ...` | Best next step and stop-loss, route, omens with prices |
+| `py .agents/skills/craft/scripts/craft_odds.py --base "<base>" --ilvl N ...` | Chances of every mod for one orb: use it, never `pob2 craft odds` alone |
+| `uv --directory "soft\poe2brain" run poe2 <cmd> --json` | poe2brain: PoE2 1.0 game data, currency rates |
 | `... wiki gem\|base\|unique\|augment\|atlas\|milestones\|tablet\|search ...` | Game data and mechanics |
 | `... wiki base "<base>" --ilvl N` | Base stats and the best tier of each affix at that ilvl: use it, never hand-made tier tables |
-| `... craft next\|odds\|omens\|orb-value\|plan-v2\|mods\|sweetspot ...` | Exact crafting odds, omen comparison, simulation, stop-loss |
-| `... econ rates ...`, `... trade ...` | Currency rates, trade check. Any price you state → skill `market` first, never `econ price` |
+| `... econ rates ...` | Currency rates. Any price you state → skill `market` first, never `econ price` |
+
+`--autonomous`: pob2 calculates although PoB does not know some effects of the build; name those effects (`warnings`) next to the numbers. Never pass `--red-text-ack`, `--apply` or run `pob2 setup`.
 </important>
 
 <important if="a hook reports the snapshot is STALE, or the user writes `онови`">
@@ -113,8 +119,8 @@ Compute every consequence from the data before replying; «якщо не вис�
 - **Skill slots:** 9, for gems only. Skills granted by items or Ascendancy take none.
 - **Attributes:** recount STR/DEX/INT against every equipped item and gem, in every Weapon Set that wears the item (`ONLY in WS…`; the snapshot total is for one set). Supports: start from `Support req`, +5 of its color per support added, −5 per removed; the total covers the supports of all skills together, duplicates included, and never raises a skill's own requirement. A support with `Additional Reservation: N Spirit` (Vitality, Cannibalism, Herbalism…) allows one copy of each rank across all skills: check the other skills first; `wiki gem` wrongly says unlimited. Active gems: `raw/gem-levels.json`, not top-level `req_*`. Uncut Gem level a support needs = `uncut_gem_tier`, not `support_tier`.
 - **Attribute shortfall is no reason to reject yet:** each `Attribute` node can be switched for 5 points of another attribute (chosen now: `passive_overrides` in the snapshot). Check the item's base requirement (`wiki base`), then show the switch and every requirement left after it.
-- **Damage:** count only what the build scales (`Build` line, `pob_notes` in `build.json`); remove the other lines in `pob what-if` before comparing.
-- **Rage and sustain:** run `passives.py`, list all sources, supports included (`pob calc-breakdown Rage`), and give the share per skill before saying what a lost one is worth.
+- **Damage:** count only what the build scales (`Build` line, `pob_notes` in `build.json`); remove the other lines in `what-if` before comparing.
+- **Rage and sustain:** run `passives.py`, list all sources, supports included (by their text: PoB has no breakdown by source), and give the share per skill before saying what a lost one is worth.
 </important>
 
 <important if="the user adds or changes a .filter or .build file, or the session start shows `Game files`">

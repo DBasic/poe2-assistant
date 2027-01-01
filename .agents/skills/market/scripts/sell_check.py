@@ -153,7 +153,7 @@ def plan(text: str) -> dict:
     """Search arguments common to every try, the stat filters (best first) and the 'keep' flag."""
     it = parse_pasted_item(text)
     if not it:
-        return {"name": "?", "skip": "not gear: price it with `trade link` or exchange rates"}
+        return {"name": "?", "skip": "not gear: price it with `pob2 trade search` or exchange rates"}
     base_name = " ".join(it["names"])
     if base_name in ("Djinn Barya", "Inscribed Ultimatum"):
         area = re.search(r"^Area Level: (\d+)", text, re.M)
@@ -163,7 +163,7 @@ def plan(text: str) -> dict:
             args += ["--min-area-level", str(lvl), "--min-ilvl", str(lvl), "--max-ilvl", str(lvl)]
         return {"name": f"{base_name} (lvl {lvl})" if lvl else base_name, "keep": None, "args": args, "stats": []}
     if it["rarity"] not in ("Normal", "Magic", "Rare", "Unique"):
-        return {"name": it["names"][0], "skip": "not gear: price it with `trade link` or exchange rates"}
+        return {"name": it["names"][0], "skip": "not gear: price it with `pob2 trade search` or exchange rates"}
     out = {"name": " / ".join(it["names"]), "keep": None}
     if it["rarity"] == "Unique":
         args = ["--unique", it["names"][0]] + ([] if re.search(r"^Corrupted\s*$", text, re.M) else ["--uncorrupted"])

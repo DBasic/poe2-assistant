@@ -16,7 +16,7 @@ Safe, step-by-step crafting advice for PoE 2 (1.0). Never give an unverified irr
 - **Runes & Soul Cores:** overwriting a socketed rune or Salvaging the item destroys the rune permanently; some Soul Cores have a limit of 1 per character (e.g. `Soul Core of Opiloti`), while others do not (`Soul Core of Tacati`).
 - **`stash.json` is a cache** (check `updated_at`) — never guess live currency/omen/bone prices from memory; check via `poe2 econ price` or Currency Exchange API.
 - **Failed desecration ≠ Omen of Light by default:** first compare the cheaper repeats in `crafting/crafting-guide.md` §3.9 at live prices: Sanguine Iron on the failed mod (needs a free slot on that side), the Alloy / Perfect Essence cycle, the Essence of the Abyss cycle. Count free slots, fractured and crafted mods first: each repeat has conditions that otherwise cost a good mod.
-- **Boundary with `market`:** searching/ranking trade listings or building an HTML upgrade card belongs to `market`. `craft` owns crafting plans, Well of Souls reveals, anoints, finishers, and exact clicks (use `poe2 trade` / `poe2 econ price` only to benchmark finished-item cost, without generating a market card unless the user asked for an upgrade search).
+- **Boundary with `market`:** searching/ranking trade listings or building an HTML upgrade card belongs to `market`. `craft` owns crafting plans, Well of Souls reveals, anoints, finishers, and exact clicks (use `pob2 trade search` / `poe2 econ price` only to benchmark finished-item cost, without generating a market card unless the user asked for an upgrade search).
 
 ## Modes
 
@@ -36,12 +36,15 @@ Safe, step-by-step crafting advice for PoE 2 (1.0). Never give an unverified irr
    - **Done when:** current slot, stash inventory (`updated_at`), mod pool file, active build decisions, and item lifespan are all read.
 
 2. **Check ceiling, PoB gain & economics before spending:**
-   - Compute the best realistic finished item (`poe2 wiki base "<base>" --ilvl N` + open prefix/suffix slots) at `Next stage` numbers (no `Next stage` line = `-60%` already applies) against what is equipped. Estimate DPS/EHP gain with `scripts/pob_calc.py` or `poe2 pob what-if` (strip what the build does not scale before ranking damage: session-start `Build` line; check STR/DEX/INT and `Support req`). No clear win → don't craft.
-   - Use `poe2 craft` for exact math instead of guessing odds: `poe2 craft next --file <item.txt> --want "..." --buy-exalted N --json` (best next orb/omen & continue-vs-buy stop-loss EV), `poe2 craft odds ... --compare-omens --simulate 2000 --json` (exact hit odds & omen comparison), `poe2 craft omens --json` (live omen prices), `poe2 craft orb-value` (PoB-weighted orb EV), or `poe2 craft plan-v2` / `sweetspot` for multi-step bases.
-   - ⛔ **Hard rule (craft vs buy):** in **Craft / Finish base** mode, never recommend spending crafting currency without comparing live resource cost (`poe2 econ price` / `poe2 craft`) against buying a finished comparable item (`poe2 trade link`). If buying finished is cheaper or safer, state that first.
+   - Compute the best realistic finished item (`poe2 wiki base "<base>" --ilvl N` + open prefix/suffix slots) at `Next stage` numbers (no `Next stage` line = `-60%` already applies) against what is equipped. Estimate DPS/EHP gain with `scripts/pob_calc.py` or `pob2 what-if equip` (strip what the build does not scale before ranking damage: session-start `Build` line; check STR/DEX/INT and `Support req`). No clear win → don't craft.
+   - Never guess odds (`pob2` = `py scripts/pob2.py`):
+     - Chances of one orb: `py .agents/skills/craft/scripts/craft_odds.py --base "<base>" --ilvl N [--lever "<orb>"] [--omen "<omen>"] [--file <item.txt>] [--find "<text>"]`; compare omens by running it with and without each. What an orb is worth = these chances × the PoB gain of the mods (`pob_calc.py`) against its price.
+     - `pob2 craft next-v2 --file <item.txt> --want "<mod>" --buy-price <ex> --json` (next step, continue or buy), `pob2 craft plan-v2` / `sweetspot` (route for a base), `pob2 craft omens` (omens with prices).
+     - ⛔ pob2 lacks some mods and keeps old weights, so its own chances and route costs are too good on most bases. The first line of `craft_odds.py` prints the factor for that base (`its chances x0.63`): multiply every `pob2 craft` chance by it, use the route to compare steps, never as an exact price. All weights are community estimates: say «приблизно».
+   - ⛔ **Hard rule (craft vs buy):** in **Craft / Finish base** mode, never recommend spending crafting currency without comparing live resource cost (`poe2 econ price`, `pob2 craft`) against buying a finished comparable item (`pob2 trade search`). If buying finished is cheaper or safer, state that first.
    - State what returns on replacement (`crafting/crafting-guide.md` §6: Salvage returns quality currency; runes do not return; 1 Artificer's Shard per socket). Item replaced soon → spend only cheap or returning resources; keep the rest for its successor.
    - A resource missing from `stash.json` can still drop or be bought: name its source/price (`poe2 econ price`) and compute with and without it.
-   - **Done when:** finished ceiling, PoB/stat delta, exact hit odds / EV (`poe2 craft` for **Craft / Finish base**), Salvage return, and craft cost vs finished market price are computed.
+   - **Done when:** finished ceiling, PoB/stat delta, hit odds / EV (`craft_odds.py`, `pob2 craft` for **Craft / Finish base**), Salvage return, and craft cost vs finished market price are computed.
 
 3. **Verify exact in-game mechanics (`poe2brain`):**
    - Check what each named orb/essence/bone/alloy does on the item's rarity (`crafting/crafting-guide.md` §3).
