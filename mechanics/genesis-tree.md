@@ -2,7 +2,7 @@
 title: "Genesis Tree (Breach): як працює"
 tags: [poe2, mechanics, breach, endgame]
 patch: 1.0
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # Genesis Tree (Breach): як працює
@@ -67,4 +67,5 @@ updated: "2026-12-31"
 Сім варіантів із картами вузлів і порядком очок — розділ «Genesis Tree» на веб-сторінці Атласу (джерело: `artifacts/atlas/index.src.html`, масив `builds`; граф дерева з файлів гри 1.0.0c: `artifacts/atlas/genesis.json`, взято з [planner Metaroad](https://metaroad.gg/poe2/genesis-tree)).
 
 - **Мінімум очок від початку гілки:** Complete Refinement — 6, Forms Beyond Understanding — 6, Nurture Divinity — 10 (від першого вузла Divine — 9), Buried Alive і Wrapped in Dread — 6.
+- **Особливі амулети (Forms Beyond Understanding, 10%):** Lament випадає найчастіше, Portent рідше, Absent найрідше; рідкість предмета будь-яка ([гайд 1.0](https://conquestcapped.com/guides/path-of-exile-2/genesis-tree/), [Metaroad, 1.0.1](https://metaroad.gg/poe2/walkthroughs/poe2-genesis-tree-breach)). Ціну Absent визначає вбудований скіл, а не моди ([Exile Codex, 24.12.2026](https://exile.codex-wiki.com/learn/breach-farming/)).
 - **Surpassing chance** складається: 150% = завжди +1 предмет і ще один у половині випадків ([Spud the King, 23.12.2026](https://www.youtube.com/watch?v=zPvKvlkFPAs)).
