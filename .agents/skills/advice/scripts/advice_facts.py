@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_info
 import fetch_gems
 import passives
+import pob2
 import pob_calc
 import poe2_status
 import xp_pace
@@ -391,13 +392,13 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
 def passive_section(snap: dict, log: str, planner: build_info.Plan, level: int, cand: dict) -> list[str]:
     points, hours, h_note = xp_pace.horizon(log, snap["character"]["name"], level)
     ids = passives.string_ids()
-    lua = (passives.POB_TREE / "1_0" / "tree.lua").read_text(encoding="utf-8")
+    lua = pob2.TREE.read_text(encoding="utf-8")
     cls = passives.base_class(lua, snap["character"]["class"])
     lua = passives.lua_block(lua, lua.index("\n\tnodes={"))
     graph, names, starts, notables = passives.build_graph(lua, cls)
 
     def stats_of(n: int) -> str:
-        return "; ".join(passives.node_info(lua, n, cls)[1]).replace("\\n", " ")
+        return "; ".join(passives.node_info(lua, n, cls)[1])
 
     refunded = passives.refunded_from_log(log, snap["character"]["name"], ids, snap["fetched_at"])
     shared = (set(snap["passive_ids"]["main"]) - refunded) | starts

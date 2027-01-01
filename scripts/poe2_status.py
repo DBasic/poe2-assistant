@@ -173,7 +173,8 @@ def format_weapon_sets() -> str | None:
     import zlib
     from collections import Counter
 
-    from passives import POB_TREE, base_class, lua_block, node_info
+    from passives import base_class, lua_block, node_info
+    from pob2 import TREE
 
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     code = snap.get("pob_code") or ""
@@ -185,7 +186,7 @@ def format_weapon_sets() -> str | None:
     sets = {n: [x for x in ids.split(",") if x in taken] for n, ids in re.findall(r'<WeaponSet(\d) nodes="([\d,]*)"', xml)}
     if not any(sets.values()):
         return None
-    lua = (POB_TREE / "1_0" / "tree.lua").read_text(encoding="utf-8")
+    lua = TREE.read_text(encoding="utf-8")
     cls = base_class(lua, snap["character"]["class"])
     lua = lua_block(lua, lua.index("\n\tnodes={"))  # the groups table reuses the same [id] keys
     parts = []

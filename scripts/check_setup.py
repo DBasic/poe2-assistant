@@ -14,6 +14,7 @@ import shutil
 from importlib.util import find_spec
 from pathlib import Path
 
+import pob2
 from config import BUILD, CFG, CLIENT_LOG, CONFIG, CONFIG_ERROR, ROOT, USER
 
 TEMPLATE = ROOT / "templates" / "user" / "config.json"
@@ -30,18 +31,23 @@ def programs() -> list[str]:
            (("numpy", "numpy"), ("opencv-python-headless", "cv2")) if not find_spec(mod)]
     if not shutil.which("uv"):
         out.append("uv is missing (runs poe2brain)")
+    setup = (ROOT / "setup.ps1").read_text(encoding="utf-8-sig")
     head = BRAIN / ".git" / "HEAD"
     if not head.exists():
-        out.append("soft/poe2brain is missing (game data, PoB, prices)")
+        out.append("soft/poe2brain is missing (game data, prices)")
     else:
-        pinned = re.search(r"\$BrainCommit = '(\w+)'", (ROOT / "setup.ps1").read_text(encoding="utf-8-sig"))
+        pinned = re.search(r"\$BrainCommit = '(\w+)'", setup)
         now = head.read_text(encoding="utf-8").strip()  # a commit = checked out by setup.ps1; "ref: ..." = the user's own clone
         if not now.startswith("ref:") and pinned and now != pinned[1]:
             out.append("soft/poe2brain is not the version this project was tested with")
-        from passives import POB_TREE
-
-        if not (POB_TREE / "1_0" / "tree.lua").exists():
-            out.append("PoB data of poe2brain is missing")
+    if not pob2.EXE.exists():
+        out.append("soft/pob4agents is missing (PoB, trade, crafting)")
+    else:
+        pinned = re.search(r"\$Pob2Version = '([\d.]+)'", setup)
+        if pinned and pob2.call("version")["version"] != pinned[1]:
+            out.append("soft/pob4agents is not the version this project was tested with")
+        if not pob2.TREE.exists():
+            out.append("the PoB engine of pob4agents is missing")
     if not (ROOT / ".claude" / "skills" / "setup" / "SKILL.md").exists():
         out.append(".claude/skills is missing (Claude Code sees no project skills)")
     return [f"{i}: run setup.ps1" for i in out]

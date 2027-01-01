@@ -1,7 +1,7 @@
 """Passive tree check: what the character took (Client.txt) vs the guide planner order.
 
 Node string IDs (as in Client.txt and Mobalytics .build files) -> skill number via poe2brain passive_nodes
-(1.0), then PoB2 TreeData/0_5/tree.json (the 1.0 tree.lua has no real string IDs). Names/stats come from TreeData/1_0/tree.lua, using the class
+(tree.lua has no real string IDs). Names/stats come from TreeData/1_0/tree.lua of pob4agents, using the class
 option for switchable nodes (Duelist and Mercenary share start nodes; Client.txt logs the Mercenary name).
 
 Usage:
@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import heapq
 import json
-import os
 import re
 import sqlite3
 import sys
@@ -25,11 +24,9 @@ from pathlib import Path
 
 import build_info
 from config import CLIENT_LOG, progress
+from pob2 import TREE
 
 ROOT = Path(__file__).resolve().parent.parent
-# Tree data of the PoB copy that `poe2 bootstrap pob2` downloads (setup.ps1); the variables are poe2brain's own.
-POB_CACHE = Path(os.environ.get("POE2BRAIN_CACHE_DIR") or Path.home() / ".cache" / "poe2brain")
-POB_TREE = Path(os.environ.get("POE2BRAIN_POB2_DIR") or POB_CACHE / "pob2" / "PathOfBuilding-PoE2") / "src" / "TreeData"
 SNAPSHOT = ROOT / "user" / "character" / "snapshot.json"
 # Greatsword blade in 1.0 tree.lua has a stray collinear edge jumping over 3 intermediate Two Handed Damage nodes.
 SKIP_EDGES = {(37084, 58815), (58815, 37084)}
@@ -148,17 +145,10 @@ def path_to(prev: dict[int, int | None], taken: set[int], node: int) -> list[int
 
 
 def string_ids() -> dict[str, int]:
-    """String ID -> skill number: 0.5 PoB2 tree, overridden by the 1.0 tree of poe2brain (it knows the Duelist nodes)."""
-    ids = {
-        n["stringId"]: int(k)
-        for k, n in json.loads((POB_TREE / "0_5" / "tree.json").read_text(encoding="utf-8"))["nodes"].items()
-        if isinstance(n, dict) and "stringId" in n
-    }
-    db = ROOT / "soft" / "poe2brain" / "data" / "poe2.sqlite"
-    if db.exists():
-        con = sqlite3.connect(db)
-        ids.update((s, int(n)) for s, n in con.execute("select string_id, node_id from passive_nodes where string_id is not null"))
-        con.close()
+    """String ID -> skill number by the 1.0 tree of poe2brain."""
+    con = sqlite3.connect(f"{(ROOT / 'soft' / 'poe2brain' / 'data' / 'poe2.sqlite').as_uri()}?mode=ro", uri=True)
+    ids = {s: int(n) for s, n in con.execute("select string_id, node_id from passive_nodes where string_id is not null")}
+    con.close()
     return ids
 
 
@@ -202,7 +192,7 @@ def main() -> None:
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     char, cls = snap["character"]["name"], snap["character"]["class"]
     id_to_skill = string_ids()
-    lua = (POB_TREE / "1_0" / "tree.lua").read_text(encoding="utf-8")
+    lua = TREE.read_text(encoding="utf-8")
     cls = base_class(lua, cls)
     lua = lua_block(lua, lua.index("\n\tnodes={"))  # the groups table reuses the same [id] keys
 
@@ -344,5 +334,5 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except FileNotFoundError as e:  # a new player: say which file is not there yet instead of a traceback
+    except (FileNotFoundError, sqlite3.OperationalError) as e:  # a new player: say which file is not there yet instead of a traceback
         sys.exit(f"ERROR: {e}. What is not filled in yet: py scripts/check_setup.py")
