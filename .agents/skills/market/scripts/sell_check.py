@@ -253,16 +253,16 @@ class Pace:
         for _, times in self.windows.values():
             times.append(now)
 
-    def delay(self, now: float) -> float:
-        """Seconds until one more request leaves the reserve untouched. The last 40% of our share are spread over the rest of the window:
-        during one long pause the requests of others would stay unseen. Shorter windows are over too soon for that, in longer ones it takes hours."""
+    def delay(self, now: float, left: int) -> float:
+        """Seconds until one more request leaves the reserve untouched. `left`: the least number of requests the check still needs. If they
+        do not fit into our share of the window, its last 40% are spread over the rest of the window: during one long pause the requests of others would stay unseen. Shorter windows are over too soon for that, in longer ones it takes hours."""
         delay = self.free_at - now
         for (_, seconds), (limit, times) in self.windows.items():
             ours = max(1, limit - max(2, math.ceil(limit * RESERVE)))
             live = [t for t in times if t > now - seconds]
             if len(live) >= ours:
                 delay = max(delay, live[-ours] + seconds + 1 - now)
-            elif len(live) >= ours * 0.6 and 60 < seconds <= MAX_WAIT:
+            elif len(live) + left > ours and len(live) >= ours * 0.6 and 60 < seconds <= MAX_WAIT:
                 delay = max(delay, live[-1] + (live[0] + seconds - live[-1]) / (ours - len(live) + 1) - now)
         return max(0.0, delay)
 
@@ -286,12 +286,13 @@ def save_spent() -> None:
 
 def wait_turn() -> None:
     """Returns when a search may go; RateLimited if the site blocks the IP or the wait is too long."""
+    left = 1 + len(search.later - search.done.keys())
     time.sleep(max(0.0, search.next_at - time.time()))
     while True:
         for pace in PACES:
             pace.read()
         now = time.time()
-        delay = max(pace.delay(now) for pace in PACES)
+        delay = max(pace.delay(now, left) for pace in PACES)
         if not delay:
             break
         if delay > MAX_WAIT or any(pace.blocked and pace.free_at > now for pace in PACES):
@@ -302,12 +303,13 @@ def wait_turn() -> None:
     search.next_at = now + GAP
 
 
-def duration(searches: int) -> float:
-    """Seconds for that many searches if nobody else uses the limits."""
+def duration(searches: int, items: int) -> float:
+    """Seconds for that many searches of so many different items if nobody else uses the limits."""
     paces = copy.deepcopy(PACES)
     start = now = time.time()
-    for _ in range(searches):
-        now += max(pace.delay(now) for pace in paces)
+    for i in range(searches):
+        left = math.ceil((searches - i) * items / searches)
+        now += max(pace.delay(now, left) for pace in paces)
         for pace in paces:
             pace.count(now)
         now += GAP
@@ -352,6 +354,7 @@ def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
 
 search.next_at = 0.0
 search.done = {}
+search.later = set()  # first search of every item after the current one
 
 
 def exalted_rates() -> dict[str, float]:
@@ -473,7 +476,7 @@ def main() -> None:
         for pace in PACES:
             pace.read()
         if high * GAP > 60:
-            print(f"{len(plans) - start + 1} items, {low}-{high} searches: {math.ceil(duration(low) / 60)}-{math.ceil(duration(high) / 60)} min, "
+            print(f"{len(plans) - start + 1} items, {low}-{high} searches: {math.ceil(duration(low, low) / 60)}-{math.ceil(duration(high, low) / 60)} min, "
                   "longer if the app or the user searches too")
     for i, p in list(enumerate(plans))[start - 1:]:
         print(f"{i + 1}/{len(plans)}. {p['name']}" + (f" | now {p['own']}" if p["own"] else ""))
@@ -482,6 +485,7 @@ def main() -> None:
         elif parse_only:
             print(f"  {' '.join(p['args'])} | {p['stats']} | own: {p.get('lines')} | keep: {p['keep']}")
         else:
+            search.later = {(*x["args"], *attempts(x)[0]) for x in plans[i + 1:] if "skip" not in x}
             try:
                 print("\n".join(price(p, rates)))
             except RuntimeError as e:
@@ -554,10 +558,10 @@ def run_tests() -> int:
         failed += not ok
         print(f"{'ok  ' if ok else 'FAIL'} {name}")
 
-    def price_lots(names: list[str], rolls: int = 2, after: FakeSite | None = None, **site) -> tuple[FakeSite, str, str]:
-        """(site, printed text, error) of a check of Uniques; 2 high rolls = 3 searches each, none = 1. `after`: a second run on the same site."""
+    def price_lots(names: list[str], rolls: tuple[int, ...] = (2,), after: FakeSite | None = None, **site) -> tuple[FakeSite, str, str]:
+        """(site, printed text, error) of a check of Uniques; high rolls of each in turn, 0-2 = 1-3 searches. `after`: a second run on the same site."""
         global PACES
-        mods = "".join(f"{{ Unique Modifier }}\n+{30 + i}(10-{30 + i}) to {x}\n" for i, x in enumerate(("Strength", "Dexterity")[:rolls]))
+        mods = [f"{{ Unique Modifier }}\n+{30 + i}(10-{30 + i}) to {x}\n" for i, x in enumerate(("Strength", "Dexterity"))]
         out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
         if not after:
             for file in LIMITS_DIR.iterdir():
@@ -566,7 +570,7 @@ def run_tests() -> int:
             PACES = copy.deepcopy(new_paces)
             search.next_at, search.done = 0.0, {}
             items = LIMITS_DIR / "items.txt"
-            items.write_text("\n".join(f"Item Class: Rings\nRarity: Unique\n{n}\nGold Ring\n--------\nItem Level: 80\n--------\n{mods}" for n in names), encoding="utf-8")
+            items.write_text("\n".join(f"Item Class: Rings\nRarity: Unique\n{n}\nGold Ring\n--------\nItem Level: 80\n--------\n{''.join(mods[:rolls[i % len(rolls)]])}" for i, n in enumerate(names)), encoding="utf-8")
             fake = after or FakeSite(**site)
             subprocess.run, time.time, time.sleep, sys.argv = fake.run, lambda: fake.now, fake.sleep, ["sell_check.py", str(items)]
             error = ""
@@ -584,6 +588,16 @@ def run_tests() -> int:
     site, out, error = price_lots(lots(4))
     check("a short check keeps one search per GAP", not error and [b - a for a, b in zip(site.sent[site.SEARCH], site.sent[site.SEARCH][1:])] == [GAP] * 11)
     check("a short check prints no forecast", "searches:" not in out)
+    mix = (0, 1, 2)
+    site, out, error = price_lots(lots(10), mix)
+    spent = len(site.sent[site.SEARCH])
+    check(f"10 usual lots: {spent} searches in {(site.now - site.start) / 60:.1f} min without a pause, at most {site.worst:.0%}",
+          not error and spent == 19 and "pause of" not in out and site.now - site.start < spent * GAP * 1.1 and site.worst <= 0.8)
+    _, out, error = price_lots(lots(10), mix, after=site)
+    check(f"the same right after it pauses: at most {site.worst:.0%}", not error and "pause of" in out and site.worst <= 0.8)
+    for count in (30, 50):
+        site, _, error = price_lots(lots(count), mix)
+        check(f"{count} usual lots: {len(site.sent[site.SEARCH])} searches in {(site.now - site.start) / 60:.1f} min, at most {site.worst:.0%}", not error and site.worst <= 0.8)
     for count in (10, 30, 50):
         site, out, error = price_lots(lots(count))
         check(f"{count} lots: {count * 3} searches in {(site.now - site.start) / 60:.1f} min, at most {site.worst:.0%} of a limit",
@@ -610,7 +624,7 @@ def run_tests() -> int:
               and "3/6. Ring 3 / Gold Ring\n  => NOT FINISHED" in out and "wait 30 min" in error and "Not priced: Ring 3 / Gold Ring, Ring 4" in error and "--from=3" in error)
     site, _, error = price_lots(lots(3), block=900)
     check("a block in the saved state: sends nothing", not site.sent[site.SEARCH] and "wait 15 min" in error and "--from=1" in error)
-    site, out, error = price_lots(["Ring 1", "Ring 2", "Ring 1"], rolls=0)
+    site, out, error = price_lots(["Ring 1", "Ring 2", "Ring 1"], rolls=(0,))
     check("equal items cost one search", not error and len(site.sent[site.SEARCH]) == 2 and out.count("=> SELL") == 3)
     tmp.cleanup()
     print(f"{failed} failed" if failed else "all pass")
