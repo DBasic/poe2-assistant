@@ -2,7 +2,7 @@
 title: "Стратегії фарму (1.0): що прокачати, що купити, як бігати"
 tags: [poe2, guides, atlas, farming, endgame]
 patch: 1.0
-updated: "2026-12-31"
+updated: "2027-01-01"
 ---
 
 # Стратегії фарму (PoE 2 v1.0)
@@ -199,7 +199,7 @@ updated: "2026-12-31"
 
 **Суть:** вівтарі дають Tribute, на нього беруть Favours. Основні гроші — шість Omens: Chance, Sinistral і Dextral Annulment, Sinistral і Dextral Erasure, Whittling. Найвигідніше фармити **Rite of the Nameless**, ланцюг із 5–6 мап: у ньому один із цих Omens випадав раз на 2.4 мапи (105 мап) [3].
 
-**Відкрити:** квест *Legacy of the Maji* (Caer Tarth). Бос The Bodach дає 3 очки за вбивство і відкриває частину вузлів.
+**Відкрити:** квест *Legacy of the Maji* (Caer Tarth). Бос The Bodach дає 3 очки за вбивство і відкриває частину вузлів; вхід до нього — 5 `Call of the Shadows` (дають за завершений Rite або купуються), тож гілку можна швидко добрати повторними вбивствами [15].
 
 ### Гілка Атласу
 
@@ -215,16 +215,24 @@ updated: "2026-12-31"
 | 8 | `Mysterious Rites` | — | 18 | 8% шанс Queen's Ritual, +10 Omens; після Bodach |
 | 9 | `Spreading Darkness` | — | 20 | у Tainted 50% уніків — пояси, чарми, фляжки; після Bodach |
 | 10 | `Hour of the Nameless` | — | 22 | цінні уніки в Rite; після початку Rite |
-| 11 | `Invigorated Sacrifices` | бракує Tribute → −50% штрафу; бракує реролів → +10% Favours | 26 | обидва варіанти роблять бій важчим; після Bodach |
+| 11 | `Invigorated Sacrifices` | слабкий білд → −5% штрафу до Tribute, бій не важчає; сильний → −50% штрафу, але монстри міцнішають і б'ють сильніше з кожним оживленням; бракує реролів → +10% Favours, але шкода вівтарів +50% | 26 | після Bodach ([poe2db](https://poe2db.tw/us/Invigorated_Sacrifices)) |
+
+**Поки гілка неповна,** спершу бери вузли на Tribute і `Patient Devotion`: без них дорогу знахідку нема за що відкласти [15].
 
 **Основне дерево:** `The Journey Ahead` → Pack Size, `Evolving Throngs` → Swarm.
+
+### Від звичайних мап до Rite
+1. Звичайні мапи: `Freedom of Faith` + 2 будь-які Ritual Tablet [15].
+2. Забери потрібне з вікна Favours, решту Tribute віддавай королю: повна шкала дає An Audience with the King.
+3. Убий The King in the Mists у Crux of Nothingness. Став Waystone з великим Waystone Drop Chance: 140% дає близько 40% шансу на другий Head of the King [15].
+4. З Head починай Rite. Не хочеш фармити вхід — Head або Audience купуються на Currency Exchange.
 
 ### Що купити
 
 | Предмет | Фільтр | Порада |
 |---|---|---|
 | Head of the King | — | вхід у Rite; орієнтовна ціна — в [[#1. Порівняння\|розділі 1]] |
-| 1× [Freedom of Faith](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22Freedom%20of%20Faith%22%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | унікальний Ritual-таблет | подвоює рероли |
+| 1× [Freedom of Faith](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22Freedom%20of%20Faith%22%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | унікальний Ritual-таблет | подвоює рероли; став на кожну мапу, на один Rite треба 6 зарядів [15][16] |
 | 1× [Ritual: Omens + дешеві рероли](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_4219853180%22%2C%22value%22%3A%7B%22min%22%3A35%7D%7D%2C%7B%22id%22%3A%22explicit.stat_2282052746%22%2C%22value%22%3A%7B%22max%22%3A-20%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Omen chance 35%+, рерол дешевший на 20%+ | — |
 | 1× [Ritual: Omens + Tribute](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_4219853180%22%2C%22value%22%3A%7B%22min%22%3A35%7D%7D%2C%7B%22id%22%3A%22explicit.stat_159726667%22%2C%22value%22%3A%7B%22min%22%3A18%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | Omen chance 35%+, Tribute 18%+ | — |
 | [Ritual: додаткові рероли](https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_120737942%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%5D%7D%5D%2C%22type%22%3A%22Ritual%20Tablet%22%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22map.tablet%22%7D%7D%7D%7D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D) | +2 рероли або більше | лише для двох останніх мап, якщо Tribute лишається, а реролів уже немає |
@@ -235,8 +243,18 @@ updated: "2026-12-31"
 | Jado (`Partial Translations`) | зазвичай |
 | Doryani | якщо гинеш дорогою до боса |
 
+### Що відкладати
+
+| Favour | Дія |
+|---|---|
+| Omens of Chance, Whittling, Sinistral / Dextral Annulment, Sinistral / Dextral Erasure; дорогі уніки | завжди відкладати |
+| Sinistral / Dextral Crystallisation | дрібний заробіток, якщо лишається Tribute |
+| Решта | не відкладати: займає місце в наступних вікнах |
+
+Дорогу річ не викуповуй одразу, навіть якщо вистачає Tribute: відкладай, доки не подешевшає, а Tribute витрачай на рероли [16].
+
 ### Як бігати
-1. Прикріпи Head у Caer Tarth. Обери мапи з цінним `Foretold Bounty` або корисним `Foretold Proliferation` (бонус іншим мапам) і почни з найкращого Proliferation.
+1. Прикріпи Head у Caer Tarth. Обери мапи з цінним `Foretold Bounty` або корисним `Foretold Proliferation` (бонус іншим мапам) і почни з найкращого Proliferation. Не подобається старт — вийди й прикріпи Head в іншому місці: набір Bounties не зміниться, але можна вибрати кращі мапи [15]. Найкраще місце — місто: з вузлом на додатковий таблет там 4 слоти.
 2. Іди одразу до **боса мапи**: біля нього в Rite завжди є вівтар. Убий боса в колі, і він оживатиме на інших вівтарях.
 3. Комахи від закритого вівтаря ведуть до наступного.
 4. На мапах 1–4 відкладай (defer) шість головних Omens і дорогі уніки, на 5–6 забирай.
@@ -443,4 +461,6 @@ Waystone тут важливіший за таблети [4].
 - [12] [Maxroll: Delirium Boss Rush](https://maxroll.gg/poe2/currency/delirium-boss-rush), оновлено 31.12.2026
 - [13] [Exilesbase: Delirium farm in 1.0](https://exilesbase.com/blog/poe2-delirium-farm-1-0), 27.12.2026, оновлено 31.12.2026 (банк туману — Godrique, дешеві Splinters — Ronarray)
 - [14] [Mobalytics: Fubgun Atlas Tree and Strats for 1.0 — Deli Rush](https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats), оновлено 21.12.2026
+- [15] [DEADRABB1T: Ritual Farming Guide](https://www.youtube.com/watch?v=fhqi5BogdzQ), 23.12.2026
+- [16] [Ronarray: How to FARM Divines in RITUAL](https://www.youtube.com/watch?v=mj7NNNy13Y8), 20.12.2026
 - Порівняння з іншими списками: [ConquestCapped](https://conquestcapped.com/guides/path-of-exile-2/farming-tier-list/), 28.12.2026; [Kami Labs](https://kami-labs.fr/en/path-of-exile-2/meilleurs-farms-de-poe2-tier-list-1-0/), 20.12.2026
