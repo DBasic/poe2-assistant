@@ -68,7 +68,7 @@ The user's own lots listed more than 2 days ago: a new price or the vendor. Advi
    - **НОВА ЦІНА**: one whole number (rates in the script's first line): Exalted below ~1 Chaos, Chaos from there, Divine from ~1 Divine. A value between two whole Divine (1.4) → in Chaos.
    - **ЛИШИТИ**: the current price is already right.
    - `NO PRICE: not gear` (Soul Cores, Fates and the like) → price on the Currency Exchange (Gotchas).
-6. Reply: one table (item, current price, listed for, verdict, new price, short reason), the number of younger lots skipped, lot links of the items to reprice. Say once that these are asking prices.
+6. Reply: one table (item, current price, listed for, verdict, new price, short reason), the number of younger lots skipped, lot links of the items to reprice. Say once that these are asking prices. A long check reported in parts: each part lists only lots not reported yet; an earlier lot comes back only if its verdict changed, marked as a correction.
 
 **Done when:** every lot older than 2 days, and every younger one the user asked about, has exactly one verdict, except those the user excluded; the skipped lots are counted.
 
