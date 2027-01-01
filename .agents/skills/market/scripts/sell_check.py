@@ -342,6 +342,43 @@ def duration(searches: int, items: int) -> float:
     return now - start
 
 
+def whole_ids(query: dict) -> bool:
+    """The CLI splits a stat id like `enchant.stat_2954116742|16142` (anoints, levels of one skill) into an id and an option, which finds 0 lots: joins them back."""
+    split = [f for group in query.get("stats", []) for f in group["filters"] if (f.get("value") or {}).get("option") is not None and "|" not in f["id"]]
+    for f in split:
+        f["id"] += f"|{f['value'].pop('option')}"
+        if not f["value"]:
+            del f["value"]
+    return bool(split)
+
+
+# The live search of a query with whole ids, past the CLI; runs in the environment of poe2brain and answers like the CLI
+SEARCH_WHOLE = """
+import json, sys
+import httpx
+from poe2brain.http import TradeRateLimited
+from poe2brain.trade.ranking import eligible
+from poe2brain.trade.trade2_client import Trade2Client
+client, (league, query) = Trade2Client(), json.load(sys.stdin)
+out = {"total_matches": None, "sample_listings": []}
+try:
+    found = client.search({"query": query, "sort": {"price": "asc"}}, league=league)
+    out |= {"total_matches": found.total, "trade_url": found.trade_url}
+    rows = client.fetch(found.result[:10], query_id=found.id, browser_url=found.trade_url)
+    out["sample_listings"] = [{"price_exalted": x.price_exalted, "price_amount": x.price_amount, "price_currency": x.price_currency, "mods": x.mod_lines}
+                              for x in client.parse_listings(rows, league=league) if eligible(x, query)]
+except TradeRateLimited as e:
+    out["retry_after_seconds"] = e.retry_after
+except httpx.HTTPStatusError as e:
+    out["error"] = f"GGG Trade2 rejected query (400): {e.response.text[:300]}" if e.response.status_code == 400 else f"HTTP {e.response.status_code}"
+    out["total_matches"] = None
+except (httpx.HTTPError, OSError) as e:
+    out["error"] = f"Live Trade2 search unavailable ({type(e).__name__})"
+    out["total_matches"] = None
+print(json.dumps(out))
+"""
+
+
 def search(args: list[str], stats: list[tuple[str, float | None]], offline: bool = False) -> dict:
     """The CLI matches stat names loosely and may take a neighbour («... found in Map»), so every resolved name is compared.
     `offline`: only the query (`trade2_query`), nothing is sent or kept."""
@@ -353,13 +390,19 @@ def search(args: list[str], stats: list[tuple[str, float | None]], offline: bool
     if search.ended and not offline:
         raise Unfinished(search.ended)
     names = [s for s, _ in stats]
+    whole = None
+    if not offline and any(low is None or "Level of all" in s for s, low in stats):  # only these can have a split id
+        made = search(args, stats, offline=True)
+        whole = made["trade2_query"]["query"] if made["whole"] else None
     for _ in range(2):
         if not offline:
             wait_turn()
         cmd = ["uv", "--directory", str(BRAIN), "run", "poe2", "trade", "link", "--sort", "price_asc", *(["--offline"] if offline else ["--fetch-sample", "10"]), "--json", *args]
         for name, (_, low) in zip(names, stats):
             cmd += ["-s", name if low is None else f"explicit:{name} >= {low:g}"]
-        run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+        if whole:
+            cmd = ["uv", "--directory", str(BRAIN), "run", "python", "-X", "utf8", "-c", SEARCH_WHOLE]
+        run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", **({"input": json.dumps([trade_league(), whole])} if whole else {}))
         if not offline:
             for pace in PACES:
                 if not pace.read():
@@ -377,7 +420,9 @@ def search(args: list[str], stats: list[tuple[str, float | None]], offline: bool
             if unknown:
                 raise StatNotFound(unknown)
             raise (Rejected if "rejected query (400)" in error or "due to complexity" in error else RuntimeError)(error)
-        labels = [f["label"] for f in data["resolved_filters"]][-len(stats):] if stats else []
+        if offline:
+            data["whole"] = whole_ids(data["trade2_query"]["query"])
+        labels = [s for s, _ in stats] if whole else [f["label"] for f in data["resolved_filters"]][-len(stats):] if stats else []
         wrong = [i for i, (s, low) in enumerate(stats) if low is not None and labels[i] != s]
         if not wrong:
             if not offline:
@@ -689,6 +734,7 @@ class FakeSite:
         count, ago = used
         self.others = [self.start - ago] * count + [self.start + i * 300 / others for i in range(others * 30)]  # searches of the app: before and during
         self.worst, self.refused_at = 0.0, None
+        self.whole = []  # stat ids of the searches made past the CLI
         if count or block:
             self.save(self.SEARCH, block)
 
@@ -719,6 +765,12 @@ class FakeSite:
     def run(self, cmd: list[str], **_) -> subprocess.CompletedProcess:
         if "rates" in cmd:
             return subprocess.CompletedProcess(cmd, 0, '{"rates": {"divine_exalted": 300, "chaos_exalted": 20}}', "")
+        if SEARCH_WHOLE in cmd:
+            query = json.loads(_["input"])[1]
+            self.whole += [f["id"] for g in query["stats"] for f in g["filters"]]
+            sent = self.request(self.SEARCH) and self.request(self.FETCH)
+            lot = {"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"total_matches": 3, "trade_url": "link", "sample_listings": [lot] * 3} if sent else {"retry_after_seconds": 1800}), "")
         if "-c" in cmd:  # PARSE_LOTS
             lot = {"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}
             return subprocess.CompletedProcess(cmd, 0, json.dumps([{"total_matches": f["total"], "trade_url": "link", "sample_listings": [lot] * len(f["lots"])} for f in json.loads(_["input"])[1]]), "")
@@ -728,7 +780,7 @@ class FakeSite:
         labels = [x.split(":", 1)[-1].split(" >= ")[0] for x in specs]
         out = {"total_matches": None, "resolved_filters": [{"label": x} for x in labels], "sample_listings": [], "trade_url": "link"}
         if "--offline" in cmd:
-            filters = [{"id": x, "value": {"min": 1}} for x in labels]
+            filters = [{"id": "enchant.stat_1", "value": {"option": 7}} if x.startswith("anoint ") else {"id": x, "value": {"min": 1}} for x in labels]
             return subprocess.CompletedProcess(cmd, 0, json.dumps(out | {"trade2_query": {"query": {"name": cmd[cmd.index("--json") + 2], "stats": [{"type": "and", "filters": filters}]}}}), "")
         if self.dead:
             self.request(self.SEARCH)
@@ -844,6 +896,11 @@ def run_tests() -> int:
     check("mods the site does not know: the others get a price", judge(out, error))
     site, out, error = price_lots([rare("Open", "Life", "Mana"), rare("Full", "Life", "Mana", "Spirit") + "".join('{ Suffix Modifier "Y" (Tier: 1) }\n' * 3)], (0,))
     check("open slots of a Rare are printed", not error and out.count("OPEN slots: ") == 1 and "OPEN slots: 1 prefix, 3 suffix" in out)
+    anoint = "Item Class: Amulets\nRarity: Normal\nGold Ring\n--------\nItem Level: 80\n--------\nAllocates Deep Freeze\nAllocates Pure Power\n"
+    site, out, error = price_lots([anoint], (0,))
+    check("anoints are searched by whole ids", not error and out.count("=> SELL") == 1 and site.whole == ["enchant.stat_1|7"] * 2 and len(site.sent[site.SEARCH]) == 2)
+    site, out, error = price_lots([anoint], (0,), refuse=(FakeSite.SEARCH, 1))
+    check("  429 there: no more requests", "wait 30 min" in error and len(site.sent[site.SEARCH]) == 1)
     site, out, error = price_lots(lots(4), (0,), bad=("Ring 2",))
     check("a search refused with 400 costs one item", not error and out.count("=> SELL") == 3 and out.endswith("No price: 2. Ring 2 / Gold Ring\n"))
     site, _, error = price_lots(lots(6), (0,), bad=tuple(lots(6)))
