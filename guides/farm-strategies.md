@@ -153,6 +153,7 @@ updated: "2026-12-31"
 | `Gaining Traction` | — | — | +50% Monster Rarity за кожен Remnant | 10 |
 | `Feeling Lucky?` | — | — | Liquid Verisium для рерола | 12 |
 | `Calculated Investment` | — | — | Quantity | 14 |
+| `Steady Development` | Explosive, якщо бракує вибухівки | — | Remnant ([Fubgun](https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats), [RankedBoost](https://rankedboost.com/path-of-exile-2/farming/expedition/)) | — |
 | `Buried Ambition` | — | — | за бажанням: Verisium Sentries додають Runic Modifiers монстрам усієї мапи ([poe2db](https://poe2db.tw/us/Verisium_Sentry)) | — |
 
 Варіанти `Calculated Investment`: +1% Quantity або +5% Experience за кожен Runic Modifier, або 25% шанс, що Remnant вважається під Power Rune ([poe2db](https://poe2db.tw/us/Calculated_Investment)). Уся гілка — 24 очки. Із `Double or Nothing: Nothing` Remnants не додають Runic Modifiers, тож Quantity, Experience і `Sown Seeds`, які їх рахують, майже нічого не дають: бери їх разом із варіантом 3 (без змін) або Double (тексти вузлів, скрін із гри 1.0).
