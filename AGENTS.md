@@ -35,6 +35,8 @@ Skills live in `.agents/skills`; `.claude/skills` is a link to it for Claude Cod
 <important if="you need to run a project script or the poe2brain CLI">
 The user plays on this PC. Run heavy jobs (`--test`, PoB batches, anything over ~10 s of CPU) one at a time: only through the project scripts, which limit their own load, and only after the previous one, background ones included, has ended. Own scripts, loops and measurements too: call `pob_calc.limit_load()` first (idle priority, 2 cores); never raise `CORES`.
 
+Never guess a flag: before the first run of a script in a session read its docstring, and only then, in a separate call, run it. Most scripts here have no `--help`: they ignore it and do their job. For `pob2` and `poe2` use `<cmd> --help`.
+
 Scripts of a skill are described in its `SKILL.md`; upkeep of data, icons and the Atlas page in `docs/structure.md` → «Обслуговування».
 
 | Command | What it does |
