@@ -92,7 +92,7 @@ updated: "2026-12-23"
 | Gem | Скіл-, саппорт- і spirit-геми, **uncut-геми** (перевірено в грі) |
 | Augment | Руни (звичайні й Kalguuran), soul core, ідоли |
 | Abyss | Abyss-предмети (Gnawed-кістки) |
-| Fragments | Фрагменти, Tablets, Trial Keys |
+| Fragments | Фрагменти, Tablets, Trial Keys. `Twilight Reliquary Key` у Fragment Stash Tab не кладеться (перевірено в грі, 01.01.2027) |
 | Flask | Фласки й чарми |
 | Map | Waystones |
 | Delirium | Liquid Emotions, Simulacrum (+ Splinters) |
