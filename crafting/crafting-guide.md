@@ -604,6 +604,12 @@ Fluxes і Alloys дає **Verisium Remnant** з певною комбінаці�
 5. Гібрид не випав → Sanguine Iron на цей префікс, а кістки йдуть у суфікси (Attack Speed, Leech). Вільних суфіксів 2, тож безпечних кісток теж 2; третя може забрати +3 Attack Skills.
 6. Вільні слоти — Exalt, сміття — мітки, наприкінці один Reforge.
 
+**Гарантований третій префікс:** `Perfect Essence of Abrasion` на дворучній зброї дає `Gain 25–33% of Damage as Extra Physical Damage` ([poe2db](https://poe2db.tw/us/Perfect_Essence_of_Abrasion)). `Physical DPS` лота його не показує. Мод crafted: разом із +3 від `Perfect Essence of Battle` це вже ліміт 2 з `Astrid's Creativity`, тож flat Physical має бути не crafted.
+- Префікси повні → Omen of Sinistral Crystallisation: знімає випадковий незакріплений префікс.
+- Префікс вільний → Omen of Dextral Crystallisation: знімає суфікс, а мод стає у вільний префікс ([PoExile, показано на кинджалі](https://poexile.com/crafting/methods/dagger-three-physical-prefixes/), одне джерело).
+
+**Докрафт купленого меча** (складено з правил вище; цілим рецептом ніхто не показував, **не перевірено для 1.0**): шукати меч, де потрібні суфікси вже є і бажано fractured (їх не зняти), а бракує одного мода. Шанс = сміттєві моди / усі незакріплені моди на боці, який чіпає омен. Бракує +3 → Dextral Crystallisation + Perfect Essence of Battle; бракує префікса → Sinistral Crystallisation + Perfect Essence of Abrasion.
+
 Джерела (1.0): [Exiles Base, рецепт Ronarray](https://exilesbase.com/blog/poe2-weapon-crafting-1-0), [PoExile](https://poexile.com/crafting/methods/greatsword-bought-base/).
 
 ---
