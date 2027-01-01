@@ -155,7 +155,7 @@ updated: "2026-12-31"
 | `Calculated Investment` | — | — | Quantity | 14 |
 | `Buried Ambition` | — | — | за бажанням: Verisium Sentries додають Runic Modifiers монстрам усієї мапи ([poe2db](https://poe2db.tw/us/Verisium_Sentry)) | — |
 
-Варіанти `Calculated Investment`: +1% Quantity або +5% Experience за кожен Runic Modifier, або 25% шанс, що Remnant вважається під Power Rune ([poe2db](https://poe2db.tw/us/Calculated_Investment)). Уся гілка — 24 очки.
+Варіанти `Calculated Investment`: +1% Quantity або +5% Experience за кожен Runic Modifier, або 25% шанс, що Remnant вважається під Power Rune ([poe2db](https://poe2db.tw/us/Calculated_Investment)). Уся гілка — 24 очки. Із `Double or Nothing: Nothing` Remnants не додають Runic Modifiers, тож Quantity, Experience і `Sown Seeds`, які їх рахують, майже нічого не дають: бери їх разом із варіантом 3 (без змін) або Double (тексти вузлів, скрін із гри 1.0).
 
 `Cultivate the Sea` дає щось лише разом із вузлами цього біома в основному дереві: для скринь це `Water Mastery` → Currency зі скринь.
 
