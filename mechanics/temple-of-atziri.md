@@ -2,7 +2,7 @@
 title: "Temple of Atziri: кімнати, консоль Xipocado і медальйони"
 tags: [poe2, mechanics, temple, endgame]
 patch: 1.0
-updated: "2026-12-28"
+updated: "2027-01-01"
 ---
 
 # Temple of Atziri: кімнати, консоль Xipocado і медальйони
@@ -17,7 +17,7 @@ updated: "2026-12-28"
 > 5. [[#5. Медальйони (Medallions)|Медальйони (Medallions)]]
 > 6. [[#6. Дерево Атласу храму (Incursion)|Дерево Атласу храму (Incursion)]]
 
-Джерела: [1] [poe2wiki](https://www.poe2wiki.net/wiki/Temple_of_Atziri); [2] [poe2db: Atziri's Temple](https://poe2db.tw/us/Atziris_Temple); [3] [Fextralife: Medallions / Rooms](https://pathofexile2.wiki.fextralife.com/Atziri's+Temple); [4] [Mobalytics: Vaal Temple](https://mobalytics.gg/poe-2/guides/vaal-temple); [5] [poe2temple.blog](https://poe2temple.blog/); [6] [Fubgun: The Snake Temple Guide (25.12.2026)](https://www.youtube.com/watch?v=8alzbHmejF0) та [письмовий гайд](https://docs.google.com/document/d/e/2PACX-1vTYeJK9R82UbHkMOjNj_J5xdP4KfgzohI6MuC17fPCozKKtuyn4h8_uGTCot9XhCgxoQ6qQV9I3tSg6/pub); [7] `poe2brain` (дані дерева Атласу 1.0); **[гра]** — підказки та інтерфейс гри 1.0.
+Джерела: [1] [poe2wiki](https://www.poe2wiki.net/wiki/Temple_of_Atziri); [2] [poe2db: Atziri's Temple](https://poe2db.tw/us/Atziris_Temple); [3] [Fextralife: Medallions / Rooms](https://pathofexile2.wiki.fextralife.com/Atziri's+Temple); [4] [Mobalytics: Vaal Temple](https://mobalytics.gg/poe-2/guides/vaal-temple); [5] [poe2temple.blog](https://poe2temple.blog/); [6] [Fubgun: The Snake Temple Guide (25.12.2026)](https://www.youtube.com/watch?v=8alzbHmejF0) та [письмовий гайд](https://docs.google.com/document/d/e/2PACX-1vTYeJK9R82UbHkMOjNj_J5xdP4KfgzohI6MuC17fPCozKKtuyn4h8_uGTCot9XhCgxoQ6qQV9I3tSg6/pub); [7] `poe2brain` (дані дерева Атласу 1.0); [8] [Output Lag: Room Connections (1.0.1, 29.12.2026)](https://outputlag.com/guides/path-of-exile-2-temple-of-atziri/); **[гра]** — підказки та інтерфейс гри 1.0.
 
 ---
 
@@ -56,9 +56,9 @@ updated: "2026-12-28"
 
 ## 3. Шлях до Atziri і квест Fate of the Vaal
 1. У храмі з **area level 75+** перемогти **Xipocado** і на його консолі поставити **Royal Access Chamber** [1][4].
-2. Якщо підсвічено кілька зелених слотів біля **Atziri's Chamber** (верхній правий край сітки), вигідніше ставити **Royal Access Chamber** у слот, ближчий до поточної доріжки — до нього легше дотягнути шлях на наступному забігу **[гра]**.
+2. Ставити **Royal Access Chamber** ближче до **Atziri's Chamber** (верхній правий край сітки), але з порожньою клітинкою довкола: вона з'єднується з будь-яким сусідом, а досяжна зникає після закриття храму, навіть якщо ритуал не виконано [1][8].
 3. Одразу після розміщення квест **Fate of the Vaal** оновлюється на **«Use the Royal Access Chamber to reach Atziri's Chamber»** **[гра]** — іконка квесту лишається активною, доки кімнату не буде пройдено; після цього можна спокійно виходити з храму.
-4. У наступному(их) забігу(ах) прокласти шлях до **Royal Access Chamber**, зайти й пройти її → відкривається прохід до **Atziri's Chamber** [1][4].
+4. В **одному** забігу з'єднати зі входом і **Royal Access Chamber**, і **Atziri's Chamber**. Інакше ритуал неактивний: «To use the Access Chamber, Atziri's Chamber must be connected to the rest of the temple» **[гра]** [1]. Спершу довести дорогу майже до Atziri і лише тоді під'єднувати Access Chamber [8]. Після ритуалу відкриваються двері до Atziri [1][4].
 
 ---
 
