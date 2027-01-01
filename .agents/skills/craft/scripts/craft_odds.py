@@ -4,11 +4,12 @@ pob4agents 0.3.2 lacks some mods (Critical Hit Chance on most weapons, more Spel
 before 1.0.1, so its own chances are too high on many bases. Weights are community estimates in both: read the result as approximate.
 
 Usage (relative to the craft skill directory):
-  py scripts/craft_odds.py --base "<base>" --ilvl N [--lever "<orb>"] [--omen "<omen>"] [--file item.txt] [--find "<text>"]   # flags of `pob2 craft odds`; --find keeps only mods with that text
+  py scripts/craft_odds.py --base "<base>" --ilvl N [--lever "<orb>"] [--omen "<omen>"] [--file item.txt] [--find "<text>"]   # also --text, --exclude, --quality, --catalyst; any other flag is an error
 """
 
 from __future__ import annotations
 
+import argparse
 import contextlib
 import sqlite3
 import sys
@@ -27,14 +28,15 @@ def plain(text: str) -> str:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    args = sys.argv[1:]
-    find = ""
-    if "--find" in args:
-        i = args.index("--find")
-        find = args[i + 1].lower()
-        del args[i:i + 2]
-    if not args:
-        sys.exit(__doc__)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
+    for flag in ("--base", "--ilvl", "--lever", "--file", "--text", "--quality", "--catalyst"):
+        p.add_argument(flag)
+    for flag in ("--omen", "--exclude"):
+        p.add_argument(flag, action="extend", nargs="+")
+    p.add_argument("--find", default="", help="keep only mods with that text")
+    opts = vars(p.parse_args(sys.argv[1:] or ["--help"]))
+    find = opts.pop("find").lower()
+    args = [x for flag, v in opts.items() if v for one in (v if isinstance(v, list) else [v]) for x in (f"--{flag}", one)]
     try:
         data = pob2.call("craft", "odds", *args, "--outcomes")
     except (pob2.Pob2Error, FileNotFoundError) as e:
