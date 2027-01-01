@@ -3,6 +3,7 @@
 For each item: search the same base, rarity and good mods at >= 90% of the rolls (Magic: never below the tier of the mod), cheapest first. Fewer than MIN_LOTS lots ->
 drop the weakest mod (at most half of them) and search again. A search is priced by its third cheapest lot (the cheapest ones are
 often bait). Fewer mods = worse lots too, so the true price lies between the searches: on different sides of `sell_min_ex` (user/config.json) -> UNCLEAR.
+A Unique is searched by its high rolls (top fifth of the range), then without them if such lots are few; a Normal or Magic base by its ilvl and extra rune socket.
 A lot identical to the item is the user's own listing: shown, not counted.
 A text with a "Listed:" line comes from my_lots.js (the user's own lot, mode "My lots"): its price and age are printed too.
 Lots always keep the currency they are asked in, and live Divine/Chaos rates are printed on the first line.
@@ -42,6 +43,8 @@ MIN_LOTS = 10
 MAX_SEARCHES = 3
 GAP = 5  # seconds between searches: faster runs get the IP blocked for 5 minutes
 KEEP_ILVL = 82
+HIGH_ROLL = 0.8     # part of the range from which a roll of a Unique can raise its price
+THREE_SOCKETS = re.compile(r"^(Body Armours|Two Hand .+|Quarterstaves|Staves|Bows|Crossbows|Talismans)$")  # extra socket = 3rd here, 2nd elsewhere
 JUNK = re.compile(r"per enemy killed|per Enemy Hit|Stun|Light Radius|Duration on you|Attribute Requirements|Thorns|Accuracy", re.I)
 LOCAL_DEFENCE = re.compile(r"^(#% increased|# to) (maximum )?(Armour|Evasion|Energy Shield)( Rating)?( and (Evasion|Energy Shield)( Rating)?)?$")
 LOCAL_WEAPON = re.compile(r"^(Adds # to # (Physical|Fire|Cold|Lightning|Chaos) Damage|#% increased (Physical Damage|Attack Speed))$")
@@ -92,6 +95,21 @@ def tier_floors(text: str) -> dict[str, float]:
     return floors
 
 
+def high_rolls(text: str) -> list[tuple[str, float]]:
+    """(stat, floor) of the near-maximum rolls of a Unique, the highest first; the floor is a tenth of the range below the roll."""
+    found = []
+    for line in re.findall(r"^\{ Unique Modifier[^}]*\}\r?\n((?:[^{\-\r\n].*\r?\n?)+)", text, re.M):
+        for stat in line.splitlines():
+            rolls = [tuple(map(float, x)) for x in re.findall(r"(\d+(?:\.\d+)?)\((\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)\)", stat)]
+            if not rolls or len(rolls) != len(NUM.findall(stat)) or any(lo >= hi for _, lo, hi in rolls):
+                continue  # fixed, negative or reversed values
+            part = sum((v - lo) / (hi - lo) for v, lo, hi in rolls) / len(rolls)
+            if part >= HIGH_ROLL:
+                floor = sum(v - (hi - lo) / 10 for v, lo, hi in rolls) / len(rolls)
+                found.append((part, NUM.sub("#", stat.split(" — ")[0].strip()), round(floor, 2)))
+    return [(s, f) for _, s, f in sorted(found, key=lambda x: -x[0])]
+
+
 def prop(text: str, name: str) -> float | None:
     m = re.search(rf"^{name}: ([\d.]+)(?:-([\d.]+))?", text, re.M)
     return (float(m[1]) + float(m[2] or m[1])) / 2 if m else None
@@ -114,7 +132,8 @@ def plan(text: str) -> dict:
         return {"name": it["names"][0], "skip": "not gear: price it with `trade link` or exchange rates"}
     out = {"name": " / ".join(it["names"]), "keep": None}
     if it["rarity"] == "Unique":
-        return out | {"args": ["--unique", it["names"][0]], "stats": []}
+        args = ["--unique", it["names"][0]] + ([] if re.search(r"^Corrupted\s*$", text, re.M) else ["--uncorrupted"])
+        return out | {"args": args, "stats": high_rolls(text), "unique": True}
     con = sqlite3.connect(POE2BRAIN_DB)
     row = con.execute("select name from base_items where is_live_poe2 = 1 and ? like '%' || name || '%' order by length(name) desc limit 1",
                       (" ".join(it["names"]),)).fetchone()
@@ -126,7 +145,11 @@ def plan(text: str) -> dict:
     if not corrupted:
         args.append("--uncorrupted")
     if it["rarity"] != "Rare" and it["ilvl"]:
-        args += ["--min-ilvl", str(it["ilvl"] - 2)]  # an unfinished item sells as a crafting base
+        args += ["--min-ilvl", str(KEEP_ILVL if it["ilvl"] >= KEEP_ILVL else it["ilvl"] - 2)]  # an unfinished item sells as a crafting base, top tiers start at KEEP_ILVL
+        sockets = re.search(r"^Sockets: (.+)$", text, re.M)
+        count = len(sockets[1].split()) if sockets else 0
+        if count >= (3 if THREE_SOCKETS.match(it["cls"]) else 2):
+            args += ["--min-sockets", str(count)]  # Exceptional
 
     mods = explicit_mods(text)
     quality = re.search(r"^Quality[^:]*: \+(\d+)%", text, re.M)
@@ -164,6 +187,12 @@ def plan(text: str) -> dict:
     return out | {"args": args, "stats": stats}
 
 
+class StatNotFound(RuntimeError):
+    def __init__(self, names: list[str]):
+        super().__init__(f"trade stat not found: {', '.join(names)}")
+        self.names = names
+
+
 def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
     """The CLI matches stat names loosely and may take a neighbour («... found in Map»), so every resolved name is compared."""
     names = [s for s, _ in stats]
@@ -179,14 +208,16 @@ def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
         except ValueError:
             raise RuntimeError((run.stdout + run.stderr).strip()[-300:]) from None
         if data.get("total_matches") is None:  # rate limited: the CLI still returns a link, but no lots
-            raise RuntimeError(data.get("error") or "; ".join(data.get("warnings") or []) or "unknown trade error")
+            error = str(data.get("error") or "; ".join(data.get("warnings") or []) or "unknown trade error")
+            unknown = [s for name, (s, _) in zip(names, stats) if error.startswith("Unrecognized PoE2 trade stat") and f":{name} >=" in error]
+            raise StatNotFound(unknown) if unknown else RuntimeError(error)
         labels = [f["label"] for f in data["resolved_filters"]][-len(stats):] if stats else []
         wrong = [i for i, (s, low) in enumerate(stats) if low is not None and labels[i] != s]
         if not wrong:
             return data
         for i in wrong:
             names[i] = re.sub(r"^#%? ", "", stats[i][0])
-    raise RuntimeError(f"trade stat not found: {', '.join(stats[i][0] for i in wrong)}")
+    raise StatNotFound([stats[i][0] for i in wrong])
 
 
 search.next_at = 0.0
@@ -226,8 +257,14 @@ def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
     def ask(x: dict) -> str:
         return f"{x['price_amount']:g} {x['price_currency']}" if rates else f"{x['price_exalted']:.3g} ex"
 
-    for stats in tries(p["stats"]):
-        data = search(p["args"], stats)
+    for stats in tries(p["stats"])[:MAX_SEARCHES - 1] + [[]] if p.get("unique") and p["stats"] else tries(p["stats"]):
+        try:
+            data = search(p["args"], stats)
+        except StatNotFound as e:
+            if not p.get("unique"):
+                raise
+            rest = price(p | {"stats": [x for x in p["stats"] if x[0] not in e.names]}, rates)
+            return [*rest, f"  high roll not searched, check it by hand: {', '.join(e.names)}"]
         lots = sorted((x for x in data.get("sample_listings") or [] if x.get("price_exalted") is not None), key=lambda x: x["price_exalted"])
         own = [x for x in lots if p.get("lines") and p["lines"] == {re.sub(r" \([^)]*\)$", "", m) for m in x["mods"] if not re.search(r" \((?:implicit|rune|enchant)\)$", m) or m.startswith("Allocates ")}]
         lots = [x for x in lots if x not in own]
