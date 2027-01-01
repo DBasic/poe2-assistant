@@ -30,7 +30,7 @@ description: "Use when the user asks about the trade market (маркет, тр�
 | **Upgrade search** | Slot upgrade, pasted listing, or follow-up filter (e.g. Attack Speed) | 1 → 2 → 3 → 4 → 5 → 6 | HTML card |
 | **Filter link** | «дай фільтр на …»: the user watches and picks lots themselves | Mods to want (author's docs, `user/my-build.md`; own ideas marked `find`) → 3 | Link(s) in plain text: required mods, lots found, lowest price, what not to overpay for |
 | **Sell check** | Item(s) pasted to learn the sale value («на продаж», «скільки вартує», or several items without words) | Only the «Sell check» section | Table with one verdict per item |
-| **My lots** | «перевір мої лоти», «що зі старими лотами», what to reprice or take down | Only the «My lots» section | Table with one verdict per lot older than 2 days |
+| **My lots** | «перевір мої лоти», «що зі старими лотами», what to reprice or take down | Only the «My lots» section | Table with one verdict per lot older than 2 days (app mode: also per younger lot the user asks about) |
 | **Resources** | Buy/compare essences, runes, orbs, omens, uncut gems, catalysts | 1 → 3 (Resources) | Concise plain text (all tiers + alternatives) |
 | **Reward choice** | Runeshape Combinations screenshot, or which reward / rune to take and sell | Fast mode: one `scripts/exchange_price.py` run on the rewards shown that are on the Currency Exchange. Skills, supports, Verisium Pile: just «не на біржі» — no Trade2, no web, no mechanics lookup (a rune's effect only if asked: `poe2 wiki augment`) | Short: one pick per remnant, a price per exchange reward, the currency to sell it for and the order in whole orbs (rank by the `SELL` lines). Prices are not written to any note: `mechanics/runeshapes.md` is generated |
 | **Post-purchase** | User just bought or equipped an item | 1 (refresh snapshot) → 7 | Reconcile numbers before next advice |
@@ -55,13 +55,13 @@ Market value only. Never mention the user's gear, resistances, attributes or bui
 The user's own lots listed more than 2 days ago: a new price or the vendor. Advice only: the user changes prices and takes items out.
 
 - **`Listed` is the time since the last change, not since the first listing.** Checked in game (1.0): the API field `listing.indexed` (UTC) is what the site shows as «listed … ago»; a new price or a move to another cell resets it within minutes, untouched lots in the same tab keep theirs, and some lots reset with neither price nor cell changed (cause unknown). So a lot can be older than shown: say so when the user has just rearranged the tab.
-- **App mode** (the chat has the `[PoE2 Market app]` mark): the app reads the lots, never open a tab for them. `ownLots` in the attached data → skip steps 1–2 and run step 3 on its `file` (nothing to copy or close); name `youngerThan2Days` and `notRead` in the reply when they are not 0. No `ownLots` → ask the user to press `My lots` in the app, and stop. The user gives an account name → save it as `trade_account` in `user/config.json` first.
+- **App mode** (the chat has the `[PoE2 Market app]` mark): the app reads the lots, never open a tab for them. `ownLots` in the attached data → skip steps 1–2 and run step 3 on its `file` (the lots older than 2 days; nothing to copy or close); name `youngerThan2Days` and `notRead` in the reply when they are not 0. No `file` → say that no lot is older than 2 days and offer to check the younger ones. The user asks about all or other lots → take the younger ones from `youngerFile` the same way, in the same table; do not price a lot twice. The user excludes some → copy the other item texts unchanged to one file in the scratchpad and run step 3 on that. No `youngerFile` → only the number of the younger ones is known: say so. No `ownLots` → ask the user to press `My lots` in the app, and stop. The user gives an account name → save it as `trade_account` in `user/config.json` first.
 
 1. `py scripts/sell_check.py --my-lots-link` prints the link (`trade_account` in `user/config.json`; empty → ask the user for the account name with its #number). `preview_open` it with `reuseExistingTab=false`, `open=false` (allowed on the GGG trade site only: the link holds the account name).
    Title «Just a moment...» → wait a few seconds; still there → ask the user to pass the check.
 2. `preview_evaluate` with the full text of `scripts/my_lots.js`. It returns `total`, `younger_skipped` and the old lots, and downloads them as `my-lots.txt` (path in `preview_status` → `downloads`). `old: 0` → report that and stop. `HTTP 429` → rate limit rule in Gotchas.
 3. `py scripts/sell_check.py "<path>"`, with the same rules as step 1 of «Sell check». Copy the file to the scratchpad first: closing the tab deletes it. Then close the tab.
-4. Check each verdict against the printed lots as in step 2 of «Sell check»: the third cheapest price can be far too high. Two days unsold is evidence too: keep the current price only if no equal or better lot is cheaper; otherwise the new price is below the current one.
+4. Check each verdict against the printed lots as in step 2 of «Sell check»: the third cheapest price can be far too high. Two days unsold is evidence too (not for a younger lot): keep the current price only if no equal or better lot is cheaper; otherwise the new price is below the current one.
 5. Verdict, by the realistic quick-sale price:
    - **ВЕНДОР**: below `sell_min_ex`.
    - **НОВА ЦІНА**: one whole number (rates in the script's first line): Exalted below ~1 Chaos, Chaos from there, Divine from ~1 Divine. A value between two whole Divine (1.4) → in Chaos.
@@ -69,7 +69,7 @@ The user's own lots listed more than 2 days ago: a new price or the vendor. Advi
    - `NO PRICE: not gear` (Soul Cores, Fates and the like) → price on the Currency Exchange (Gotchas).
 6. Reply: one table (item, current price, listed for, verdict, new price, short reason), the number of younger lots skipped, lot links of the items to reprice. Say once that these are asking prices.
 
-**Done when:** every lot older than 2 days has exactly one verdict and the skipped lots are counted.
+**Done when:** every lot older than 2 days, and every younger one the user asked about, has exactly one verdict, except those the user excluded; the skipped lots are counted.
 
 ## Process
 
