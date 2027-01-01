@@ -207,6 +207,10 @@ def plan(text: str) -> dict:
     stats += [(f"anoint {n.strip()}", None) for n in re.findall(r"^Allocates (.+)$", text, re.M)]
     out["lines"] = {re.sub(r"\(\d[^)]*\)", "", x) for _, x in affix_lines(text)} or set(re.findall(r"^Allocates .+$", text, re.M))
 
+    if it["rarity"] == "Rare" and not corrupted and it["affixes"]:
+        kinds = [k for k, _, _ in it["affixes"]]
+        free = {k: (2 if it["cls"].startswith("Jewel") else 3) + sum(int(n) for n in re.findall(rf"^([+-]\d) {k} Modifiers? allowed", text, re.M | re.I)) - kinds.count(k) for k in ("prefix", "suffix")}
+        out["open"] = ", ".join(f"{n} {k}" for k, n in free.items() if n > 0)
     tiers = [int(t or 1) for _, _, t in it["affixes"]]
     if not corrupted and (it["ilvl"] or 0) >= KEEP_ILVL:
         top = sum(t <= 2 for t in tiers)
@@ -572,6 +576,8 @@ def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
                 verdict += f" = ~{low / rate:.3g}" + (f"-{high / rate:.3g}" if high > low else "") + f" {currency}"
     if p["keep"]:
         verdict += f" | KEEP candidate ({p['keep']}): only if the build uses this base and mods"
+    if p.get("open"):
+        lines.insert(0, f"  OPEN slots: {p['open']}: a buyer can craft there, a lot without them is no cap")
     if p.get("left_out"):
         lines.insert(0, f"  searched without mods the trade site does not know, check by hand: {', '.join(p['left_out'])}")
     return [f"  => {verdict}", *lines]
@@ -836,6 +842,8 @@ def run_tests() -> int:
 
     site, out, error = price_lots(mixed, (0,))
     check("mods the site does not know: the others get a price", judge(out, error))
+    site, out, error = price_lots([rare("Open", "Life", "Mana"), rare("Full", "Life", "Mana", "Spirit") + "".join('{ Suffix Modifier "Y" (Tier: 1) }\n' * 3)], (0,))
+    check("open slots of a Rare are printed", not error and out.count("OPEN slots: ") == 1 and "OPEN slots: 1 prefix, 3 suffix" in out)
     site, out, error = price_lots(lots(4), (0,), bad=("Ring 2",))
     check("a search refused with 400 costs one item", not error and out.count("=> SELL") == 3 and out.endswith("No price: 2. Ring 2 / Gold Ring\n"))
     site, _, error = price_lots(lots(6), (0,), bad=tuple(lots(6)))
