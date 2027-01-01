@@ -21,6 +21,7 @@ Usage (relative to the market skill directory):
   py scripts/sell_check.py --found=<sell-search.json> <items.txt>  # price the items from the answers the page has saved
   py scripts/sell_check.py --parse <items.txt>   # only show the searches, no network
   py scripts/sell_check.py --my-lots-link        # trade2 page with the user's own lots, for my_lots.js
+  py scripts/sell_check.py --test-live           # one real search: an ordinary stat and one with | in its id; --test cannot see that the site or pob2 changed
   py scripts/sell_check.py --test                # regression test of both routes on a made-up site, no network; the page script needs node
 Exit 1 = rate limit (with the wait) or another trade error; the items not priced are listed.
 """
@@ -49,6 +50,7 @@ from urllib.parse import quote
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "AGENTS.md").exists())
 sys.path.insert(0, str(ROOT / "scripts"))
+import pob2
 from config import CFG, SELL_MIN_EX
 from poe2_status import MOD_HEAD_RE, POE2BRAIN_DB, SNAPSHOT, parse_pasted_item, split_pasted_items
 
@@ -64,10 +66,10 @@ SEARCH_LIMITS = {10: 5, 60: 15, 300: 30, 21600: 300}
 FETCH_LIMITS = {4: 12, 12: 16, 300: 50, 21600: 1000}
 # Not in the headers: the 26th search gets a 429 with nothing but «Retry-After: 600» while they show 25 of 30. Its window is a guess: that wait
 UNLISTED = (25, 600)
-LIMITS_DIR = Path(os.environ.get("POE2BRAIN_CACHE_DIR") or Path.home() / ".cache" / "poe2brain") / "http" / "rate_limits"
-SPENT = LIMITS_DIR.with_name("sell-check-searches.json")  # times of the last searches, for the next run
-RUNNING = LIMITS_DIR.with_name("sell-check-running.json")  # one check at a time: {job, until, why}
-JOB = LIMITS_DIR.with_name("sell-search-job.json")  # the searches given to the page
+LIMITS = pob2.RUNTIME / "cache" / "trade2_ratelimit_intl.json"  # pob2 keeps the last X-Rate-Limit headers here
+SPENT = LIMITS.with_name("sell-check-searches.json")  # times of the last searches, for the next run
+RUNNING = LIMITS.with_name("sell-check-running.json")  # one check at a time: {job, until, why}
+JOB = LIMITS.with_name("sell-search-job.json")  # the searches given to the page
 PAGE_SCRIPT = Path(__file__).with_name("sell_search.js")
 PAGE_LIMITS = {60: 6, 300: 24}  # searches per seconds the page allows itself, for the forecast only
 KEEP_ILVL = 82
@@ -76,16 +78,20 @@ THREE_SOCKETS = re.compile(r"^(Body Armours|Two Hand .+|Quarterstaves|Staves|Bow
 JUNK = re.compile(r"per enemy killed|per Enemy Hit|Stun|Light Radius|Duration on you|Attribute Requirements|Thorns|Accuracy", re.I)
 LOCAL_DEFENCE = re.compile(r"^(#% increased|# to) (maximum )?(Armour|Evasion|Energy Shield)( Rating)?( and (Evasion|Energy Shield)( Rating)?)?$")
 LOCAL_WEAPON = re.compile(r"^(Adds # to # (Physical|Fire|Cold|Lightning|Chaos) Damage|#% increased (Physical Damage|Attack Speed))$")
+# flags of `plan` -> (group, filter, bound) of a Trade2 query
+RANGES = {"--min-ilvl": ("type_filters", "ilvl", "min"), "--max-ilvl": ("type_filters", "ilvl", "max"), "--min-quality": ("type_filters", "quality", "min"),
+          "--min-area-level": ("misc_filters", "area_level", "min"), "--min-sockets": ("equipment_filters", "total_augment_sockets", "min"),
+          **{f"--min-{x}": ("equipment_filters", x, "min") for x in ("dps", "pdps", "edps", "ar", "ev", "es")}}
 NUM = re.compile(r"[+-]?(\d+(?:\.\d+)?)(?:\([^)]*\))?")
 
 
 def trade_league() -> str:
-    """League of the character, SSF as its trade parent: the poe2brain default is softcore, whose prices are wrong for Hardcore."""
+    """League of the character, SSF as its trade parent: the default is softcore, whose prices are wrong for Hardcore."""
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8")) if SNAPSHOT.exists() else {}
     return ((snap.get("character") or {}).get("league") or "Conquerors of Wraeclast").replace("SSF ", "")
 
 
-os.environ.setdefault("POE2BRAIN_LEAGUE", trade_league())  # read by every poe2 command started from here
+os.environ.setdefault("POE2BRAIN_LEAGUE", trade_league())  # read by `poe2 econ`
 
 
 def affix_lines(text: str) -> list[tuple[int, str]]:
@@ -239,29 +245,29 @@ class RateLimited(Unfinished):
 
 
 class Pace:
-    """One rate limit of trade2. poe2brain saves the X-Rate-Limit headers of each answer to a file; their state counts the requests of
-    everybody on this IP. It waits by itself only when one request is left, so the room for others is kept here."""
+    """One rate limit of trade2. pob2 saves the X-Rate-Limit headers of each answer to a file; their state counts the requests of
+    everybody on this IP. It uses a limit up to the end, so the room for others is kept here."""
 
     def __init__(self, policy: str, limits: dict[int, int], unlisted: tuple[int, int] | None = None):
         self.policy = policy
-        self.windows = {("Ip", seconds): (limit, []) for seconds, limit in limits.items()}  # (limit, times of the requests, oldest first)
+        self.windows = {("ip", seconds): (limit, []) for seconds, limit in limits.items()}  # (limit, times of the requests, oldest first)
         if unlisted:
             self.windows["unlisted", unlisted[1]] = (unlisted[0], [])
-        self.seen = self.free_at = 0.0
-        self.blocked = False
+        self.seen = self.free_at = 0.0  # free_at: end of a block by the site
 
     def read(self) -> bool:
         """Take in the newest saved answer, of this run or another one; False = no new one with a state."""
         try:
-            saved = json.loads(next(LIMITS_DIR.glob(f"www.pathofexile.com_{self.policy}_*.json")).read_text(encoding="utf-8"))
-            at, free_at = saved["cached_at"], saved["data"]["available"]
-            states = [((w["rule"], w["seconds"]), w["limit"], w["remaining"]) for w in saved["data"]["windows"] if w["remaining"] is not None]
-        except (StopIteration, OSError, ValueError, KeyError, TypeError):
+            saved = json.loads(LIMITS.read_text(encoding="utf-8"))["policies"][self.policy]
+            at = saved["updatedAtSec"]  # an answer without limits, as a bare 429, changes only retryAfterEpochSec
+            rows = [(rule["rule"], limit, state) for rule in saved["rules"] for limit, state in zip(rule["limits"], rule["states"])]
+            states = [((rule, limit["periodSec"]), limit["maxHits"], max(0, limit["maxHits"] - state["curHits"])) for rule, limit, state in rows]
+            self.free_at = max([saved["retryAfterEpochSec"], *(at + state["activeTimeoutSec"] for _, _, state in rows if state["activeTimeoutSec"])])
+        except (OSError, ValueError, KeyError, TypeError):
             return False
         if at <= self.seen:
             return False
-        self.seen, self.free_at = at, free_at
-        self.blocked = free_at - at > max((key[1] for key, _, left in states if not left), default=0) + 2  # longer than a full window needs
+        self.seen = at
         windows, new = {}, 0
         for key, limit, left in states:
             known = [t for t in self.windows.get(key, (0, []))[1] if t > at - key[1]]
@@ -291,7 +297,7 @@ class Pace:
         return max(0.0, delay)
 
 
-PACES = [Pace("trade-search-request-limit", SEARCH_LIMITS, UNLISTED), Pace("trade-fetch-request-limit", FETCH_LIMITS)]  # a search needs one of each
+PACES = [Pace("search", SEARCH_LIMITS, UNLISTED), Pace("fetch", FETCH_LIMITS)]  # a search needs one of each
 
 
 def load_spent() -> None:
@@ -320,7 +326,7 @@ def wait_turn() -> None:
         delay = max(pace.delay(now, left) for pace in PACES)
         if not delay:
             break
-        if delay > MAX_WAIT or any(pace.blocked and pace.free_at > now for pace in PACES):
+        if delay > MAX_WAIT or any(pace.free_at > now for pace in PACES):
             raise RateLimited(delay)
         if delay > 30:
             print(f"  (pause of {math.ceil(delay)} s: the limits of the trade site)")
@@ -342,99 +348,94 @@ def duration(searches: int, items: int) -> float:
     return now - start
 
 
-def whole_ids(query: dict) -> bool:
-    """The CLI splits a stat id like `enchant.stat_2954116742|16142` (anoints, levels of one skill) into an id and an option, which finds 0 lots: joins them back."""
-    split = [f for group in query.get("stats", []) for f in group["filters"] if (f.get("value") or {}).get("option") is not None and "|" not in f["id"]]
-    for f in split:
-        f["id"] += f"|{f['value'].pop('option')}"
-        if not f["value"]:
-            del f["value"]
-    return bool(split)
+def stat_ids(stat: str) -> list[str]:
+    """Trade ids of a stat by its exact text, [] = the site does not know it. An id may hold a |: `enchant.stat_2954116742|16142` is one
+    anoint. Several ids can share a text (Spirit of an item and of the character), and a mod of the item itself is marked «(Local)»."""
+    if stat not in stat_ids.known:
+        kind, text = ("enchant", f"Allocates {stat[7:]}") if stat.startswith("anoint ") else ("explicit", stat)
+        found = pob2.call("trade", "stats", text, "--all-types", "--limit", "100")["entries"]
+        plain = re.sub(r"[+-]#", "#", text)
+        stat_ids.known[stat] = [x["id"] for x in found if x["groupType"] == kind and re.sub(r"[+-]#", "#", x["text"]) in (plain, f"{plain} (Local)")]
+    return stat_ids.known[stat]
 
 
-# The live search of a query with whole ids, past the CLI; runs in the environment of poe2brain and answers like the CLI
-SEARCH_WHOLE = """
-import json, sys
-import httpx
-from poe2brain.http import TradeRateLimited
-from poe2brain.trade.ranking import eligible
-from poe2brain.trade.trade2_client import Trade2Client
-client, (league, query) = Trade2Client(), json.load(sys.stdin)
-out = {"total_matches": None, "sample_listings": []}
-try:
-    found = client.search({"query": query, "sort": {"price": "asc"}}, league=league)
-    out |= {"total_matches": found.total, "trade_url": found.trade_url}
-    rows = client.fetch(found.result[:10], query_id=found.id, browser_url=found.trade_url)
-    out["sample_listings"] = [{"price_exalted": x.price_exalted, "price_amount": x.price_amount, "price_currency": x.price_currency, "mods": x.mod_lines}
-                              for x in client.parse_listings(rows, league=league) if eligible(x, query)]
-except TradeRateLimited as e:
-    out["retry_after_seconds"] = e.retry_after
-except httpx.HTTPStatusError as e:
-    out["error"] = f"GGG Trade2 rejected query (400): {e.response.text[:300]}" if e.response.status_code == 400 else f"HTTP {e.response.status_code}"
-    out["total_matches"] = None
-except (httpx.HTTPError, OSError) as e:
-    out["error"] = f"Live Trade2 search unavailable ({type(e).__name__})"
-    out["total_matches"] = None
-print(json.dumps(out))
-"""
+stat_ids.known = {}
 
 
-def search(args: list[str], stats: list[tuple[str, float | None]], offline: bool = False) -> dict:
-    """The CLI matches stat names loosely and may take a neighbour («... found in Map»), so every resolved name is compared.
-    `offline`: only the query (`trade2_query`), nothing is sent or kept."""
+def make_query(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
+    """The Trade2 query of a search; its format: docs/trade-filters.md."""
+    if unknown := [s for s, _ in stats if not stat_ids(s)]:
+        raise StatNotFound(unknown)
+    query = {"status": {"option": "securable"}, "stats": [{"type": "and", "filters": []}], "filters": {}}
+
+    def put(group: str, name: str, value: dict) -> None:
+        query["filters"].setdefault(group, {"filters": {}})["filters"].setdefault(name, {}).update(value)
+
+    put("trade_filters", "collapse", {"option": "true"})  # one lot per seller: pob2 adds it to every search, so the page must have it too
+    flags = iter(args)
+    for flag in flags:
+        if flag == "--uncorrupted":
+            put("misc_filters", "corrupted", {"option": "false"})
+        elif flag == "--base":
+            query["type"] = next(flags)
+        elif flag == "--unique":
+            query["name"] = next(flags)
+            put("type_filters", "rarity", {"option": "unique"})
+        elif flag == "--rarity":
+            put("type_filters", "rarity", {"option": next(flags)})
+        else:
+            group, name, bound = RANGES[flag]
+            put(group, name, {bound: json.loads(next(flags))})
+    for stat, low in stats:
+        filters = [{"id": i} if low is None else {"id": i, "value": {"min": low}} for i in stat_ids(stat)]
+        if len(filters) == 1:
+            query["stats"][0]["filters"] += filters
+        else:
+            query["stats"].append({"type": "count", "value": {"min": 1}, "filters": filters})
+    return query
+
+
+def trade_url(search_id: str) -> str:
+    return f"https://www.pathofexile.com/trade2/search/poe2/{quote(trade_league())}/{search_id}"
+
+
+def answer(total: int, url: str, lots: list[tuple[float, str, list[str]]]) -> dict:
+    """What `price` needs of a search; lots: (amount, currency, mods). A lot in a currency without a rate is left out."""
+    return {"total_matches": total, "trade_url": url, "sample_listings": [
+        {"price_exalted": amount * search.rates[currency], "price_amount": amount, "price_currency": currency, "mods": mods}
+        for amount, currency, mods in lots if currency in search.rates]}
+
+
+def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
     key = (*args, *stats)
     if key in search.done:
         if isinstance(search.done[key], Exception):
             raise search.done[key]
         return search.done[key]
-    if search.ended and not offline:
+    if search.ended:
         raise Unfinished(search.ended)
-    names = [s for s, _ in stats]
-    whole = None
-    if not offline and any(low is None or "Level of all" in s for s, low in stats):  # only these can have a split id
-        made = search(args, stats, offline=True)
-        whole = made["trade2_query"]["query"] if made["whole"] else None
-    for _ in range(2):
-        if not offline:
-            wait_turn()
-        cmd = ["uv", "--directory", str(BRAIN), "run", "poe2", "trade", "link", "--sort", "price_asc", *(["--offline"] if offline else ["--fetch-sample", "10"]), "--json", *args]
-        for name, (_, low) in zip(names, stats):
-            cmd += ["-s", name if low is None else f"explicit:{name} >= {low:g}"]
-        if whole:
-            cmd = ["uv", "--directory", str(BRAIN), "run", "python", "-X", "utf8", "-c", SEARCH_WHOLE]
-        run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", **({"input": json.dumps([trade_league(), whole])} if whole else {}))
-        if not offline:
-            for pace in PACES:
-                if not pace.read():
-                    pace.count(time.time())
-            save_spent()
-        try:
-            data = json.loads(run.stdout)
-        except ValueError:
-            raise RuntimeError((run.stdout + run.stderr).strip()[-300:]) from None
-        if data.get("retry_after_seconds"):  # the CLI still returns a link, and the number of lots if only the fetch was refused
-            raise RateLimited(data["retry_after_seconds"])
-        if data.get("trade2_query" if offline else "total_matches") is None:
-            error = str(data.get("error") or "; ".join(data.get("warnings") or []) or "unknown trade error")
-            unknown = [s for name, (s, _) in zip(names, stats) if error.startswith("Unrecognized PoE2 trade stat") and (f":{name} >=" in error or f"'{name}'" in error)]
-            if unknown:
-                raise StatNotFound(unknown)
-            raise (Rejected if "rejected query (400)" in error or "due to complexity" in error else RuntimeError)(error)
-        if offline:
-            data["whole"] = whole_ids(data["trade2_query"]["query"])
-        labels = [s for s, _ in stats] if whole else [f["label"] for f in data["resolved_filters"]][-len(stats):] if stats else []
-        wrong = [i for i, (s, low) in enumerate(stats) if low is not None and labels[i] != s]
-        if not wrong:
-            if not offline:
-                search.done[key] = data
-            return data
-        for i in wrong:
-            names[i] = re.sub(r"^#%? ", "", stats[i][0])
-    raise StatNotFound([stats[i][0] for i in wrong])
+    query = make_query(args, stats)
+    wait_turn()
+    try:
+        data = pob2.call("trade", "search", "--query", json.dumps({"query": query, "sort": {"price": "asc"}}), "--fetch", "10", "--league", trade_league())
+    finally:
+        for pace in PACES:
+            if not pace.read():
+                pace.count(time.time())
+        save_spent()
+    if data.get("total") is None:  # pob2 answers a refusal of the site with a link and no error
+        if data.get("degradedReason") == "rate_limited" or data.get("httpStatus") == 429:
+            raise RateLimited(max(60, max(pace.free_at for pace in PACES) - time.time()))
+        raise (Rejected if data.get("httpStatus") == 400 or data.get("degradedReason") == "guest_complexity_cap" else RuntimeError)(str(data.get("errorMessage") or data.get("degradedReason") or "no answer of the trade site"))
+    if data["queryPayload"]["query"]["stats"] != query["stats"]:
+        raise Rejected("without a login pob2 sends only a simplified search")
+    search.done[key] = answer(data["total"], data["searchUrl"] or data["tradeUrl"], [(x["priceAmount"], x["priceCurrency"], x["mods"]) for x in data["listings"] or []])
+    return search.done[key]
 
 
 search.next_at = 0.0
 search.done = {}
+search.rates = {"exalted": 1.0}  # currency -> Exalted
 search.later = set()  # first search of every item after the current one
 search.ended = ""  # why the page sent no more searches; set = none are sent from here either
 
@@ -472,7 +473,7 @@ def page_item(p: dict, job: dict) -> dict | None:
     queries = []
     for stats in attempts(p):
         try:
-            query = search(p["args"], stats, offline=True)["trade2_query"]["query"]
+            query = make_query(p["args"], stats)
         except StatNotFound as e:
             job["searches"].append([p["args"], stats, None, e.names])
             rest = without(p, e.names)
@@ -497,16 +498,14 @@ def offer_page(plans: list[dict], job_id: str, seconds: float) -> Path:
     return script
 
 
-# Runs in the environment of poe2brain: its own parser, so a lot looks the same on both routes
-PARSE_LOTS = """
-import json, sys
-from poe2brain.trade.ranking import eligible
-from poe2brain.trade.trade2_client import Trade2Client, build_trade_url
-client, (league, found) = Trade2Client(), json.load(sys.stdin)
-rows = [[x for x in client.parse_listings(f["lots"], league=league) if eligible(x, f["query"])] for f in found]
-print(json.dumps([{"total_matches": f["total"], "trade_url": build_trade_url(league, f["id"]), "sample_listings": [
-    {"price_exalted": x.price_exalted, "price_amount": x.price_amount, "price_currency": x.price_currency, "mods": x.mod_lines} for x in r]} for f, r in zip(found, rows)]))
-"""
+def site_mods(item: dict) -> list[str]:
+    """Mod lines of a lot as the site sends it, in the words of pob2: [Physical|Physical] is a link, all but explicit mods are marked."""
+    lines = []
+    for kind in ("enchant", "rune", "implicit", "fractured", "explicit", "desecrated", "crafted"):
+        for mod in item.get(f"{kind}Mods") or []:
+            text = mod if isinstance(mod, str) else str(mod.get("description") or "")
+            lines.append(re.sub(r"\[(?:[^\]|]*\|)?([^\]]*)\]", r"\1", text).strip() + ("" if kind == "explicit" else f" ({kind})"))
+    return list(dict.fromkeys(lines))
 
 
 def take_found(file: Path, job_id: str) -> None:
@@ -515,12 +514,9 @@ def take_found(file: Path, job_id: str) -> None:
     job = json.loads(JOB.read_text(encoding="utf-8")) if JOB.exists() else {}
     if job.get("id") != job_id:
         sys.exit("ERROR: the last searches given to the browser were for other items")
-    run = subprocess.run(["uv", "--directory", str(BRAIN), "run", "python", "-X", "utf8", "-c", PARSE_LOTS], input=json.dumps([trade_league(), found["found"]]),
-                         capture_output=True, text=True, encoding="utf-8")
-    try:
-        answers = json.loads(run.stdout)
-    except ValueError:
-        sys.exit(f"ERROR: {(run.stdout + run.stderr).strip()[-300:]}")
+    answers = [answer(f["total"], trade_url(f["id"]),
+                      [(x["listing"]["price"]["amount"], x["listing"]["price"]["currency"], site_mods(x["item"])) for x in f["lots"]
+                       if x["listing"].get("price") and x["listing"].get("fee") is not None]) for f in found["found"]]
     for args, stats, query, names in job["searches"]:
         key = (*args, *map(tuple, stats))
         if names:
@@ -541,10 +537,11 @@ def take_found(file: Path, job_id: str) -> None:
 
 
 def exalted_rates() -> dict[str, float]:
-    """Exalted per Divine and per Chaos, the dearest first."""
+    """Exalted per Divine and per Chaos, the dearest first; `search` gets the rates of all currencies."""
     run = subprocess.run(["uv", "--directory", str(BRAIN), "run", "poe2", "econ", "rates", "--no-cache", "--json"], capture_output=True, text=True, encoding="utf-8")
     try:
         rates = json.loads(run.stdout)["rates"]
+        search.rates = {c: float(x) for c, x in rates["rates_in_exalted"].items()}
         return {c: float(rates[f"{c}_exalted"]) for c in ("divine", "chaos")}
     except (ValueError, KeyError, TypeError):
         raise RuntimeError(f"no currency rates: {(run.stdout + run.stderr).strip()[-300:]}") from None
@@ -721,8 +718,8 @@ def price_all(plans: list[dict], start: int, rates: dict[str, float] | None, par
 
 
 class FakeSite:
-    """Stands in for the clock and for `subprocess.run`: counts requests as trade2 does and saves the headers as poe2brain does."""
-    SEARCH, FETCH = "trade-search-request-limit", "trade-fetch-request-limit"
+    """Stands in for the clock and for `subprocess.run`: counts requests as trade2 does and saves the headers as pob2 does."""
+    SEARCH, FETCH = "search", "fetch"
 
     def __init__(self, headers: bool = True, others: int = 0, used: tuple[int, int] = (0, 0), refuse: tuple[str, int] | None = None,
                  bare_429: bool = False, block: float = 0, bad: tuple[str, ...] = (), dead: bool = False, search_limits: dict[int, int] = SEARCH_LIMITS):
@@ -734,7 +731,8 @@ class FakeSite:
         count, ago = used
         self.others = [self.start - ago] * count + [self.start + i * 300 / others for i in range(others * 30)]  # searches of the app: before and during
         self.worst, self.refused_at = 0.0, None
-        self.whole = []  # stat ids of the searches made past the CLI
+        self.stats = []  # stat groups of the searches
+        self.policies = {p: {"updatedAtSec": 0, "retryAfterEpochSec": 0, "rules": []} for p in self.limits}
         if count or block:
             self.save(self.SEARCH, block)
 
@@ -743,9 +741,14 @@ class FakeSite:
         return sum(self.now - seconds < t <= self.now for t in times)
 
     def save(self, policy: str, block: float = 0) -> None:
-        windows = [{"rule": "Ip", "seconds": float(s), "limit": n, "remaining": max(0, n - self.used(policy, s))} for s, n in self.limits[policy].items() if s != UNLISTED[1]]
-        data = {"available": self.now + block, "windows": windows if self.headers and not (block and self.bare_429) else []}
-        (LIMITS_DIR / f"www.pathofexile.com_{policy}_0.json").write_text(json.dumps({"cached_at": self.now, "data": data}), encoding="utf-8")
+        saved = self.policies[policy]
+        if block:
+            saved["retryAfterEpochSec"] = self.now + block
+        if self.headers and not (block and self.bare_429):
+            limits = {s: n for s, n in self.limits[policy].items() if s != UNLISTED[1]}
+            saved |= {"updatedAtSec": self.now, "rules": [{"rule": "ip", "limits": [{"maxHits": n, "periodSec": s} for s, n in limits.items()],
+                                                          "states": [{"curHits": self.used(policy, s), "periodSec": s, "activeTimeoutSec": 0} for s in limits]}]}
+        LIMITS.write_text(json.dumps({"policies": self.policies}), encoding="utf-8")
 
     def request(self, policy: str) -> bool:
         self.now += 1
@@ -763,42 +766,31 @@ class FakeSite:
         self.now += seconds
 
     def run(self, cmd: list[str], **_) -> subprocess.CompletedProcess:
+        def reply(**data) -> subprocess.CompletedProcess:
+            return subprocess.CompletedProcess(cmd, 0, json.dumps({"ok": True, **data}), "")
+
         if "rates" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, '{"rates": {"divine_exalted": 300, "chaos_exalted": 20}}', "")
-        if SEARCH_WHOLE in cmd:
-            query = json.loads(_["input"])[1]
-            self.whole += [f["id"] for g in query["stats"] for f in g["filters"]]
-            sent = self.request(self.SEARCH) and self.request(self.FETCH)
-            lot = {"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}
-            return subprocess.CompletedProcess(cmd, 0, json.dumps({"total_matches": 3, "trade_url": "link", "sample_listings": [lot] * 3} if sent else {"retry_after_seconds": 1800}), "")
-        if "-c" in cmd:  # PARSE_LOTS
-            lot = {"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}
-            return subprocess.CompletedProcess(cmd, 0, json.dumps([{"total_matches": f["total"], "trade_url": "link", "sample_listings": [lot] * len(f["lots"])} for f in json.loads(_["input"])[1]]), "")
-        specs = [x for flag, x in zip(cmd, cmd[1:]) if flag == "-s"]
-        if unknown := [x for x in specs if "Unknown" in x]:  # the CLI sees it before it sends anything
-            return subprocess.CompletedProcess(cmd, 1, json.dumps({"error": f"Unrecognized PoE2 trade stat '{unknown[0]}'. Use `search_stats` to find the exact stat."}), "")
-        labels = [x.split(":", 1)[-1].split(" >= ")[0] for x in specs]
-        out = {"total_matches": None, "resolved_filters": [{"label": x} for x in labels], "sample_listings": [], "trade_url": "link"}
-        if "--offline" in cmd:
-            filters = [{"id": "enchant.stat_1", "value": {"option": 7}} if x.startswith("anoint ") else {"id": x, "value": {"min": 1}} for x in labels]
-            return subprocess.CompletedProcess(cmd, 0, json.dumps(out | {"trade2_query": {"query": {"name": cmd[cmd.index("--json") + 2], "stats": [{"type": "and", "filters": filters}]}}}), "")
+            return reply(rates={"divine_exalted": 300, "chaos_exalted": 20, "rates_in_exalted": {"exalted": 1, "divine": 300, "chaos": 20}})
+        if "stats" in cmd:
+            text = cmd[cmd.index("stats") + 1]
+            kind = "enchant" if text.startswith("Allocates ") else "explicit"
+            ids = [] if "Unknown" in text else [f"{kind}.stat_1|7"] if kind == "enchant" else [text, f"{text} 2"] if "Spirit" in text else [text]
+            return reply(entries=[{"id": i, "groupType": kind, "text": text} for i in ids] + [{"id": "x", "groupType": kind, "text": f"{text} in Map"}])
+        query = json.loads(cmd[cmd.index("--query") + 1])["query"]
+        self.stats.append(query["stats"])
+        sent = self.request(self.SEARCH)
         if self.dead:
-            self.request(self.SEARCH)
-            return subprocess.CompletedProcess(cmd, 0, json.dumps(out | {"warnings": ["Live Trade2 search unavailable (ConnectError)"]}), "")
-        if self.bad and {*self.bad} & {*cmd}:
-            self.request(self.SEARCH)
-            return subprocess.CompletedProcess(cmd, 1, json.dumps({"error": "GGG Trade2 rejected query (400): Invalid query"}), "")
-        if self.request(self.SEARCH):
-            out["total_matches"] = 3  # few lots: every item needs all its searches
-            if self.request(self.FETCH):
-                out["sample_listings"] = [{"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}] * 3
-        if self.refused_at:
-            out["retry_after_seconds"] = 1800
-        return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
+            return reply(total=None, degradedReason="http_error", errorMessage="ConnectError")
+        if query.get("name") in self.bad:
+            return reply(total=None, degradedReason="http_error", httpStatus=400, errorMessage="Invalid query")
+        if not (sent and self.request(self.FETCH)):
+            return reply(total=None, degradedReason="rate_limited", httpStatus=429)
+        lot = {"priceAmount": 7, "priceCurrency": "exalted", "mods": ["a mod"]}
+        return reply(total=3, searchUrl=trade_url("q"), listings=[lot] * 3, queryPayload={"query": query})  # few lots: every item needs all its searches
 
 
 def run_tests() -> int:
-    global JOB, LIMITS_DIR, PACES, POE2BRAIN_DB, RUNNING, SELL_MIN_EX, SPENT
+    global JOB, LIMITS, PACES, POE2BRAIN_DB, RUNNING, SELL_MIN_EX, SPENT
     SELL_MIN_EX = 5.0  # not the one of the user: the made-up lots cost 7
     new_paces, failed, real_run = copy.deepcopy(PACES), 0, subprocess.run
 
@@ -813,12 +805,12 @@ def run_tests() -> int:
         mods = [f"{{ Unique Modifier }}\n+{30 + i}(10-{30 + i}) to {x}\n" for i, x in enumerate(("Strength", "Dexterity"))]
         out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
         if not after:
-            for file in LIMITS_DIR.iterdir():
+            for file in LIMITS.parent.iterdir():
                 file.unlink()
         with contextlib.redirect_stdout(out):
             PACES = copy.deepcopy(new_paces)
-            search.next_at, search.done, search.ended = 0.0, {}, ""
-            items = LIMITS_DIR / "items.txt"
+            search.next_at, search.done, search.ended, stat_ids.known = 0.0, {}, "", {}
+            items = LIMITS.with_name("items.txt")
             items.write_text("\n".join(n if "\n" in n else f"Item Class: Rings\nRarity: Unique\n{n}\nGold Ring\n--------\nItem Level: 80\n--------\n{''.join(mods[:rolls[i % len(rolls)]])}" for i, n in enumerate(names)), encoding="utf-8")
             fake = after or FakeSite(**site)
             subprocess.run, time.time, time.sleep, sys.argv = fake.run, lambda: fake.now, fake.sleep, ["sell_check.py", *flags, str(items)]
@@ -833,12 +825,12 @@ def run_tests() -> int:
         return [f"Ring {i}" for i in range(1, count + 1)]
 
     tmp = tempfile.TemporaryDirectory()
-    LIMITS_DIR = Path(tmp.name)
+    LIMITS = Path(tmp.name) / "limits.json"
     bases = tempfile.TemporaryDirectory()
     POE2BRAIN_DB = Path(bases.name) / "bases.db"
     with contextlib.closing(sqlite3.connect(POE2BRAIN_DB)) as con, con:
         con.execute("create table base_items as select 'Gold Ring' as name, 1 as is_live_poe2")
-    SPENT, RUNNING, JOB = (LIMITS_DIR / x for x in ("spent.json", "running.json", "job.json"))
+    SPENT, RUNNING, JOB = (LIMITS.with_name(x) for x in ("spent.json", "running.json", "job.json"))
     site, out, error = price_lots(lots(4), flags=())
     check("a short check keeps one search per GAP", not error and [b - a for a, b in zip(site.sent[site.SEARCH], site.sent[site.SEARCH][1:])] == [GAP] * 11)
     check("a short check prints no forecast", "searches:" not in out)
@@ -873,7 +865,7 @@ def run_tests() -> int:
     check(f"no headers: {(site.now - site.start) / 60:.1f} min, at most {site.worst:.0%}", not error and site.worst <= 0.8)
     for policy in (FakeSite.SEARCH, FakeSite.FETCH):
         site, out, error = price_lots(lots(6), refuse=(policy, 8), bare_429=policy == FakeSite.SEARCH)
-        check(f"429 on a {policy.split('-')[1]}: no more requests, nothing lost",
+        check(f"429 on a {policy}: no more requests, nothing lost",
               site.refused_at == max(map(max, site.sent.values())) and out.count("=> SELL") == 2 and "NO PRICE" not in out
               and "3/6. Ring 3 / Gold Ring\n  => NOT FINISHED" in out and "wait 30 min" in error and "Not priced: Ring 3 / Gold Ring, Ring 4" in error and "--from=3" in error)
     site, _, error = price_lots(lots(3), block=900)
@@ -898,7 +890,9 @@ def run_tests() -> int:
     check("open slots of a Rare are printed", not error and out.count("OPEN slots: ") == 1 and "OPEN slots: 1 prefix, 3 suffix" in out)
     anoint = "Item Class: Amulets\nRarity: Normal\nGold Ring\n--------\nItem Level: 80\n--------\nAllocates Deep Freeze\nAllocates Pure Power\n"
     site, out, error = price_lots([anoint], (0,))
-    check("anoints are searched by whole ids", not error and out.count("=> SELL") == 1 and site.whole == ["enchant.stat_1|7"] * 2 and len(site.sent[site.SEARCH]) == 2)
+    check("anoints are searched by whole ids", not error and out.count("=> SELL") == 1 and site.stats == [[{"type": "and", "filters": [{"id": "enchant.stat_1|7"}]}]] * 2 and len(site.sent[site.SEARCH]) == 2)
+    site, out, error = price_lots([rare("Two ids", "Spirit")], (0,))
+    check("a stat with two ids is searched by either", not error and [len(g["filters"]) for g in site.stats[0]] == [0, 2] and site.stats[0][1]["type"] == "count")
     site, out, error = price_lots([anoint], (0,), refuse=(FakeSite.SEARCH, 1))
     check("  429 there: no more requests", "wait 30 min" in error and len(site.sent[site.SEARCH]) == 1)
     site, out, error = price_lots(lots(4), (0,), bad=("Ring 2",))
@@ -906,9 +900,9 @@ def run_tests() -> int:
     site, _, error = price_lots(lots(6), (0,), bad=tuple(lots(6)))
     check("the site refuses everything: stops at the second item", len(site.sent[site.SEARCH]) == 2 and "--from=2" in error)
     site, _, error = price_lots(lots(6), (0,), dead=True)
-    check("a dead site: stops at the first search", len(site.sent[site.SEARCH]) == 1 and "unavailable" in error and "--from=1" in error)
+    check("a dead site: stops at the first search", len(site.sent[site.SEARCH]) == 1 and "ConnectError" in error and "--from=1" in error)
 
-    found = LIMITS_DIR / "sell-search.json"
+    found = LIMITS.with_name("sell-search.json")
 
     def page(names: list[str], flags: tuple[str, ...] = (), after: FakeSite | None = None, spoil: tuple[str, str] = ("", ""), **web) -> tuple[FakeSite, str, dict]:
         """(site, offer, report of the page) of the first half of the browser route."""
@@ -977,9 +971,26 @@ def run_tests() -> int:
     return 1 if failed else 0
 
 
+def test_live() -> int:
+    """One real search; its lots must carry both mods."""
+    exalted_rates()
+    load_spent()
+    anoint = "anoint Deep Freeze"
+    try:
+        found = search(["--rarity", "rare"], [("# to maximum Life", 10), (anoint, None)])
+    finally:
+        release()
+    lots = [x["mods"] for x in found["sample_listings"]]
+    ok = bool(lots) and "|" in stat_ids(anoint)[0] and all(any("to maximum Life" in m for m in x) and any("Allocates Deep Freeze" in m for m in x) for x in lots)
+    print(f"{'ok' if ok else 'FAIL'}: {found['total_matches']} lots, the first: {' / '.join(lots[0]) if lots else '-'}\n{found['trade_url']}")
+    return 0 if ok else 1
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         sys.exit(run_tests())
+    if sys.argv[1:] == ["--test-live"]:
+        sys.exit(test_live())
     try:
         main()
     except FileNotFoundError as e:  # a new player: say which file is not there yet instead of a traceback

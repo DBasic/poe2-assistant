@@ -42,7 +42,7 @@ globalThis.fetch = async (url, options) => {
     return { ok: false, status: 429, headers: get, text: async () => "Rate limit exceeded" };
   }
   if (site.bad && options?.body?.includes(`"${site.bad}"`)) return { ok: false, status: 400, headers: get, text: async () => "Invalid query" };
-  const lot = (i) => ({ id: `lot${i}`, item: {}, listing: { price: { amount: 7, currency: "exalted" }, fee: 1, account: { name: "SELLER" } } });
+  const lot = (i) => ({ id: `lot${i}`, item: { explicitMods: ["a [Mod|mod]"] }, listing: { price: { amount: 7, currency: "exalted" }, fee: 1, account: { name: "SELLER" } } });
   const answer = kind === "search" ? { id: "q", total: site.total, result: ["a", "b", "c"] } : { result: [lot(1), lot(2), null, lot(3)] };
   return { ok: true, status: 200, headers: get, json: async () => answer };
 };
