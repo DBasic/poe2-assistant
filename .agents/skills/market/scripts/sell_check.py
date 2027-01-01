@@ -549,8 +549,9 @@ class FakeSite:
 
 
 def run_tests() -> int:
-    global LIMITS_DIR, PACES, POE2BRAIN_DB, SPENT
+    global LIMITS_DIR, PACES, POE2BRAIN_DB, SELL_MIN_EX, SPENT
     POE2BRAIN_DB = Path(__file__)  # only has to exist
+    SELL_MIN_EX = 5.0  # not the one of the user: the made-up lots cost 7
     new_paces, failed = copy.deepcopy(PACES), 0
 
     def check(name: str, ok: bool) -> None:
