@@ -110,7 +110,8 @@ PoE2/
 │  ├─ fetch_modifiers.py            poe2db.tw → crafting/modifiers.md + crafting/modifiers/*.md
 │  ├─ build_anoints.py              база poe2brain → crafting/anoints-all.md
 │  ├─ build_runeshapes.py           poe2db.tw + ціни Currency Exchange → mechanics/runeshapes.md
-│  ├─ pob_calc.py                   паралельні розрахунки PoB із кешем (стартує у фоні після снепшота й стеша)
+│  ├─ pob2.py                       єдине місце запуску pob2 (pob4agents): тека стану, обмеження навантаження, помилки
+│  ├─ pob_calc.py                   розрахунки PoB із кешем (стартує у фоні після снепшота й стеша)
 │  ├─ fetch_gems.py                 poe2db.tw → raw/gem-levels.json (сам оновлюється з advice_facts.py)
 │  ├─ ninja_fetch.js                знімає персонажа з poe.ninja у браузері → ninja-*.json
 │  ├─ mobalytics_fetch.js           знімає дані гайду зі сторінки Mobalytics → mobalytics-*.json
