@@ -44,7 +44,9 @@ PoE2/
 │  └─ scripts/                      скрипти скіла market (відносні шляхи, не прив'язані до розташування теки)
 │     ├─ render_market.py           user/character/market.json → market.html (картка для html_render); --app → cards/app/<id>.json (картка для застосунку PoE2 Market); --test — перевірка
 │     ├─ market_budget.py           ліквідний бюджет зі stash.json за живим курсом + валюти пошуку
-│     ├─ sell_check.py              ціна швидкого продажу вставлених предметів
+│     ├─ sell_check.py              ціна швидкого продажу вставлених предметів; довгу перевірку пропонує браузеру з входом
+│     ├─ sell_search.js             пошуки довгої перевірки у вкладці трейду з входом → sell-search.json (sell_check.py вписує в нього пошуки)
+│     ├─ sell_search_test.js        вигаданий трейд для перевірки sell_search.js у node, його запускає sell_check.py --test
 │     ├─ exchange_price.py          погодинні ціни Currency Exchange (руни, Alloy, валюта)
 │     └─ my_lots.js                 власні лоти, старші за 2 дні, з трейду в браузері → my-lots.txt для sell_check.py
 ├─ .agents/skills/setup/SKILL.md   скіл setup: профіль, перший снепшот, білд, новий персонаж
@@ -145,7 +147,7 @@ PoE2/
 | `py scripts/build_atlas_page.py` | `artifacts/atlas/index.src.html` → `index.html` (не в git). Правити лише `index.src.html`: іконки — плейсхолдери, білди Genesis Tree — масив `builds`, граф — `genesis.json`. Після збірки оновити опубліковану копію, якщо вона є в `user/my-build.md` |
 | `py scripts/identify_stash.py --test` | перевіряє розпізнавання на `data/stash-icons/fixtures/` |
 | `py .agents/skills/market/scripts/render_market.py --test [тека]` | перевіряє картку маркету на `fixtures/` і прикладі з `comparison.md`; з текою ще й записує туди картки, щоб подивитися |
-| `py .agents/skills/market/scripts/sell_check.py --test` | перевіряє темп пошуків `sell_check.py` на вигаданому сайті, без мережі |
+| `py .agents/skills/market/scripts/sell_check.py --test` | перевіряє темп і результат `sell_check.py` без входу та через браузер (`sell_search.js`, потрібен node) на вигаданому сайті, без мережі |
 | `py scripts/identify_stash.py --fetch` | завантажує іконки зі списку `data/stash-icons/static.json` |
 | `py scripts/identify_stash.py --harvest-glyphs` | перебудовує шаблони цифр (`glyphs.json`) зі скриншотів у `fixtures/` |
 | `py scripts/identify_stash.py --cut-icons "<ряд.png>" "A,B"` | річ перейменували або змінили їй іконку, а `static.json` ще старий: додати назву в `renames.json` і вирізати іконки зі скриншота одного ряду (зліва направо) |

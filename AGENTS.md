@@ -65,7 +65,7 @@ Refresh only in these two cases; otherwise advise from the current snapshot, eve
 
 <important if="a step needs `preview_*` or `html_render` and this session has no T3 Code tools">
 Use another browser tool the agent has; with none, the user does the click work, you do the rest:
-- Page script (`ninja_fetch.js`, `mobalytics_fetch.js`, `my_lots.js`): put its text on the clipboard (`Get-Content -Raw -Encoding utf8 <file> | Set-Clipboard`), give the link, ask to press `F12` → Console, paste (Chrome first wants `allow pasting` typed), Enter. The file lands in Downloads.
+- Page script (`ninja_fetch.js`, `mobalytics_fetch.js`, `my_lots.js`, the `sell-search.js` that `sell_check.py` writes): put its text on the clipboard (`Get-Content -Raw -Encoding utf8 <file> | Set-Clipboard`), give the link, ask to press `F12` → Console, paste (Chrome first wants `allow pasting` typed), Enter. The file lands in Downloads.
 - Card: run the skill's render, then `Start-Process` on the HTML file; skip the measuring copy.
 - Tabs with lots: give the links instead.
 </important>
