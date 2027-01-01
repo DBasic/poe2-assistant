@@ -7,26 +7,33 @@ A Unique is searched by its high rolls (top fifth of the range), then without th
 A lot identical to the item is the user's own listing: shown, not counted.
 A text with a "Listed:" line comes from my_lots.js (the user's own lot, mode "My lots"): its price and age are printed too.
 Lots always keep the currency they are asked in, and live Divine/Chaos rates are printed on the first line.
-Searches run one by one on purpose: trade2 limits requests per IP, parallel runs only fail.
+Searches run one by one on purpose: trade2 limits requests per IP, parallel runs only fail. The pace follows the site's own limits
+(class Pace) and leaves a fifth of each to the app and the user, so a long check pauses; the same search is never sent twice.
 
 Usage (relative to the market skill directory):
   py scripts/sell_check.py <items.txt>
   py scripts/sell_check.py --from=5 <items.txt>  # go on from item 5 after a rate limit
   py scripts/sell_check.py --parse <items.txt>   # only show the searches, no network
   py scripts/sell_check.py --my-lots-link        # trade2 page with the user's own lots, for my_lots.js
-Exit 1 = rate limit or another trade error; the items not priced are listed.
+  py scripts/sell_check.py --test                # regression test of the pace on a made-up site, no network
+Exit 1 = rate limit (with the wait) or another trade error; the items not priced are listed.
 """
 
 from __future__ import annotations
 
 import base64
+import contextlib
+import copy
 import gzip
+import io
 import json
+import math
 import os
 import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,7 +48,16 @@ BRAIN = ROOT / "soft" / "poe2brain"
 GOOD_TIER = 4       # weaker mods of a Rare do not make its price
 MIN_LOTS = 10
 MAX_SEARCHES = 3
-GAP = 5  # seconds between searches: faster runs get the IP blocked for 5 minutes
+GAP = 5  # least seconds between searches
+RESERVE = 0.2  # share of every limit left to the app and the user: they search from the same IP
+MAX_WAIT = 660  # a longer pause ends the check: only the windows of hours need it
+# Requests per seconds without a login, until an answer with headers tells the real ones
+SEARCH_LIMITS = {10: 5, 60: 15, 300: 30, 21600: 300}
+FETCH_LIMITS = {4: 12, 12: 16, 300: 50, 21600: 1000}
+# Not in the headers: the 26th search gets a 429 with nothing but «Retry-After: 600» while they show 25 of 30. Its window is a guess: that wait
+UNLISTED = (25, 600)
+LIMITS_DIR = Path(os.environ.get("POE2BRAIN_CACHE_DIR") or Path.home() / ".cache" / "poe2brain") / "http" / "rate_limits"
+SPENT = LIMITS_DIR.with_name("sell-check-searches.json")  # times of the last searches, for the next run
 KEEP_ILVL = 82
 HIGH_ROLL = 0.8     # part of the range from which a roll of a Unique can raise its price
 THREE_SOCKETS = re.compile(r"^(Body Armours|Two Hand .+|Quarterstaves|Staves|Bows|Crossbows|Talismans)$")  # extra socket = 3rd here, 2nd elsewhere
@@ -193,27 +209,141 @@ class StatNotFound(RuntimeError):
         self.names = names
 
 
+class RateLimited(RuntimeError):
+    def __init__(self, seconds: float):
+        super().__init__(f"rate limit of the trade site, wait {math.ceil(seconds / 60)} min")
+
+
+class Pace:
+    """One rate limit of trade2. poe2brain saves the X-Rate-Limit headers of each answer to a file; their state counts the requests of
+    everybody on this IP. It waits by itself only when one request is left, so the room for others is kept here."""
+
+    def __init__(self, policy: str, limits: dict[int, int], unlisted: tuple[int, int] | None = None):
+        self.policy = policy
+        self.windows = {("Ip", seconds): (limit, []) for seconds, limit in limits.items()}  # (limit, times of the requests, oldest first)
+        if unlisted:
+            self.windows["unlisted", unlisted[1]] = (unlisted[0], [])
+        self.seen = self.free_at = 0.0
+        self.blocked = False
+
+    def read(self) -> bool:
+        """Take in the newest saved answer, of this run or another one; False = no new one with a state."""
+        try:
+            saved = json.loads(next(LIMITS_DIR.glob(f"www.pathofexile.com_{self.policy}_*.json")).read_text(encoding="utf-8"))
+            at, free_at = saved["cached_at"], saved["data"]["available"]
+            states = [((w["rule"], w["seconds"]), w["limit"], w["remaining"]) for w in saved["data"]["windows"] if w["remaining"] is not None]
+        except (StopIteration, OSError, ValueError, KeyError, TypeError):
+            return False
+        if at <= self.seen:
+            return False
+        self.seen, self.free_at = at, free_at
+        self.blocked = free_at - at > max((key[1] for key, _, left in states if not left), default=0) + 2  # longer than a full window needs
+        windows, new = {}, 0
+        for key, limit, left in states:
+            known = [t for t in self.windows.get(key, (0, []))[1] if t > at - key[1]]
+            used = limit - left
+            windows[key] = (limit, known[max(0, len(known) - used):] + [at] * (used - len(known)))  # requests of others: as late as possible
+            if key[1] <= MAX_WAIT:
+                new = max(new, used - len(known))
+        if windows:
+            self.windows = windows | {key: (limit, times + [at] * new) for key, (limit, times) in self.windows.items() if key[0] == "unlisted"}
+        return bool(windows)
+
+    def count(self, now: float) -> None:
+        for _, times in self.windows.values():
+            times.append(now)
+
+    def delay(self, now: float) -> float:
+        """Seconds until one more request leaves the reserve untouched. The last 40% of our share are spread over the rest of the window:
+        during one long pause the requests of others would stay unseen. Shorter windows are over too soon for that, in longer ones it takes hours."""
+        delay = self.free_at - now
+        for (_, seconds), (limit, times) in self.windows.items():
+            ours = max(1, limit - max(2, math.ceil(limit * RESERVE)))
+            live = [t for t in times if t > now - seconds]
+            if len(live) >= ours:
+                delay = max(delay, live[-ours] + seconds + 1 - now)
+            elif len(live) >= ours * 0.6 and 60 < seconds <= MAX_WAIT:
+                delay = max(delay, live[-1] + (live[0] + seconds - live[-1]) / (ours - len(live) + 1) - now)
+        return max(0.0, delay)
+
+
+PACES = [Pace("trade-search-request-limit", SEARCH_LIMITS, UNLISTED), Pace("trade-fetch-request-limit", FETCH_LIMITS)]  # a search needs one of each
+
+
+def load_spent() -> None:
+    """The searches of earlier runs; the headers do not show all of them."""
+    with contextlib.suppress(OSError, ValueError):
+        times = json.loads(SPENT.read_text(encoding="utf-8"))
+        for _, known in PACES[0].windows.values():
+            known[:] = times
+
+
+def save_spent() -> None:
+    _, times = PACES[0].windows["unlisted", UNLISTED[1]]
+    with contextlib.suppress(OSError):
+        SPENT.write_text(json.dumps(times[-UNLISTED[0]:]), encoding="utf-8")
+
+
+def wait_turn() -> None:
+    """Returns when a search may go; RateLimited if the site blocks the IP or the wait is too long."""
+    time.sleep(max(0.0, search.next_at - time.time()))
+    while True:
+        for pace in PACES:
+            pace.read()
+        now = time.time()
+        delay = max(pace.delay(now) for pace in PACES)
+        if not delay:
+            break
+        if delay > MAX_WAIT or any(pace.blocked and pace.free_at > now for pace in PACES):
+            raise RateLimited(delay)
+        if delay > 30:
+            print(f"  (pause of {math.ceil(delay)} s: the limits of the trade site)")
+        time.sleep(delay)
+    search.next_at = now + GAP
+
+
+def duration(searches: int) -> float:
+    """Seconds for that many searches if nobody else uses the limits."""
+    paces = copy.deepcopy(PACES)
+    start = now = time.time()
+    for _ in range(searches):
+        now += max(pace.delay(now) for pace in paces)
+        for pace in paces:
+            pace.count(now)
+        now += GAP
+    return now - start
+
+
 def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
     """The CLI matches stat names loosely and may take a neighbour («... found in Map»), so every resolved name is compared."""
+    key = (*args, *stats)
+    if key in search.done:
+        return search.done[key]
     names = [s for s, _ in stats]
     for _ in range(2):
-        time.sleep(max(0.0, search.next_at - time.monotonic()))
-        search.next_at = time.monotonic() + GAP
+        wait_turn()
         cmd = ["uv", "--directory", str(BRAIN), "run", "poe2", "trade", "link", "--sort", "price_asc", "--fetch-sample", "10", "--json", *args]
         for name, (_, low) in zip(names, stats):
             cmd += ["-s", name if low is None else f"explicit:{name} >= {low:g}"]
         run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+        for pace in PACES:
+            if not pace.read():
+                pace.count(time.time())
+        save_spent()
         try:
             data = json.loads(run.stdout)
         except ValueError:
             raise RuntimeError((run.stdout + run.stderr).strip()[-300:]) from None
-        if data.get("total_matches") is None:  # rate limited: the CLI still returns a link, but no lots
+        if data.get("retry_after_seconds"):  # the CLI still returns a link, and the number of lots if only the fetch was refused
+            raise RateLimited(data["retry_after_seconds"])
+        if data.get("total_matches") is None:
             error = str(data.get("error") or "; ".join(data.get("warnings") or []) or "unknown trade error")
             unknown = [s for name, (s, _) in zip(names, stats) if error.startswith("Unrecognized PoE2 trade stat") and f":{name} >=" in error]
             raise StatNotFound(unknown) if unknown else RuntimeError(error)
         labels = [f["label"] for f in data["resolved_filters"]][-len(stats):] if stats else []
         wrong = [i for i, (s, low) in enumerate(stats) if low is not None and labels[i] != s]
         if not wrong:
+            search.done[key] = data
             return data
         for i in wrong:
             names[i] = re.sub(r"^#%? ", "", stats[i][0])
@@ -221,6 +351,7 @@ def search(args: list[str], stats: list[tuple[str, float | None]]) -> dict:
 
 
 search.next_at = 0.0
+search.done = {}
 
 
 def exalted_rates() -> dict[str, float]:
@@ -250,6 +381,11 @@ def tries(stats: list) -> list[list]:
     return [stats[:n] for n in range(len(stats), len(stats) // 2 - 1, -1) if n or not stats][:MAX_SEARCHES]
 
 
+def attempts(p: dict) -> list[list]:
+    """Stat filters of each search of an item, in order; the last ones are needed only when lots are few."""
+    return tries(p["stats"])[:MAX_SEARCHES - 1] + [[]] if p.get("unique") and p["stats"] else tries(p["stats"])
+
+
 def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
     """`rates` (exalted_rates): live Divine/Chaos rates for showing lots and verdicts in listing currencies."""
     lines, asked = [], []
@@ -257,7 +393,7 @@ def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
     def ask(x: dict) -> str:
         return f"{x['price_amount']:g} {x['price_currency']}" if rates else f"{x['price_exalted']:.3g} ex"
 
-    for stats in tries(p["stats"])[:MAX_SEARCHES - 1] + [[]] if p.get("unique") and p["stats"] else tries(p["stats"]):
+    for stats in attempts(p):
         try:
             data = search(p["args"], stats)
         except StatNotFound as e:
@@ -265,6 +401,10 @@ def price(p: dict, rates: dict[str, float] | None = None) -> list[str]:
                 raise
             rest = price(p | {"stats": [x for x in p["stats"] if x[0] not in e.names]}, rates)
             return [*rest, f"  high roll not searched, check it by hand: {', '.join(e.names)}"]
+        except RateLimited as e:
+            if lines:
+                e.add_note("\n".join(["  => NOT FINISHED, found so far:", *lines]))
+            raise
         lots = sorted((x for x in data.get("sample_listings") or [] if x.get("price_exalted") is not None), key=lambda x: x["price_exalted"])
         own = [x for x in lots if p.get("lines") and p["lines"] == {re.sub(r" \([^)]*\)$", "", m) for m in x["mods"] if not re.search(r" \((?:implicit|rune|enchant)\)$", m) or m.startswith("Allocates ")}]
         lots = [x for x in lots if x not in own]
@@ -305,7 +445,7 @@ def my_lots_link() -> str:
 
 
 def main() -> None:
-    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)  # an agent reads the lots while the check runs
     if "--my-lots-link" in sys.argv:
         print(my_lots_link())
         return
@@ -327,20 +467,159 @@ def main() -> None:
         except RuntimeError as e:
             sys.exit(f"ERROR: {e}")
         print("; ".join(f"1 {c} = {r:.4g} ex" for c, r in rates.items()))
+        todo = [[(*p["args"], *stats) for stats in attempts(p)] for p in plans[start - 1:] if "skip" not in p]
+        low, high = len({x[0] for x in todo}), len({key for x in todo for key in x})
+        load_spent()
+        for pace in PACES:
+            pace.read()
+        if high * GAP > 60:
+            print(f"{len(plans) - start + 1} items, {low}-{high} searches: {math.ceil(duration(low) / 60)}-{math.ceil(duration(high) / 60)} min, "
+                  "longer if the app or the user searches too")
     for i, p in list(enumerate(plans))[start - 1:]:
-        print(f"{i + 1}. {p['name']}" + (f" | now {p['own']}" if p["own"] else ""))
+        print(f"{i + 1}/{len(plans)}. {p['name']}" + (f" | now {p['own']}" if p["own"] else ""))
         if "skip" in p:
             print(f"  => NO PRICE: {p['skip']}")
         elif parse_only:
             print(f"  {' '.join(p['args'])} | {p['stats']} | own: {p.get('lines')} | keep: {p['keep']}")
         else:
             try:
-                print("\n".join(price(p, rates)), flush=True)
+                print("\n".join(price(p, rates)))
             except RuntimeError as e:
+                for found in getattr(e, "__notes__", []):
+                    print(found)
                 sys.exit(f"ERROR: {e}\nNot priced: {', '.join(x['name'] for x in plans[i:])}. Go on later with --from={i + 1}")
 
 
+class FakeSite:
+    """Stands in for the clock and for `subprocess.run`: counts requests as trade2 does and saves the headers as poe2brain does."""
+    SEARCH, FETCH = "trade-search-request-limit", "trade-fetch-request-limit"
+
+    def __init__(self, headers: bool = True, others: int = 0, used: tuple[int, int] = (0, 0), refuse: tuple[str, int] | None = None,
+                 bare_429: bool = False, block: float = 0, search_limits: dict[int, int] = SEARCH_LIMITS):
+        self.now = self.start = 1e9
+        self.headers, self.refuse, self.bare_429 = headers, refuse, bare_429  # refuse: 429 for the n-th request of a policy, bare: with Retry-After only
+        self.limits = {self.SEARCH: search_limits | {UNLISTED[1]: UNLISTED[0]}, self.FETCH: FETCH_LIMITS}
+        self.sent = {self.SEARCH: [], self.FETCH: []}
+        count, ago = used
+        self.others = [self.start - ago] * count + [self.start + i * 300 / others for i in range(others * 30)]  # searches of the app: before and during
+        self.worst, self.refused_at = 0.0, None
+        if count or block:
+            self.save(self.SEARCH, block)
+
+    def used(self, policy: str, seconds: int) -> int:
+        times = self.sent[policy] + (self.others if policy == self.SEARCH else [])
+        return sum(self.now - seconds < t <= self.now for t in times)
+
+    def save(self, policy: str, block: float = 0) -> None:
+        windows = [{"rule": "Ip", "seconds": float(s), "limit": n, "remaining": max(0, n - self.used(policy, s))} for s, n in self.limits[policy].items() if s != UNLISTED[1]]
+        data = {"available": self.now + block, "windows": windows if self.headers and not (block and self.bare_429) else []}
+        (LIMITS_DIR / f"www.pathofexile.com_{policy}_0.json").write_text(json.dumps({"cached_at": self.now, "data": data}), encoding="utf-8")
+
+    def request(self, policy: str) -> bool:
+        self.now += 1
+        self.sent[policy].append(self.now)
+        self.worst = max([self.worst, *(self.used(policy, s) / n for s, n in self.limits[policy].items())])
+        if self.worst > 1 or self.refuse == (policy, len(self.sent[policy])):
+            self.refused_at = self.refused_at or self.now
+            self.save(policy, 1800)
+            return False
+        if self.headers:
+            self.save(policy)
+        return True
+
+    def sleep(self, seconds: float) -> None:
+        self.now += seconds
+
+    def run(self, cmd: list[str], **_) -> subprocess.CompletedProcess:
+        if "rates" in cmd:
+            return subprocess.CompletedProcess(cmd, 0, '{"rates": {"divine_exalted": 300, "chaos_exalted": 20}}', "")
+        labels = [x.split(":", 1)[1].split(" >= ")[0] for flag, x in zip(cmd, cmd[1:]) if flag == "-s"]
+        out = {"total_matches": None, "resolved_filters": [{"label": x} for x in labels], "sample_listings": [], "trade_url": "link"}
+        if self.request(self.SEARCH):
+            out["total_matches"] = 3  # few lots: every item needs all its searches
+            if self.request(self.FETCH):
+                out["sample_listings"] = [{"price_exalted": 7, "price_amount": 7, "price_currency": "exalted", "mods": ["a mod"]}] * 3
+        if self.refused_at:
+            out["retry_after_seconds"] = 1800
+        return subprocess.CompletedProcess(cmd, 0, json.dumps(out), "")
+
+
+def run_tests() -> int:
+    global LIMITS_DIR, PACES, POE2BRAIN_DB, SPENT
+    POE2BRAIN_DB = Path(__file__)  # only has to exist
+    new_paces, failed = copy.deepcopy(PACES), 0
+
+    def check(name: str, ok: bool) -> None:
+        nonlocal failed
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {name}")
+
+    def price_lots(names: list[str], rolls: int = 2, after: FakeSite | None = None, **site) -> tuple[FakeSite, str, str]:
+        """(site, printed text, error) of a check of Uniques; 2 high rolls = 3 searches each, none = 1. `after`: a second run on the same site."""
+        global PACES
+        mods = "".join(f"{{ Unique Modifier }}\n+{30 + i}(10-{30 + i}) to {x}\n" for i, x in enumerate(("Strength", "Dexterity")[:rolls]))
+        out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8")
+        if not after:
+            for file in LIMITS_DIR.iterdir():
+                file.unlink()
+        with contextlib.redirect_stdout(out):
+            PACES = copy.deepcopy(new_paces)
+            search.next_at, search.done = 0.0, {}
+            items = LIMITS_DIR / "items.txt"
+            items.write_text("\n".join(f"Item Class: Rings\nRarity: Unique\n{n}\nGold Ring\n--------\nItem Level: 80\n--------\n{mods}" for n in names), encoding="utf-8")
+            fake = after or FakeSite(**site)
+            subprocess.run, time.time, time.sleep, sys.argv = fake.run, lambda: fake.now, fake.sleep, ["sell_check.py", str(items)]
+            error = ""
+            try:
+                main()
+            except SystemExit as e:
+                error = str(e)
+        return fake, out.buffer.getvalue().decode("utf-8").replace("\r", ""), error
+
+    def lots(count: int) -> list[str]:
+        return [f"Ring {i}" for i in range(1, count + 1)]
+
+    tmp = tempfile.TemporaryDirectory()
+    LIMITS_DIR, SPENT = Path(tmp.name), Path(tmp.name) / "spent.json"
+    site, out, error = price_lots(lots(4))
+    check("a short check keeps one search per GAP", not error and [b - a for a, b in zip(site.sent[site.SEARCH], site.sent[site.SEARCH][1:])] == [GAP] * 11)
+    check("a short check prints no forecast", "searches:" not in out)
+    for count in (10, 30, 50):
+        site, out, error = price_lots(lots(count))
+        check(f"{count} lots: {count * 3} searches in {(site.now - site.start) / 60:.1f} min, at most {site.worst:.0%} of a limit",
+              not error and len(site.sent[site.SEARCH]) == count * 3 and out.count("=> SELL") == count and site.worst <= 0.8)
+    forecast = re.match(r"1 divine.*\n50 items, 50-150 searches: \d+-(\d+) min", out)
+    check("a long check starts with a true forecast", forecast is not None and abs(int(forecast[1]) - (site.now - site.start) / 60) < 3)
+    site, _, error = price_lots(lots(10), search_limits=SEARCH_LIMITS | {300: 10})
+    check(f"headers stricter than the defaults: at most {site.worst:.0%}", not error and site.worst <= 0.8)
+    site, _, _ = price_lots(lots(6))
+    price_lots(lots(6), after=site)  # the first searches have already left the window of 5 minutes in the headers
+    check(f"two runs in a row: at most {site.worst:.0%}", len(site.sent[site.SEARCH]) == 36 and site.worst <= 0.8)
+    site, _, error = price_lots(lots(50), others=2)
+    check(f"others on the same limits: at most {site.worst:.0%}", not error and site.worst <= 0.9)
+    site, out, error = price_lots(lots(3), used=(19, 200))
+    check("nearly full window: waits for room", not error and "pause of" in out and site.worst <= 0.8)
+    site, _, error = price_lots(lots(1), used=(290, 400))
+    check("full window of hours: stops, sends nothing", not site.sent[site.SEARCH] and "wait " in error)
+    site, _, error = price_lots(lots(50), headers=False)
+    check(f"no headers: {(site.now - site.start) / 60:.1f} min, at most {site.worst:.0%}", not error and site.worst <= 0.8)
+    for policy in (FakeSite.SEARCH, FakeSite.FETCH):
+        site, out, error = price_lots(lots(6), refuse=(policy, 8), bare_429=policy == FakeSite.SEARCH)
+        check(f"429 on a {policy.split('-')[1]}: no more requests, nothing lost",
+              site.refused_at == max(map(max, site.sent.values())) and out.count("=> SELL") == 2 and "NO PRICE" not in out
+              and "3/6. Ring 3 / Gold Ring\n  => NOT FINISHED" in out and "wait 30 min" in error and "Not priced: Ring 3 / Gold Ring, Ring 4" in error and "--from=3" in error)
+    site, _, error = price_lots(lots(3), block=900)
+    check("a block in the saved state: sends nothing", not site.sent[site.SEARCH] and "wait 15 min" in error and "--from=1" in error)
+    site, out, error = price_lots(["Ring 1", "Ring 2", "Ring 1"], rolls=0)
+    check("equal items cost one search", not error and len(site.sent[site.SEARCH]) == 2 and out.count("=> SELL") == 3)
+    tmp.cleanup()
+    print(f"{failed} failed" if failed else "all pass")
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--test"]:
+        sys.exit(run_tests())
     try:
         main()
     except FileNotFoundError as e:  # a new player: say which file is not there yet instead of a traceback

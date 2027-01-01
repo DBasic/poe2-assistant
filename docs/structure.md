@@ -145,6 +145,7 @@ PoE2/
 | `py scripts/build_atlas_page.py` | `artifacts/atlas/index.src.html` → `index.html` (не в git). Правити лише `index.src.html`: іконки — плейсхолдери, білди Genesis Tree — масив `builds`, граф — `genesis.json`. Після збірки оновити опубліковану копію, якщо вона є в `user/my-build.md` |
 | `py scripts/identify_stash.py --test` | перевіряє розпізнавання на `data/stash-icons/fixtures/` |
 | `py .agents/skills/market/scripts/render_market.py --test [тека]` | перевіряє картку маркету на `fixtures/` і прикладі з `comparison.md`; з текою ще й записує туди картки, щоб подивитися |
+| `py .agents/skills/market/scripts/sell_check.py --test` | перевіряє темп пошуків `sell_check.py` на вигаданому сайті, без мережі |
 | `py scripts/identify_stash.py --fetch` | завантажує іконки зі списку `data/stash-icons/static.json` |
 | `py scripts/identify_stash.py --harvest-glyphs` | перебудовує шаблони цифр (`glyphs.json`) зі скриншотів у `fixtures/` |
 | `py scripts/identify_stash.py --cut-icons "<ряд.png>" "A,B"` | річ перейменували або змінили їй іконку, а `static.json` ще старий: додати назву в `renames.json` і вирізати іконки зі скриншота одного ряду (зліва направо) |
