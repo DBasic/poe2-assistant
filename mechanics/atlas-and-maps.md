@@ -34,6 +34,11 @@ updated: "2026-12-25"
 - Doryani `Stitch the Flesh` додає ревайв, максимум 6 ([патч 1.0.0](https://pathofexile2.com/community/post/683)).
 - **T16** (area level 80) сам не падає: його дає лише Vaal Orb на T15, і то з шансом, бо корапт може й знизити тір або змінити моди. Або готовий із трейду ([poe2db](https://poe2db.tw/us/Waystones), [гайд 1.0](https://guides.craftman.dev/poe2/1.0/knowledge/waystone-and-tablet-crafting/)). Точні шанси для 1.0 не перевірено.
 - Корапчений Waystone може мати до **8 модів**: один із наслідків корапту додає 0–4 моди, «up to 8 modifiers» ([poe2wiki: Waystone](https://www.poe2wiki.net/wiki/Waystone)). Для Corrupted Nexus потрібен Waystone з **4+ модами** ([poe2db: Corrupted Nexus](https://poe2db.tw/us/Corrupted_Nexus)).
+- **Кожен мод Waystone має свою нагороду** (T11–T15, [exiledb, 1.0.1](https://exiledb.com/mods/waystones), збігається з `poe2brain`); на лоті видно лише суму:
+  - Monster Rarity: Monster Damage 25%, Monster Life 23%, Break Armour 19%, Armoured і reduced Extra Damage from Critical Hits по 18%.
+  - Monster Effectiveness: Extra Fire і Enfeeble по 16%, Ignited Ground 15%, Bleeding, Stun Buildup, Stun/Ailment Threshold по 13%.
+  - Item Rarity: Penetration 16%, less Recovery Rate і Extra Chaos по 15%, Extra Cold і Monster Elemental Resistances по 14%. Pack Size: −max Resistances 10%, Critical Hit Chance і Speed по 9%, Extra Lightning 8%.
+  - `less Recovery Rate` сповільнює і Life Leech ([craftman, 1.0](https://guides.craftman.dev/poe2/1.0/knowledge/waystone-and-tablet-crafting/)). Моду «cannot be Leeched» у списку 1.0.1 немає.
 - Нові мапи, які в 1.0 можна провалити (повтору після смерті нема): The Jade Isles, Sacred Reservoir, Derelict Mansion, Sealed Vault, The Patriarch Halls, The Matriarch Halls ([патч 1.0.0](https://pathofexile2.com/community/post/683)).
 
 ### Precursor Tablets (1.0)
