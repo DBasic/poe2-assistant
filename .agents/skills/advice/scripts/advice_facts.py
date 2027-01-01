@@ -342,6 +342,10 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
         if not row:
             out.append(head + ": granted by an item or the ascendancy, no uncut gem")
             continue
+        if s.get("corrupted"):
+            head += ", CORRUPTED (no Prism, Jeweller's Orb or Vaal; Uncut gems still level it, a Vaal +1/-1 stays on top: check its tooltip)"
+        elif lvl >= 19:
+            cand["vaal"].append(name)
         if orbs := socket_orbs(s, stash):
             more = sum(p.get(name, 0) > int(s["sockets"]) for p in peers)
             head += ", more sockets by ONE of: " + ", ".join(f"{o} -> {SOCKET_ORBS[o]} ({k} in stash)" for o, k in orbs) + (f", {more}/{len(peers)} similar players have more supports than its sockets" if peers else "")
@@ -365,6 +369,10 @@ def gem_section(con: sqlite3.Connection, snap: dict, stash: dict, tables: dict, 
                 cand["levels"].append((name, lvl, lv, uncut(stash, kind)[lv], kind))
             steps.append(f"L{lv}{' BLOCKED by ' + ', '.join(short) if short else ''}: {'; '.join(diff) or 'no change'}")
         out.append(head + ": " + ("; or ".join(steps) if steps else f"no higher uncut {kind} gem in stash"))
+    if cand["vaal"]:
+        prism = "Gemcutter's Prism"
+        out.append(f"Vaal option (optional gamble on a SPARE copy, 20% quality and sockets first; +1 level 12.5%, rules in crafting-guide.md §7): {', '.join(cand['vaal'])}; "
+                   f"in stash: Vaal Orb x{stash['currency'].get('Vaal Orb', 0)}, {prism} x{stash['currency'].get(prism, 0)}")
     out += [f"  quality: {x}" for x in poe2_status.gem_quality(con, snap["skills"])]
     # supports the stage plan wants and the skill lacks
     held = {s["name"]: s.get("supports") or [] for s in snap["skills"]}
@@ -546,6 +554,8 @@ def pob_section(snap: dict, stash: dict, cand: dict) -> tuple[list[str], dict[st
         lv = int(skills[name]["level"]) + 1
         if lv <= 20 and not any(x[0] == name for x in cand["levels"]):
             jobs.append(("", f"{name} L{lv - 1} -> L{lv} (NOT IN STASH, price it)", {"skill": name, "gem_edits": [{"skill": name, "gem": name, "op": "set", "level": lv}]}, None))
+        if name in cand["vaal"]:
+            jobs.append(("", f"{name} L{lv - 1} -> L21 (Vaal +1 and an Uncut L20)", {"skill": name, "gem_edits": [{"skill": name, "gem": name, "op": "set", "level": 21}]}, None))
     for slot, mod, text in dict.fromkeys(cand["mods"]):
         line = re.sub(r"\((\d+(?:\.\d+)?)[^\d.)]+\d+(?:\.\d+)?\)", r"\1", text)
         jobs.append(("", f"{slot}: missing {mod} as '{line}'", {"skill": core[0], "slot": POB_SLOTS.get(slot, slot), "add": [line]}, None))
@@ -655,7 +665,7 @@ def main() -> None:
     tables = load(fetch_gems.OUT)["gems"]
     stage = build_info.stage(snap, state["act"], bool(state["endgame"]))
     planner = build_info.plan(stage)
-    cand: dict[str, list] = {"levels": [], "supports": [], "nodes": [], "options": [], "mods": []}
+    cand: dict[str, list] = {"levels": [], "vaal": [], "supports": [], "nodes": [], "options": [], "mods": []}
     print("\n".join(gem_section(con, snap, stash, tables, planner, int(state["level"]), cand)))
     print("\n# Gear")
     print("\n".join(gear_section(con, snap, stash, build_info.stage_doc(stage), gem_requirements(snap, tables), support_requirements(con, snap), cand)))

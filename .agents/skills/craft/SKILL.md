@@ -11,6 +11,7 @@ Safe, step-by-step crafting advice for PoE 2 (1.0). Never give an unverified irr
 
 - **Quality scales with `ilvl`, NOT rarity** — Whetstone / Scrap / Etcher / Bauble give less quality at higher `ilvl` (`crafting/crafting-guide.md` §5: ilvl 34 ≈ 7, endgame ≈ 10–20; only Gemcutter's Prism is fixed +5%). Never advise applying them "while Normal/Magic" or assume 4–5 = 20%.
 - **Anoint → Vaal Orb, never reverse**: `Corrupted` permanently blocks anointing and further crafting.
+- **Vaal Orb on a skill or spirit gem** (optional way to +1 level, up to 21): read `crafting/crafting-guide.md` §7 «Vaal Orb на гем» first. 20% quality and sockets go in before the Vaal; the ±1 level is permanent and stacks with later Uncut gems, which still work on a Corrupted gem. So corrupt a spare copy cut from a cheap Uncut gem and spend the Uncut L20 only after a +1.
 - **Mod group blocking:** an Essence fails if the item already has a mod from that group; a Resistance Flux fails if the target resistance is already on the item.
 - **Runes & Soul Cores:** overwriting a socketed rune or Salvaging the item destroys the rune permanently; some Soul Cores have a limit of 1 per character (e.g. `Soul Core of Opiloti`), while others do not (`Soul Core of Tacati`).
 - **`stash.json` is a cache** (check `updated_at`) — never guess live currency/omen/bone prices from memory; check via `poe2 econ price` or Currency Exchange API.

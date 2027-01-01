@@ -318,6 +318,8 @@ def main() -> None:
         }
         if qual := prop(act_data, "Quality"):
             entry["quality"] = qual
+        if act_data.get("corrupted"):
+            entry["corrupted"] = True
         gems.append(entry)
 
     checked = m.get("lastCheckedUtc") or data["fetched_at"]
