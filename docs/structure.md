@@ -15,7 +15,7 @@ updated: "2027-01-01"
 PoE2/
 ├─ AGENTS.md                        інструкція для AI-агентів (карта бази та правила відповідей)
 ├─ README.md                        для людини: можливості, перший запуск, профіль, проблеми
-├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; trade-filters.md — фільтри, бал і сортування Trade2; img/ — скриншоти для README.md
+├─ docs/                            structure.md — цей файл; api.md — офіційне API Path of Exile для PoE 2; trade-filters.md — фільтри, бал і сортування Trade2; migration-pob4agents.md — план переходу на новий poe2brain і pob4agents; img/ — скриншоти для README.md
 ├─ .obsidian/app.json               ховає теки без нотаток із пошуку та графа Obsidian (snippets/ — зі списку файлів)
 ├─ setup.ps1                        готує проєкт на новому ПК: програми, poe2brain, user/, скіли; повторний запуск безпечний
 ├─ templates/                       user/ — порожні особисті файли для setup.ps1; build/ — приклад build.json і документа етапу
