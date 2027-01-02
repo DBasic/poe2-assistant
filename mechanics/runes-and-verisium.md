@@ -2,7 +2,7 @@
 title: "Руни, Verisium Remnants і Runeforging (1.0)"
 tags: [poe2, mechanics, runes, verisium, expedition]
 patch: 1.0
-updated: "2026-12-29"
+updated: "2027-01-02"
 ---
 
 # Руни, Verisium Remnants і Runeforging (1.0)
@@ -35,6 +35,8 @@ updated: "2026-12-29"
 3. Після останньої хвилі — **Shatter Remnant**, нагорода.
 
 - **Liquid Verisium** одразу запускає бій біля Remnant із випадковою комбінацією рун: нагороду не обираєш (poe2brain) **[1.0]**.
+- **Bloodletting Rune** ([poe2db](https://poe2db.tw/us/Bloodletting_Rune)): монстри мають Life Leech, **з них самих Life Leech не працює**, а їхні удари накладають Corrupted Blood. Іконки «немає Leech» на персонажі не буде: це властивість монстра. Значок: вертикальна риска з перекладиною вгорі, крапка праворуч, дуга внизу. Regeneration, фляги й Life за вбивство діють (у грі, 1.0) **[1.0]**.
+- **Corrupted Blood** на персонажі видно як рядок над Life і рожеву смугу в кулі: наступна отримана шкода на цю величину подвоюється. Знімає його лікування понад повне Life; плата скілів у Life його не витрачає (poe2brain, у грі 1.0) **[1.0]**.
 - Трапляється в **Expedition** і окремо на мапах ендгейму **[wiki]**. У кампанії поза Expedition — **[?]**.
 
 ## 3. Verisium і Runeforging

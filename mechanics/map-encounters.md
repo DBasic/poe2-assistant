@@ -2,7 +2,7 @@
 title: "Події на мапах: як проходити"
 tags: [poe2, mechanics, endgame, maps]
 patch: 1.0
-updated: "2026-12-25"
+updated: "2027-01-02"
 ---
 
 # Події на мапах: як проходити
@@ -39,6 +39,8 @@ updated: "2026-12-25"
 - Поставити ланцюжок вибухівок від детонатора: радіус (зелене коло) має накрити мітки. Натиснути детонатор, убити викопаних монстрів, забрати скрині ([Expedition](https://www.poe2wiki.net/wiki/Expedition)).
 - Мітки: прапор із трискеліоном = скриня; подвійний червоний прапор = монстри; велика брила = Verisium Remnant ([Expedition](https://www.poe2wiki.net/wiki/Expedition)).
 - Remnant підсилює все, що викопано тим самим і всіма наступними вибухами **[гра]**. Не вибрав комбінацію рун — гра візьме випадкову ([Expedition](https://www.poe2wiki.net/wiki/Expedition)).
+- **Verisium Sentry** йде за гравцем і додає свої Runic Modifiers монстрам усієї зони **[гра]**. Значки рун видно під її назвою.
+- Руна **Bloodletting** на Remnant вимикає Leech: [[runes-and-verisium#2. Verisium Remnant|Verisium Remnant]].
 - **Logbook** відкриває на Атласі острови: щонайменше одна Grand Expedition (одна велика експедиція з 15 вибухівками), решта — мапи з гарантованою експедицією, інколи бос ([Expedition Logbook](https://www.poe2wiki.net/wiki/Expedition_Logbook), [Expedition](https://www.poe2wiki.net/wiki/Expedition)). Тримати в інвентарі й натиснути значок на краю океану біля Ruins of Kingsmarch (південний схід); поруч має бути пройдена мапа. Витрачається одразу; у самих Grand Expedition не падає ([Expedition Logbook](https://www.poe2wiki.net/wiki/Expedition_Logbook)).
 - **Island Rumours** (до 3 підказок) видно до витрати Logbook. `Fallen stars...` = Moor of Fallen Skies, Remnant на 10 рун; `Unknown ruins...` = Exhumed Ruins, вежа відкриває ще одну ділянку без Logbook; `End of the circle...` Medved, `The last to fall...` Vorana, `Stardrinker...` Uhtred, `Origin of the fall...` Olroth ([Expedition Logbook](https://www.poe2wiki.net/wiki/Expedition_Logbook)).
 - Острови проходять Waystone: Grand Expedition від T6, Remnants найбільше на T15+ ([гайд 1.0](https://conquestcapped.com/guides/path-of-exile-2/expedition-logbooks/)); Medved і Vorana від T11, Uhtred і Olroth від T14 ([гайд 1.0.0b](https://flamelitt.com/poe2/expedition-logbook/)).
