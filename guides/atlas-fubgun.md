@@ -61,7 +61,7 @@ Exalted на старті ліги дешевшають швидко, але в�
 | `Divined Blessing` | святиня на EXP або Rarity | |
 | `Well-equipped Opponents` | Dexterity | |
 | `Blood on the Stones` | Bosses (Powerful Boss з Summoning Stone) | |
-| `Legendary Duels` | Renowned Jewelry | шанс на Headhunter |
+| `Legendary Duels` | Renowned Jewelry | заради Headhunter; але пояси за визначенням гри не Jewellery ([[atlas-and-maps#2. Дерево пасивок Атласу (`Ctrl + U`)\|варіанти]]) |
 | `Crystalline Patterns`, `Essence Dowsing` | на смак | |
 | `Heart of Corruption` | один вибір | |
 | Forest Mastery | Rare Monsters (варіант 3) | |
