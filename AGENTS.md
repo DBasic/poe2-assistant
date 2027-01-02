@@ -79,7 +79,7 @@ Use another browser tool the agent has; with none, the user does the click work,
 </important>
 
 <important if="you read or judge resistances from snapshot.json or PoB">
-`resistances_pob` is not in-game: endgame -60% penalty, no quest rewards. Use `resistances_ingame_est` (poe.ninja value with the penalty of the last combat zone's area level, + claimed quest rewards, − charm effects). The penalty follows area level; towns have their own level, so the character sheet there shows other numbers (hideout: no penalty, sheet = raw sum of sources). Never infer quest progress from resistances. Judge gear you keep by the session-start `Next stage` line (next harsher area-level band, plus the next act's quest rewards while in the campaign), not by current numbers; no `Next stage` line = −60% (area level 65+) already applies.
+`resistances_pob` is not in-game: endgame -60% penalty, no quest rewards. Use `resistances_ingame_est` (poe.ninja value with the penalty of the last combat zone's area level, + claimed quest rewards, − charm effects). The penalty follows area level; towns have their own level, so the character sheet there shows other numbers (an endgame hideout is area level 65: full −60%, same as maps). Never infer quest progress from resistances. Judge gear you keep by the session-start `Next stage` line (next harsher area-level band, plus the next act's quest rewards while in the campaign), not by current numbers; no `Next stage` line = −60% (area level 65+) already applies.
 </important>
 
 <important if="you discuss allocated passives or the next passive point">
