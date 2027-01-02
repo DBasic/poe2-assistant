@@ -142,6 +142,13 @@ else {
     Write-Ok 'створено .claude/skills'
 }
 
+if (Test-Command codex) {
+    Write-Step 'Хуки Codex'
+    py scripts/check_setup.py --codex
+    if ($LASTEXITCODE -eq 0) { Write-Ok 'SessionStart і UserPromptSubmit дозволені' }
+    else { Write-Todo 'Перевір довіру до теки в Codex CLI та обидва хуки проєкту в /hooks. Після дозволу відкрий новий чат.' }
+}
+
 Write-Step 'Сторінка Атласу'
 Invoke-Native 'build_atlas_page.py' { py scripts/build_atlas_page.py }
 

@@ -4,6 +4,7 @@ Runs at session start (poe2_status.py), so the agent can tell the user. Skill `s
 
 Usage:
   py scripts/check_setup.py
+  py scripts/check_setup.py --codex   # only check the two project hooks via Codex app-server
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 from importlib.util import find_spec
 from pathlib import Path
 
@@ -120,5 +122,58 @@ def check() -> list[str]:
     return programs() + profile(snap) + build(snap)
 
 
+async def codex_hooks() -> None:
+    import asyncio
+    import pob_calc
+
+    pob_calc.limit_load()
+    cli = shutil.which("codex")
+    if not cli:
+        raise RuntimeError("Codex CLI not found on PATH")
+    proc = await asyncio.create_subprocess_exec(cli, "app-server", cwd=ROOT,
+                                                stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE)
+    try:
+        async def request(method, params):
+            msg = {"method": method, "params": params, "id": 1}
+            proc.stdin.write((json.dumps(msg) + "\n").encode())
+            while line := await proc.stdout.readline():
+                reply = json.loads(line)
+                if reply.get("id") == 1:
+                    if "error" in reply:
+                        raise RuntimeError(reply["error"])
+                    return reply["result"]
+            raise RuntimeError("Codex closed the connection")
+
+        await request("initialize", {"clientInfo": {"name": "poe2", "version": "1"},
+                                     "capabilities": {"experimentalApi": True}})
+        proc.stdin.write(b'{"method":"initialized"}\n')
+        result = await request("hooks/list", {"cwds": [str(ROOT)]})
+        hooks = {h["eventName"]: h for h in result["data"][0]["hooks"]
+                 if h.get("sourcePath") and Path(h["sourcePath"]) == ROOT / ".codex" / "hooks.json"}
+        for event in ("sessionStart", "userPromptSubmit"):
+            hook = hooks.get(event)
+            if not hook:
+                raise RuntimeError(f"{event} missing: check project trust and .codex/hooks.json")
+            if not hook["enabled"] or hook["trustStatus"] != "trusted":
+                raise RuntimeError(f"{event}: check /hooks (enabled={hook['enabled']}, {hook['trustStatus']})")
+    finally:
+        proc.stdin.close()
+        try:
+            await asyncio.wait_for(proc.wait(), 2)
+        except TimeoutError:
+            proc.kill()
+            await proc.wait()
+
+
 if __name__ == "__main__":
-    print("\n".join(check()), end="")
+    if "--codex" in sys.argv:
+        import asyncio
+
+        try:
+            asyncio.run(asyncio.wait_for(codex_hooks(), 10))
+        except TimeoutError:
+            sys.exit("Codex hook check timed out")
+        except (OSError, RuntimeError, ValueError, KeyError, IndexError) as e:
+            sys.exit(f"Codex hook check failed: {e}")
+    else:
+        print("\n".join(check()), end="")
