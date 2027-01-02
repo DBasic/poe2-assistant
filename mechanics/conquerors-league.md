@@ -257,7 +257,9 @@ updated: "2026-12-31"
 | **Лут (*Spoils of Battle*)** | Дроп мапи відповідно до тіру й модів Waystone + дроп від табличок |
 | **Чого НЕ приносить** | **Золото** (залишає собі) та **Forgemarks / Bloodvials** |
 | **Складність і втрати** | Вищий тір і більше модів → вищий мінімум Power і більші втрати військ. Для пробивання Атласу й Веж вигідні дешеві низькі/середні Waystone; 6-модові T15 потребують великого запасу Power |
-| **Precursor Tablets** | З `1.0.0c` **Expedition Tablet** приносить **Verisium Alloys**; також популярні дешеві **Breach / Delirium / Ritual** (дорогі на кшталт Abyss — лише під сильну армію). *Нюанс:* слотів 3, але за спостереженнями гравців стабільно працює перший (не підтверджено GGG) — починай із 1 дешевої |
+| **Precursor Tablets** | З `1.0.0c` **Expedition** може приносити **Verisium Alloys**. Також використовують **Breach / Delirium / Ritual**. Є 3 слоти, але в тесті одного гравця враховувався лише перший. Вплив решти на здобич не перевірено для 1.0 ([PoExile](https://poexile.com/factions/guide/commanders/)) |
+
+Гравці повідомляють про регулярну [валюту Abyss із білих T14 та білих або синіх T15](https://www.reddit.com/r/PathOfExile2/comments/1yuogbw/comment/19urgzzen47hd/) із **Abyss Tablet**. Для [Omen використовують Abyss і Ritual](https://www.reddit.com/r/PathOfExile2/comments/1yx6e7w/). [Перевага Breach та Expedition над Overseer за кількістю Divine Orb](https://www.reddit.com/r/PathOfExile2/comments/1yulqok/) — враження одного гравця без статистики.
 
 #### Скільки Power коштує мапа (1.0.1)
 - **База за тіром:** 701 на T1 і +37 за кожен тір: T14 — 1 182, T15 — 1 219, T16 — 1 256 (з файлів гри; у грі звірено лише T15).
