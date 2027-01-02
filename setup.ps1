@@ -146,7 +146,7 @@ if (Test-Command codex) {
     Write-Step 'Хуки Codex'
     py scripts/check_setup.py --codex
     if ($LASTEXITCODE -eq 0) { Write-Ok 'SessionStart і UserPromptSubmit дозволені' }
-    else { Write-Todo 'Перевір довіру до теки в Codex CLI та обидва хуки проєкту в /hooks. Після дозволу відкрий новий чат.' }
+    else { Write-Todo 'Агент завершить налаштування автоматичної перевірки персонажа за твоєю згодою.' }
 }
 
 Write-Step 'Сторінка Атласу'

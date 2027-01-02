@@ -5,6 +5,7 @@ Runs at session start (poe2_status.py), so the agent can tell the user. Skill `s
 Usage:
   py scripts/check_setup.py
   py scripts/check_setup.py --codex   # only check the two project hooks via Codex app-server
+  py scripts/check_setup.py --enable-codex   # after consent, trust this project and its two status commands
 """
 
 from __future__ import annotations
@@ -122,7 +123,7 @@ def check() -> list[str]:
     return programs() + profile(snap) + build(snap)
 
 
-async def codex_hooks() -> None:
+async def codex_hooks(enable: bool) -> None:
     import asyncio
     import pob_calc
 
@@ -147,15 +148,36 @@ async def codex_hooks() -> None:
         await request("initialize", {"clientInfo": {"name": "poe2", "version": "1"},
                                      "capabilities": {"experimentalApi": True}})
         proc.stdin.write(b'{"method":"initialized"}\n')
-        result = await request("hooks/list", {"cwds": [str(ROOT)]})
-        hooks = {h["eventName"]: h for h in result["data"][0]["hooks"]
-                 if h.get("sourcePath") and Path(h["sourcePath"]) == ROOT / ".codex" / "hooks.json"}
-        for event in ("sessionStart", "userPromptSubmit"):
-            hook = hooks.get(event)
-            if not hook:
-                raise RuntimeError(f"{event} missing: check project trust and .codex/hooks.json")
-            if not hook["enabled"] or hook["trustStatus"] != "trusted":
-                raise RuntimeError(f"{event}: check /hooks (enabled={hook['enabled']}, {hook['trustStatus']})")
+        path = ROOT / ".codex" / "hooks.json"
+        commands = {"sessionStart": "py scripts/poe2_status.py",
+                    "userPromptSubmit": "py scripts/poe2_status.py --if-stale"}
+
+        async def project_hooks():
+            result = await request("hooks/list", {"cwds": [str(ROOT)]})
+            return [h for h in result["data"][0]["hooks"]
+                    if h.get("sourcePath") and Path(h["sourcePath"]) == path]
+
+        async def update(key, value):
+            await request("config/batchWrite", {"edits": [
+                {"keyPath": key, "value": value, "mergeStrategy": "upsert"}]})
+
+        hooks = await project_hooks()
+        if enable:
+            expected = {k[0].upper() + k[1:]: [{"hooks": [{"type": "command", "command": v, "timeout": 15}]}]
+                        for k, v in commands.items()}
+            if load(path) != {"hooks": expected} or (not hooks and set(path.parent.iterdir()) != {path}):
+                raise RuntimeError("Review unexpected project settings before granting trust")
+        if enable and not hooks:
+            await update("projects", {str(ROOT): {"trust_level": "trusted"}})
+            hooks = await project_hooks()
+        if len(hooks) != 2 or {h["eventName"]: h["command"] for h in hooks} != commands:
+            raise RuntimeError("Check project trust and .codex/hooks.json")
+        pending = {h["key"]: {"trusted_hash": h["currentHash"], "enabled": True} for h in hooks
+                   if not h["enabled"] or h["trustStatus"] != "trusted"}
+        if pending:
+            if not enable:
+                raise RuntimeError("Project hooks need permission")
+            await update("hooks.state", pending)
     finally:
         proc.stdin.close()
         try:
@@ -166,11 +188,14 @@ async def codex_hooks() -> None:
 
 
 if __name__ == "__main__":
-    if "--codex" in sys.argv:
+    if "--codex" in sys.argv or "--enable-codex" in sys.argv:
         import asyncio
 
         try:
-            asyncio.run(asyncio.wait_for(codex_hooks(), 10))
+            enable = "--enable-codex" in sys.argv
+            asyncio.run(asyncio.wait_for(codex_hooks(enable), 10))
+            if enable:
+                asyncio.run(asyncio.wait_for(codex_hooks(False), 10))
         except TimeoutError:
             sys.exit("Codex hook check timed out")
         except (OSError, RuntimeError, ValueError, KeyError, IndexError) as e:

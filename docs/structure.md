@@ -118,7 +118,7 @@ PoE2/
 │  ├─ mobalytics_fetch.js           знімає дані гайду зі сторінки Mobalytics → mobalytics-*.json
 │  ├─ update_snapshot.py            ninja-*.json → user/character/snapshot.json
 │  ├─ poe2_status.py                стан із Client.txt і свіжість snapshot (для хуків)
-│  ├─ check_setup.py                що ще не заповнено чи не встановлено (і на старті сесії); --codex окремо перевіряє дозволи хуків
+│  ├─ check_setup.py                що ще не заповнено чи не встановлено; --codex перевіряє дозволи, --enable-codex налаштовує їх за згодою
 │  ├─ check_docs.py                 перевірка узгодженості документації (і на старті сесії)
 │  ├─ link_game_files.py            фільтри й планери з теки білда → тека гри (symlink / копія)
 │  ├─ passives.py                   взяті пасивки vs порядок гайду, наступні вузли
