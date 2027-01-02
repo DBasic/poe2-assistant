@@ -86,17 +86,19 @@ def main() -> int:
                 print(f"  {cur:5} " + " | ".join(f"{h} " + (f"{t[0]:.3g} ({t[1]} sold)" if t else "-") for (h, _), t in zip(hours, row)))
             if row[-1] and rate[cur]:
                 price, sold = row[-1]
-                orbs = int(price * n + 0.05)  # orders are in whole orbs
+                exact = price * n
+                up = math.ceil(exact)
+                orbs = up if exact % 1 >= 0.5 and up <= exact * 1.1 else int(exact)  # orders are in whole orbs
                 if orbs:
-                    offers.append((orbs * rate[cur], sold, orbs, cur))
+                    offers.append((orbs * rate[cur], sold, orbs, cur, exact))
                 else:
                     small.append(f"{cur}: 1 orb needs {math.ceil(1 / price)} pcs")
         if offers:
             liquid = [o for o in offers if o[1] >= LIQUID * max(x[1] for x in offers)]
             top = max(o[0] for o in liquid)
-            value, sold, orbs, cur = max((o for o in liquid if o[0] >= CLOSE * top), key=lambda o: o[1])
-            print(f"  SELL {n} pcs FOR {orbs} {cur} (~{value:.3g} ex, {sold} sold last hour)" + "".join(
-                f"; else {o[2]} {o[3]} (~{o[0]:.3g} ex, {o[1]} sold)" for o in offers if o[3] != cur))
+            value, sold, orbs, cur, exact = max((o for o in liquid if o[0] >= CLOSE * top), key=lambda o: o[1])
+            print(f"  SELL {n} pcs FOR {orbs} {cur} (avg {exact:.3g}, ~{value:.3g} ex, {sold} sold last hour)" + "".join(
+                f"; else {o[2]} {o[3]} (avg {o[4]:.3g}, ~{o[0]:.3g} ex, {o[1]} sold)" for o in offers if o[3] != cur))
         else:
             print("  no trades in the last hour for this amount: price uncertain")
         if small:
